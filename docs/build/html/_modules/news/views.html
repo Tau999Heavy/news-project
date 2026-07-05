@@ -1,0 +1,1138 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>news.views &mdash; News Project 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            News Project
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <!-- Local TOC -->
+              <div class="local-toc"></div>
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">News Project</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">news.views</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for news.views</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;Template views for the News Project web interface.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.mixins</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoginRequiredMixin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">redirect_to_login</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.shortcuts</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_object_or_404</span><span class="p">,</span> <span class="n">redirect</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.http</span><span class="w"> </span><span class="kn">import</span> <span class="n">HttpResponseForbidden</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.core.mail</span><span class="w"> </span><span class="kn">import</span> <span class="n">send_mail</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">reverse_lazy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib</span><span class="w"> </span><span class="kn">import</span> <span class="n">messages</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">View</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.forms</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">NewsletterForm</span><span class="p">,</span>
+    <span class="n">PublisherForm</span><span class="p">,</span>
+    <span class="n">RegisterForm</span><span class="p">,</span>
+    <span class="n">ArticleForm</span><span class="p">,</span>
+    <span class="n">ArticleFeedbackForm</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.views.generic</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">CreateView</span><span class="p">,</span>
+    <span class="n">DeleteView</span><span class="p">,</span>
+    <span class="n">ListView</span><span class="p">,</span>
+    <span class="n">TemplateView</span><span class="p">,</span>
+    <span class="n">UpdateView</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Article</span><span class="p">,</span>
+    <span class="n">CustomUser</span><span class="p">,</span>
+    <span class="n">Newsletter</span><span class="p">,</span>
+    <span class="n">Publisher</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="ReviewArticlesView">
+<a class="viewcode-back" href="../../news.html#news.views.ReviewArticlesView">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ReviewArticlesView</span><span class="p">(</span>
+    <span class="n">LoginRequiredMixin</span><span class="p">,</span>
+    <span class="n">ListView</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Display unapproved articles.&quot;&quot;&quot;</span>
+
+    <span class="n">login_url</span> <span class="o">=</span> <span class="s2">&quot;/admin/login/&quot;</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Article</span>
+
+    <span class="n">template_name</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;news/review_articles.html&quot;</span>
+    <span class="p">)</span>
+
+    <span class="n">context_object_name</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;articles&quot;</span>
+    <span class="p">)</span>
+
+<div class="viewcode-block" id="ReviewArticlesView.get_queryset">
+<a class="viewcode-back" href="../../news.html#news.views.ReviewArticlesView.get_queryset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_queryset</span><span class="p">(</span>
+        <span class="bp">self</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return unapproved articles.&quot;&quot;&quot;</span>
+
+        <span class="n">articles</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">Article</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+                <span class="n">approved</span><span class="o">=</span><span class="kc">False</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">article</span> <span class="ow">in</span> <span class="n">articles</span><span class="p">:</span>
+            <span class="n">article</span><span class="o">.</span><span class="n">can_delete</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">article</span><span class="o">.</span><span class="n">can_be_deleted_by</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">user</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">articles</span></div>
+
+
+<div class="viewcode-block" id="ReviewArticlesView.dispatch">
+<a class="viewcode-back" href="../../news.html#news.views.ReviewArticlesView.dispatch">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dispatch</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">request</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Restrict access to editors.&quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span>
+            <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">is_superuser</span>
+            <span class="ow">or</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="s2">&quot;editor&quot;</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="p">(</span>
+                <span class="n">HttpResponseForbidden</span><span class="p">(</span>
+                    <span class="s2">&quot;Editors only.&quot;</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">dispatch</span><span class="p">(</span>
+            <span class="n">request</span><span class="p">,</span>
+            <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">kwargs</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="DeleteArticleView">
+<a class="viewcode-back" href="../../news.html#news.views.DeleteArticleView">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DeleteArticleView</span><span class="p">(</span>
+    <span class="n">LoginRequiredMixin</span><span class="p">,</span>
+    <span class="n">DeleteView</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Delete an article.&quot;&quot;&quot;</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Article</span>
+
+    <span class="n">template_name</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;news/delete_article.html&quot;</span>
+    <span class="p">)</span>
+
+    <span class="n">success_url</span> <span class="o">=</span> <span class="n">reverse_lazy</span><span class="p">(</span>
+        <span class="s2">&quot;articles&quot;</span>
+    <span class="p">)</span>
+
+<div class="viewcode-block" id="DeleteArticleView.dispatch">
+<a class="viewcode-back" href="../../news.html#news.views.DeleteArticleView.dispatch">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dispatch</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">request</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Restrict article deletion.&quot;&quot;&quot;</span>
+
+        <span class="n">article</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_object</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">article</span><span class="o">.</span><span class="n">can_be_deleted_by</span><span class="p">(</span>
+            <span class="n">request</span><span class="o">.</span><span class="n">user</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="n">HttpResponseForbidden</span><span class="p">(</span>
+                <span class="s2">&quot;You do not have permission to delete this article.&quot;</span>
+            <span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">dispatch</span><span class="p">(</span>
+            <span class="n">request</span><span class="p">,</span>
+            <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">kwargs</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DeleteArticleView.delete">
+<a class="viewcode-back" href="../../news.html#news.views.DeleteArticleView.delete">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">delete</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">request</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Delete the article.&quot;&quot;&quot;</span>
+
+        <span class="n">messages</span><span class="o">.</span><span class="n">success</span><span class="p">(</span>
+            <span class="n">request</span><span class="p">,</span>
+            <span class="s2">&quot;Article deleted successfully.&quot;</span>
+        <span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span>
+            <span class="n">request</span><span class="p">,</span>
+            <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">kwargs</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ApproveArticleTemplateView">
+<a class="viewcode-back" href="../../news.html#news.views.ApproveArticleTemplateView">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ApproveArticleTemplateView</span><span class="p">(</span>
+    <span class="n">LoginRequiredMixin</span><span class="p">,</span>
+    <span class="n">View</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Approve article from template.&quot;&quot;&quot;</span>
+
+    <span class="n">login_url</span> <span class="o">=</span> <span class="s2">&quot;/admin/login/&quot;</span>
+
+<div class="viewcode-block" id="ApproveArticleTemplateView.post">
+<a class="viewcode-back" href="../../news.html#news.views.ApproveArticleTemplateView.post">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">post</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">request</span><span class="p">,</span>
+        <span class="n">pk</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Approve an article from the review page.&quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="ow">not</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">is_authenticated</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="n">redirect_to_login</span><span class="p">(</span>
+                <span class="n">request</span><span class="o">.</span><span class="n">get_full_path</span><span class="p">()</span>
+            <span class="p">)</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span>
+            <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">is_superuser</span>
+            <span class="ow">or</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="s2">&quot;editor&quot;</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="p">(</span>
+                <span class="n">HttpResponseForbidden</span><span class="p">(</span>
+                    <span class="s2">&quot;Editors only.&quot;</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+
+        <span class="n">article</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">get_object_or_404</span><span class="p">(</span>
+                <span class="n">Article</span><span class="p">,</span>
+                <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+
+        <span class="n">article</span><span class="o">.</span><span class="n">approved</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">article</span><span class="o">.</span><span class="n">editor_feedback</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="n">article</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+
+        <span class="n">recipients</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="k">for</span> <span class="n">reader</span> <span class="ow">in</span> <span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+            <span class="n">role</span><span class="o">=</span><span class="s2">&quot;reader&quot;</span>
+        <span class="p">):</span>
+
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="n">reader</span><span class="o">.</span><span class="n">subscribed_journalists</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+                    <span class="nb">id</span><span class="o">=</span><span class="n">article</span><span class="o">.</span><span class="n">author</span><span class="o">.</span><span class="n">id</span>
+                <span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+            <span class="p">):</span>
+                <span class="k">if</span> <span class="n">reader</span><span class="o">.</span><span class="n">email</span><span class="p">:</span>
+                    <span class="n">recipients</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                        <span class="n">reader</span><span class="o">.</span><span class="n">email</span>
+                    <span class="p">)</span>
+
+            <span class="k">elif</span> <span class="p">(</span>
+                <span class="n">article</span><span class="o">.</span><span class="n">publisher</span>
+                <span class="ow">and</span> <span class="n">reader</span><span class="o">.</span><span class="n">subscribed_publishers</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+                    <span class="nb">id</span><span class="o">=</span><span class="n">article</span><span class="o">.</span><span class="n">publisher</span><span class="o">.</span><span class="n">id</span>
+                <span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+            <span class="p">):</span>
+                <span class="k">if</span> <span class="n">reader</span><span class="o">.</span><span class="n">email</span><span class="p">:</span>
+                    <span class="n">recipients</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                        <span class="n">reader</span><span class="o">.</span><span class="n">email</span>
+                    <span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">recipients</span><span class="p">:</span>
+
+            <span class="n">send_mail</span><span class="p">(</span>
+                <span class="n">subject</span><span class="o">=</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;New approved article: &quot;</span>
+                    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">article</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="p">),</span>
+                <span class="n">message</span><span class="o">=</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;An article you subscribed to &quot;</span>
+                    <span class="sa">f</span><span class="s2">&quot;has been approved.</span><span class="se">\n\n</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">&quot;Title: </span><span class="si">{</span><span class="n">article</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">article</span><span class="o">.</span><span class="n">content</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="p">),</span>
+                <span class="n">from_email</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                <span class="n">recipient_list</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span>
+                    <span class="nb">set</span><span class="p">(</span><span class="n">recipients</span><span class="p">)</span>
+                <span class="p">),</span>
+                <span class="n">fail_silently</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="n">messages</span><span class="o">.</span><span class="n">success</span><span class="p">(</span>
+            <span class="n">request</span><span class="p">,</span>
+            <span class="p">(</span>
+                <span class="sa">f</span><span class="s1">&#39;&quot;</span><span class="si">{</span><span class="n">article</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s1">&quot; &#39;</span>
+                <span class="sa">f</span><span class="s2">&quot;approved successfully.&quot;</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span>
+            <span class="s2">&quot;review_articles&quot;</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="RequestRevisionView">
+<a class="viewcode-back" href="../../news.html#news.views.RequestRevisionView">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RequestRevisionView</span><span class="p">(</span>
+    <span class="n">LoginRequiredMixin</span><span class="p">,</span>
+    <span class="n">UpdateView</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Allow editors to request article revisions.&quot;&quot;&quot;</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Article</span>
+
+    <span class="n">form_class</span> <span class="o">=</span> <span class="n">ArticleFeedbackForm</span>
+
+    <span class="n">template_name</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;news/request_revision.html&quot;</span>
+    <span class="p">)</span>
+
+    <span class="n">success_url</span> <span class="o">=</span> <span class="n">reverse_lazy</span><span class="p">(</span>
+        <span class="s2">&quot;review_articles&quot;</span>
+    <span class="p">)</span>
+
+<div class="viewcode-block" id="RequestRevisionView.dispatch">
+<a class="viewcode-back" href="../../news.html#news.views.RequestRevisionView.dispatch">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dispatch</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">request</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Restrict access to editors.&quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span>
+            <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">is_superuser</span>
+            <span class="ow">or</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="s2">&quot;editor&quot;</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="n">HttpResponseForbidden</span><span class="p">(</span>
+                <span class="s2">&quot;Editors only.&quot;</span>
+            <span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">dispatch</span><span class="p">(</span>
+            <span class="n">request</span><span class="p">,</span>
+            <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">kwargs</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RequestRevisionView.form_valid">
+<a class="viewcode-back" href="../../news.html#news.views.RequestRevisionView.form_valid">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">form_valid</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">form</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Save feedback and notify the editor.&quot;&quot;&quot;</span>
+
+        <span class="n">form</span><span class="o">.</span><span class="n">instance</span><span class="o">.</span><span class="n">approved</span> <span class="o">=</span> <span class="kc">False</span>
+
+        <span class="n">messages</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">,</span>
+            <span class="p">(</span>
+                <span class="s2">&quot;Revision request sent to &quot;</span>
+                <span class="s2">&quot;the journalist.&quot;</span>
+            <span class="p">),</span>
+        <span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">form_valid</span><span class="p">(</span>
+            <span class="n">form</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="HomeView">
+<a class="viewcode-back" href="../../news.html#news.views.HomeView">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">HomeView</span><span class="p">(</span>
+    <span class="n">TemplateView</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Display homepage.&quot;&quot;&quot;</span>
+
+    <span class="n">template_name</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;news/home.html&quot;</span>
+    <span class="p">)</span>
+
+<div class="viewcode-block" id="HomeView.get_context_data">
+<a class="viewcode-back" href="../../news.html#news.views.HomeView.get_context_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_context_data</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Add dashboard stats.&quot;&quot;&quot;</span>
+
+        <span class="n">context</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="nb">super</span><span class="p">()</span>
+            <span class="o">.</span><span class="n">get_context_data</span><span class="p">(</span>
+                <span class="o">**</span><span class="n">kwargs</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+
+        <span class="n">context</span><span class="p">[</span>
+            <span class="s2">&quot;article_count&quot;</span>
+        <span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">Article</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+                <span class="n">approved</span><span class="o">=</span><span class="kc">True</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
+        <span class="p">)</span>
+
+        <span class="n">context</span><span class="p">[</span>
+            <span class="s2">&quot;publisher_count&quot;</span>
+        <span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">Publisher</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
+        <span class="p">)</span>
+
+        <span class="n">context</span><span class="p">[</span>
+            <span class="s2">&quot;journalist_count&quot;</span>
+        <span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+                <span class="n">role</span><span class="o">=</span><span class="s2">&quot;journalist&quot;</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
+        <span class="p">)</span>
+
+        <span class="n">context</span><span class="p">[</span>
+            <span class="s2">&quot;newsletter_count&quot;</span>
+        <span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">Newsletter</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
+        <span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">context</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ArticleListView">
+<a class="viewcode-back" href="../../news.html#news.views.ArticleListView">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ArticleListView</span><span class="p">(</span>
+    <span class="n">ListView</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Display approved articles.&quot;&quot;&quot;</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Article</span>
+
+    <span class="n">template_name</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;news/articles.html&quot;</span>
+    <span class="p">)</span>
+
+    <span class="n">context_object_name</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;articles&quot;</span>
+    <span class="p">)</span>
+
+<div class="viewcode-block" id="ArticleListView.get_queryset">
+<a class="viewcode-back" href="../../news.html#news.views.ArticleListView.get_queryset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_queryset</span><span class="p">(</span>
+        <span class="bp">self</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return approved articles.&quot;&quot;&quot;</span>
+
+        <span class="n">articles</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">Article</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+                <span class="n">approved</span><span class="o">=</span><span class="kc">True</span>
+            <span class="p">)</span>
+            <span class="o">.</span><span class="n">order_by</span><span class="p">(</span>
+                <span class="s2">&quot;-created_at&quot;</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">article</span> <span class="ow">in</span> <span class="n">articles</span><span class="p">:</span>
+            <span class="n">article</span><span class="o">.</span><span class="n">can_delete</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">article</span><span class="o">.</span><span class="n">can_be_deleted_by</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">user</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">articles</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="NewsletterListView">
+<a class="viewcode-back" href="../../news.html#news.views.NewsletterListView">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NewsletterListView</span><span class="p">(</span>
+    <span class="n">ListView</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Display newsletters.&quot;&quot;&quot;</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Newsletter</span>
+
+    <span class="n">template_name</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;news/newsletters.html&quot;</span>
+    <span class="p">)</span>
+
+    <span class="n">context_object_name</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;newsletters&quot;</span>
+    <span class="p">)</span>
+
+<div class="viewcode-block" id="NewsletterListView.get_queryset">
+<a class="viewcode-back" href="../../news.html#news.views.NewsletterListView.get_queryset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_queryset</span><span class="p">(</span>
+        <span class="bp">self</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return newsletters.&quot;&quot;&quot;</span>
+
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="n">Newsletter</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+            <span class="o">.</span><span class="n">order_by</span><span class="p">(</span>
+                <span class="s2">&quot;-created_at&quot;</span>
+            <span class="p">)</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="DeleteNewsletterView">
+<a class="viewcode-back" href="../../news.html#news.views.DeleteNewsletterView">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DeleteNewsletterView</span><span class="p">(</span>
+    <span class="n">LoginRequiredMixin</span><span class="p">,</span>
+    <span class="n">DeleteView</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Delete a newsletter.&quot;&quot;&quot;</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Newsletter</span>
+
+    <span class="n">template_name</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;news/delete_newsletter.html&quot;</span>
+    <span class="p">)</span>
+
+    <span class="n">success_url</span> <span class="o">=</span> <span class="n">reverse_lazy</span><span class="p">(</span>
+        <span class="s2">&quot;newsletters&quot;</span>
+    <span class="p">)</span>
+
+<div class="viewcode-block" id="DeleteNewsletterView.dispatch">
+<a class="viewcode-back" href="../../news.html#news.views.DeleteNewsletterView.dispatch">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dispatch</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">request</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Restrict newsletter deletion.&quot;&quot;&quot;</span>
+
+        <span class="n">newsletter</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_object</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">newsletter</span><span class="o">.</span><span class="n">can_be_deleted_by</span><span class="p">(</span>
+            <span class="n">request</span><span class="o">.</span><span class="n">user</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="n">HttpResponseForbidden</span><span class="p">(</span>
+                <span class="s2">&quot;You do not have permission to delete this newsletter.&quot;</span>
+            <span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">dispatch</span><span class="p">(</span>
+            <span class="n">request</span><span class="p">,</span>
+            <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">kwargs</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DeleteNewsletterView.delete">
+<a class="viewcode-back" href="../../news.html#news.views.DeleteNewsletterView.delete">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">delete</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">request</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Delete the newsletter.&quot;&quot;&quot;</span>
+
+        <span class="n">messages</span><span class="o">.</span><span class="n">success</span><span class="p">(</span>
+            <span class="n">request</span><span class="p">,</span>
+            <span class="s2">&quot;Newsletter deleted successfully.&quot;</span>
+        <span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span>
+            <span class="n">request</span><span class="p">,</span>
+            <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">kwargs</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="PublisherListView">
+<a class="viewcode-back" href="../../news.html#news.views.PublisherListView">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PublisherListView</span><span class="p">(</span>
+    <span class="n">ListView</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Display publishers.&quot;&quot;&quot;</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Publisher</span>
+
+    <span class="n">template_name</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;news/publishers.html&quot;</span>
+    <span class="p">)</span>
+
+    <span class="n">context_object_name</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;publishers&quot;</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="JournalistListView">
+<a class="viewcode-back" href="../../news.html#news.views.JournalistListView">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">JournalistListView</span><span class="p">(</span>
+    <span class="n">ListView</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Display journalists.&quot;&quot;&quot;</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">CustomUser</span>
+
+    <span class="n">template_name</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;news/journalists.html&quot;</span>
+    <span class="p">)</span>
+
+    <span class="n">context_object_name</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;journalists&quot;</span>
+    <span class="p">)</span>
+
+<div class="viewcode-block" id="JournalistListView.get_queryset">
+<a class="viewcode-back" href="../../news.html#news.views.JournalistListView.get_queryset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_queryset</span><span class="p">(</span>
+        <span class="bp">self</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return journalists.&quot;&quot;&quot;</span>
+
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+                <span class="n">role</span><span class="o">=</span><span class="s2">&quot;journalist&quot;</span>
+            <span class="p">)</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="RegisterView">
+<a class="viewcode-back" href="../../news.html#news.views.RegisterView">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RegisterView</span><span class="p">(</span><span class="n">CreateView</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Register new users.&quot;&quot;&quot;</span>
+
+    <span class="n">form_class</span> <span class="o">=</span> <span class="n">RegisterForm</span>
+
+    <span class="n">template_name</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;news/register.html&quot;</span>
+    <span class="p">)</span>
+
+    <span class="n">success_url</span> <span class="o">=</span> <span class="n">reverse_lazy</span><span class="p">(</span>
+        <span class="s2">&quot;login&quot;</span>
+    <span class="p">)</span>
+
+<div class="viewcode-block" id="RegisterView.form_valid">
+<a class="viewcode-back" href="../../news.html#news.views.RegisterView.form_valid">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">form_valid</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">form</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Display a success message after registration.&quot;&quot;&quot;</span>
+
+        <span class="n">messages</span><span class="o">.</span><span class="n">success</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">,</span>
+            <span class="p">(</span>
+                <span class="s2">&quot;Registration successful. &quot;</span>
+                <span class="s2">&quot;Please log in.&quot;</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">form_valid</span><span class="p">(</span>
+            <span class="n">form</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="CreatePublisherView">
+<a class="viewcode-back" href="../../news.html#news.views.CreatePublisherView">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">CreatePublisherView</span><span class="p">(</span>
+    <span class="n">LoginRequiredMixin</span><span class="p">,</span>
+    <span class="n">CreateView</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Allow editors to create publishers.&quot;&quot;&quot;</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Publisher</span>
+
+    <span class="n">form_class</span> <span class="o">=</span> <span class="n">PublisherForm</span>
+
+    <span class="n">template_name</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;news/create_publisher.html&quot;</span>
+    <span class="p">)</span>
+
+    <span class="n">success_url</span> <span class="o">=</span> <span class="n">reverse_lazy</span><span class="p">(</span>
+        <span class="s2">&quot;publishers&quot;</span>
+    <span class="p">)</span>
+
+<div class="viewcode-block" id="CreatePublisherView.dispatch">
+<a class="viewcode-back" href="../../news.html#news.views.CreatePublisherView.dispatch">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dispatch</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">request</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Restrict access to editors.&quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span>
+            <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">is_superuser</span>
+            <span class="ow">or</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="s2">&quot;editor&quot;</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="n">HttpResponseForbidden</span><span class="p">(</span>
+                <span class="s2">&quot;Editors only.&quot;</span>
+            <span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">dispatch</span><span class="p">(</span>
+            <span class="n">request</span><span class="p">,</span>
+            <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">kwargs</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="CreateArticleView">
+<a class="viewcode-back" href="../../news.html#news.views.CreateArticleView">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">CreateArticleView</span><span class="p">(</span>
+    <span class="n">LoginRequiredMixin</span><span class="p">,</span>
+    <span class="n">CreateView</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Allow journalists to submit articles.&quot;&quot;&quot;</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Article</span>
+
+    <span class="n">form_class</span> <span class="o">=</span> <span class="n">ArticleForm</span>
+
+    <span class="n">template_name</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;news/create_article.html&quot;</span>
+    <span class="p">)</span>
+
+    <span class="n">success_url</span> <span class="o">=</span> <span class="n">reverse_lazy</span><span class="p">(</span>
+        <span class="s2">&quot;articles&quot;</span>
+    <span class="p">)</span>
+
+<div class="viewcode-block" id="CreateArticleView.dispatch">
+<a class="viewcode-back" href="../../news.html#news.views.CreateArticleView.dispatch">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dispatch</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">request</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Restrict access to journalists.&quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span>
+            <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">is_superuser</span>
+            <span class="ow">or</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="s2">&quot;journalist&quot;</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="n">HttpResponseForbidden</span><span class="p">(</span>
+                <span class="s2">&quot;Journalists only.&quot;</span>
+            <span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">dispatch</span><span class="p">(</span>
+            <span class="n">request</span><span class="p">,</span>
+            <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">kwargs</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="CreateArticleView.get_form_kwargs">
+<a class="viewcode-back" href="../../news.html#news.views.CreateArticleView.get_form_kwargs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_form_kwargs</span><span class="p">(</span>
+        <span class="bp">self</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Pass the logged-in user to the form.&quot;&quot;&quot;</span>
+
+        <span class="n">kwargs</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="nb">super</span><span class="p">()</span>
+            <span class="o">.</span><span class="n">get_form_kwargs</span><span class="p">()</span>
+        <span class="p">)</span>
+
+        <span class="n">kwargs</span><span class="p">[</span>
+            <span class="s2">&quot;user&quot;</span>
+        <span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">user</span>
+
+        <span class="k">return</span> <span class="n">kwargs</span></div>
+
+
+<div class="viewcode-block" id="CreateArticleView.form_valid">
+<a class="viewcode-back" href="../../news.html#news.views.CreateArticleView.form_valid">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">form_valid</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">form</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Assign the logged-in user as author.&quot;&quot;&quot;</span>
+
+        <span class="n">form</span><span class="o">.</span><span class="n">instance</span><span class="o">.</span><span class="n">author</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">user</span>
+        <span class="p">)</span>
+
+        <span class="n">messages</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">,</span>
+            <span class="p">(</span>
+                <span class="s2">&quot;Article submitted successfully. &quot;</span>
+                <span class="s2">&quot;It is awaiting editorial approval.&quot;</span>
+            <span class="p">),</span>
+        <span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">form_valid</span><span class="p">(</span>
+            <span class="n">form</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="CreateNewsletterView">
+<a class="viewcode-back" href="../../news.html#news.views.CreateNewsletterView">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">CreateNewsletterView</span><span class="p">(</span>
+    <span class="n">LoginRequiredMixin</span><span class="p">,</span>
+    <span class="n">CreateView</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Allow editors to create newsletters.&quot;&quot;&quot;</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Newsletter</span>
+
+    <span class="n">form_class</span> <span class="o">=</span> <span class="n">NewsletterForm</span>
+
+    <span class="n">template_name</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;news/create_newsletter.html&quot;</span>
+    <span class="p">)</span>
+
+    <span class="n">success_url</span> <span class="o">=</span> <span class="n">reverse_lazy</span><span class="p">(</span>
+        <span class="s2">&quot;newsletters&quot;</span>
+    <span class="p">)</span>
+
+<div class="viewcode-block" id="CreateNewsletterView.dispatch">
+<a class="viewcode-back" href="../../news.html#news.views.CreateNewsletterView.dispatch">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dispatch</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">request</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Restrict access to editors.&quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span>
+            <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">is_superuser</span>
+            <span class="ow">or</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="s2">&quot;editor&quot;</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="n">HttpResponseForbidden</span><span class="p">(</span>
+                <span class="s2">&quot;Editors only.&quot;</span>
+            <span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">dispatch</span><span class="p">(</span>
+            <span class="n">request</span><span class="p">,</span>
+            <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">kwargs</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="CreateNewsletterView.form_valid">
+<a class="viewcode-back" href="../../news.html#news.views.CreateNewsletterView.form_valid">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">form_valid</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">form</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Assign the logged-in editor.&quot;&quot;&quot;</span>
+
+        <span class="n">form</span><span class="o">.</span><span class="n">instance</span><span class="o">.</span><span class="n">author</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">user</span>
+        <span class="p">)</span>
+
+        <span class="n">messages</span><span class="o">.</span><span class="n">success</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">,</span>
+            <span class="s2">&quot;Newsletter created successfully.&quot;</span>
+        <span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">form_valid</span><span class="p">(</span>
+            <span class="n">form</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="MyArticlesView">
+<a class="viewcode-back" href="../../news.html#news.views.MyArticlesView">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MyArticlesView</span><span class="p">(</span>
+    <span class="n">LoginRequiredMixin</span><span class="p">,</span>
+    <span class="n">ListView</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Display articles created by the logged-in journalist.&quot;&quot;&quot;</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Article</span>
+
+    <span class="n">template_name</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;news/my_articles.html&quot;</span>
+    <span class="p">)</span>
+
+    <span class="n">context_object_name</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;articles&quot;</span>
+    <span class="p">)</span>
+
+<div class="viewcode-block" id="MyArticlesView.get_queryset">
+<a class="viewcode-back" href="../../news.html#news.views.MyArticlesView.get_queryset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_queryset</span><span class="p">(</span>
+        <span class="bp">self</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the current user&#39;s articles.&quot;&quot;&quot;</span>
+
+        <span class="n">articles</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">Article</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+                <span class="n">author</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">user</span>
+            <span class="p">)</span>
+            <span class="o">.</span><span class="n">order_by</span><span class="p">(</span>
+                <span class="s2">&quot;-created_at&quot;</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">article</span> <span class="ow">in</span> <span class="n">articles</span><span class="p">:</span>
+            <span class="n">article</span><span class="o">.</span><span class="n">can_delete</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">article</span><span class="o">.</span><span class="n">can_be_deleted_by</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">user</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">articles</span></div>
+
+
+<div class="viewcode-block" id="MyArticlesView.get_context_data">
+<a class="viewcode-back" href="../../news.html#news.views.MyArticlesView.get_context_data">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_context_data</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Add article statistics.&quot;&quot;&quot;</span>
+
+        <span class="n">context</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_context_data</span><span class="p">(</span>
+                <span class="o">**</span><span class="n">kwargs</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+
+        <span class="n">articles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_queryset</span><span class="p">()</span>
+
+        <span class="n">context</span><span class="p">[</span><span class="s2">&quot;pending_count&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">articles</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+                <span class="n">approved</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="n">editor_feedback</span><span class="o">=</span><span class="s2">&quot;&quot;</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
+        <span class="p">)</span>
+
+        <span class="n">context</span><span class="p">[</span><span class="s2">&quot;revision_count&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">articles</span><span class="o">.</span><span class="n">exclude</span><span class="p">(</span>
+                <span class="n">editor_feedback</span><span class="o">=</span><span class="s2">&quot;&quot;</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
+        <span class="p">)</span>
+
+        <span class="n">context</span><span class="p">[</span><span class="s2">&quot;approved_count&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">articles</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+                <span class="n">approved</span><span class="o">=</span><span class="kc">True</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
+        <span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">context</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="UpdateArticleView">
+<a class="viewcode-back" href="../../news.html#news.views.UpdateArticleView">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">UpdateArticleView</span><span class="p">(</span>
+    <span class="n">LoginRequiredMixin</span><span class="p">,</span>
+    <span class="n">UpdateView</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Allow journalists to edit their own articles.&quot;&quot;&quot;</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="n">Article</span>
+
+    <span class="n">fields</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;title&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;content&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">template_name</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s2">&quot;news/update_article.html&quot;</span>
+    <span class="p">)</span>
+
+    <span class="n">success_url</span> <span class="o">=</span> <span class="n">reverse_lazy</span><span class="p">(</span>
+        <span class="s2">&quot;my_articles&quot;</span>
+    <span class="p">)</span>
+
+<div class="viewcode-block" id="UpdateArticleView.get_queryset">
+<a class="viewcode-back" href="../../news.html#news.views.UpdateArticleView.get_queryset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_queryset</span><span class="p">(</span>
+        <span class="bp">self</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return editable articles.&quot;&quot;&quot;</span>
+
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="n">Article</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+                <span class="n">author</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">,</span>
+                <span class="n">approved</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="o">.</span><span class="n">exclude</span><span class="p">(</span>
+                <span class="n">editor_feedback</span><span class="o">=</span><span class="s2">&quot;&quot;</span>
+            <span class="p">)</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="UpdateArticleView.form_valid">
+<a class="viewcode-back" href="../../news.html#news.views.UpdateArticleView.form_valid">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">form_valid</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">form</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Save changes to the article.&quot;&quot;&quot;</span>
+
+        <span class="n">messages</span><span class="o">.</span><span class="n">success</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">,</span>
+            <span class="s2">&quot;Article updated.&quot;</span>
+        <span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">form_valid</span><span class="p">(</span>
+            <span class="n">form</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ResubmitArticleView">
+<a class="viewcode-back" href="../../news.html#news.views.ResubmitArticleView">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ResubmitArticleView</span><span class="p">(</span>
+    <span class="n">LoginRequiredMixin</span><span class="p">,</span>
+    <span class="n">View</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Resubmit an article for editorial review.&quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="ResubmitArticleView.post">
+<a class="viewcode-back" href="../../news.html#news.views.ResubmitArticleView.post">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">post</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">request</span><span class="p">,</span>
+        <span class="n">pk</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Clear editor feedback and resubmit.&quot;&quot;&quot;</span>
+
+        <span class="n">article</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span>
+            <span class="n">Article</span><span class="p">,</span>
+            <span class="n">pk</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span>
+            <span class="n">author</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">,</span>
+            <span class="n">approved</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">article</span><span class="o">.</span><span class="n">editor_feedback</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+
+        <span class="n">article</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+
+        <span class="n">messages</span><span class="o">.</span><span class="n">success</span><span class="p">(</span>
+            <span class="n">request</span><span class="p">,</span>
+            <span class="p">(</span>
+                <span class="s2">&quot;Your article has been &quot;</span>
+                <span class="s2">&quot;resubmitted and is awaiting &quot;</span>
+                <span class="s2">&quot;editorial review.&quot;</span>
+            <span class="p">),</span>
+        <span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span>
+            <span class="s2">&quot;my_articles&quot;</span>
+        <span class="p">)</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Milan David Svoboda.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

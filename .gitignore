@@ -137,4 +137,4 @@ GitHub.sublime-settings
 .history
 
 # Sphinx build cache
-docs/_build/doctrees/
+docs/build/doctrees/
