@@ -458,10 +458,6 @@ Potential future enhancements include:
 - Image uploads.
 - Newsletter scheduling.
 - Search and filtering.
-- Pagination.
-- Docker deployment.
-- Continuous Integration using GitHub Actions.
-- Production deployment.
 
 ---
 
