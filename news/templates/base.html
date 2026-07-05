@@ -1,0 +1,253 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+
+        {% block title %}
+        News Project
+        {% endblock %}
+
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'news/css/style.css' %}"
+    >
+
+</head>
+
+<script>
+
+setTimeout(
+    function () {
+
+        const messages =
+            document.querySelectorAll(
+                "[class^='message-']"
+            );
+
+        messages.forEach(
+            function (message) {
+
+                message.style.transition =
+                    "opacity 1s";
+
+                message.style.opacity = "0";
+
+                setTimeout(
+                    function () {
+                        message.remove();
+                    },
+                    1000
+                );
+
+            }
+        );
+
+    },
+    4000
+);
+
+</script>
+
+<body>
+
+<header class="site-header">
+
+    {% if user.is_staff %}
+
+    <a
+        href="/admin/"
+        class="admin-link"
+    >
+        Admin
+    </a>
+
+    {% endif %}
+
+    {% if user.is_authenticated %}
+
+    <form
+        action="{% url 'logout' %}"
+        method="post"
+        class="logout-form"
+    >
+
+        {% csrf_token %}
+
+        <button
+            type="submit"
+            class="auth-link-button"
+        >
+            Logout
+        </button>
+
+    </form>
+
+    {% else %}
+
+    <a
+        href="{% url 'login' %}"
+        class="auth-link"
+    >
+        Login
+    </a>
+
+    {% endif %}
+
+    <div class="header-content">
+
+        <h1>
+            News Project
+        </h1>
+
+        {% if user.is_authenticated %}
+            <p>
+                Logged in as: {{ user.username }}
+            </p>
+        {% else %}
+            <p>
+                Not logged in
+            </p>
+        {% endif %}
+
+        <p>
+            News Publishing & Editorial Platform
+        </p>
+
+    </div>
+
+</header>
+
+<nav class="navbar">
+
+    <a href="/">
+        Home
+    </a>
+
+    <span>|</span>
+
+    {% if not user.is_authenticated %}
+
+    <a href="{% url 'register' %}">
+        Register
+    </a>
+
+    <span>|</span>
+
+    {% endif %}
+
+    <a href="/articles/">
+        Articles
+    </a>
+
+    <span>|</span>
+
+    <a href="/newsletters/">
+        Newsletters
+    </a>
+
+    <span>|</span>
+
+    <a href="/publishers/">
+        Publishers
+    </a>
+
+    <span>|</span>
+
+    <a href="/journalists/">
+        Journalists
+    </a>
+
+    {% if user.is_authenticated and user.role == "journalist" %}
+
+    <span>|</span>
+
+    <span>|</span>
+
+    <a href="{% url 'create_article' %}">
+        Create Article
+    </a>
+
+    <span>|</span>
+
+    <a href="{% url 'my_articles' %}">
+        My Articles
+    </a>
+
+    {% endif %}
+
+    {% if user.is_authenticated and user.role == "editor" %}
+
+    <span>|</span>
+
+    <span>|</span>
+
+    <a href="{% url 'create_publisher' %}">
+        Create Publisher
+    </a>
+
+    <span>|</span>
+
+    <a href="{% url 'create_newsletter' %}">
+        Create Newsletter
+    </a>
+
+    <span>|</span>
+
+    <a href="{% url 'review_articles' %}">
+        Review Articles
+    </a>
+
+    {% endif %}
+
+</nav>
+
+{% if messages %}
+
+<div class="message-container">
+
+    {% for message in messages %}
+
+    <div class="message-{{ message.tags }}">
+
+        {{ message }}
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+<main class="main-content">
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+
+<footer class="site-footer">
+
+    <p>
+        News Project |
+        Capstone Editorial System
+    </p>
+
+</footer>
+
+</body>
+
+</html>

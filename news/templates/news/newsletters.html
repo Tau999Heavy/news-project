@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}
+Newsletters
+{% endblock %}
+
+{% block content %}
+
+<div class="summary">
+
+    <h2>
+        Newsletters
+    </h2>
+
+    <p>
+        Curated collections of articles
+        created by journalists.
+    </p>
+
+</div>
+
+{% for newsletter in newsletters %}
+
+<div class="article-card">
+
+    <h2 class="article-title">
+        {{ newsletter.title }}
+    </h2>
+
+    <p class="article-meta">
+
+        Author:
+        {{ newsletter.author }}
+
+        <br>
+
+        Created:
+        {{ newsletter.created_at }}
+
+    </p>
+
+    <p class="article-content">
+        {{ newsletter.description }}
+    </p>
+
+    <p>
+
+        <strong>
+            Articles:
+        </strong>
+
+        {{ newsletter.articles.count }}
+
+    </p>
+
+</div>
+
+{% empty %}
+
+<div class="empty-state">
+
+    <h2>
+        No Newsletters Available
+    </h2>
+
+    <p>
+        There are currently no newsletters.
+    </p>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}
+Request Revisions
+{% endblock %}
+
+{% block content %}
+
+<div class="register-container">
+
+    <h2 class="form-title">
+        Request Article Revisions
+    </h2>
+
+    <form
+        method="post"
+        class="register-form"
+    >
+
+        {% csrf_token %}
+
+        {% for field in form %}
+
+        <p>
+
+            {{ field.label_tag }}
+
+            {{ field }}
+
+            {% if field.help_text %}
+            <small class="helptext">
+                {{ field.help_text }}
+            </small>
+            {% endif %}
+
+            {% for error in field.errors %}
+            <div class="error">
+                {{ error }}
+            </div>
+            {% endfor %}
+
+        </p>
+
+        {% endfor %}
+
+        <button
+            type="submit"
+            class="approve-button"
+        >
+            Send Revision Request
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

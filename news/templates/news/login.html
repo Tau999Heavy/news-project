@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}
+Login
+{% endblock %}
+
+{% block content %}
+
+<div class="content-card">
+
+    <h2 class="register-title">
+        Login
+    </h2>
+
+    <form
+        method="post"
+        class="register-form"
+    >
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

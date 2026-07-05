@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}
+Delete Newsletter
+{% endblock %}
+
+{% block content %}
+
+<div class="register-container">
+
+    <h2 class="form-title">
+        Delete Newsletter
+    </h2>
+
+    <div class="summary">
+
+        <p>
+            Are you sure you want to delete the following newsletter?
+        </p>
+
+        <br>
+
+        <h3>
+            "{{ object.title }}"
+        </h3>
+
+        <br>
+
+        <p>
+            This action cannot be undone.
+        </p>
+
+    </div>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <button
+            type="submit"
+            class="delete-button"
+        >
+            Delete Newsletter
+        </button>
+
+        <a
+            href="{% url 'newsletters' %}"
+            class="cancel-button"
+        >
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

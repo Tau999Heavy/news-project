@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}
+Articles
+{% endblock %}
+
+{% block content %}
+
+<div class="summary">
+
+    <h2>
+        Approved Articles
+    </h2>
+
+    <p>
+        Published articles available to readers.
+    </p>
+
+</div>
+
+{% for article in articles %}
+
+<div class="article-card">
+
+<div class="article-header">
+
+    <h2 class="article-title">
+        {{ article.title }}
+    </h2>
+
+    {% if article.can_delete %}
+
+    <a
+        href="{% url 'delete_article' article.id %}"
+        class="delete-link"
+    >
+        Delete
+    </a>
+
+    {% endif %}
+
+</div>
+
+    <p class="article-meta">
+
+        Author:
+        {{ article.author }}
+
+        <br>
+
+        Published:
+        {{ article.created_at }}
+
+    </p>
+
+    <p class="article-content">
+        {{ article.content }}
+    </p>
+
+</div>
+
+{% empty %}
+
+<div class="empty-state">
+
+    <h2>
+        No Approved Articles
+    </h2>
+
+    <p>
+        There are currently no published
+        articles available.
+    </p>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

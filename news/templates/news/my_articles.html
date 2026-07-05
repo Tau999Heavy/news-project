@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block title %}
+My Articles
+{% endblock %}
+
+{% block content %}
+
+<div class="summary">
+
+    <h2>
+        My Articles
+    </h2>
+
+    <p>
+        Monitor the progress of your submitted
+        articles through the editorial review
+        process.
+    </p>
+
+</div>
+
+<div class="dashboard-summary">
+
+    <div class="dashboard-card pending-card">
+
+        <h3>
+            Pending Review
+        </h3>
+
+        <p>
+            {{ pending_count }}
+        </p>
+
+    </div>
+
+    <div class="dashboard-card revision-card">
+
+        <h3>
+            Revisions Requested
+        </h3>
+
+        <p>
+            {{ revision_count }}
+        </p>
+
+    </div>
+
+    <div class="dashboard-card approved-card">
+
+        <h3>
+            Approved
+        </h3>
+
+        <p>
+            {{ approved_count }}
+        </p>
+
+    </div>
+
+</div>
+
+{% for article in articles %}
+
+<div class="article-card">
+
+    <div class="article-header">
+
+        <h2 class="article-title">
+            {{ article.title }}
+        </h2>
+
+        {% if article.can_delete %}
+
+        <a
+            href="{% url 'delete_article' article.id %}"
+            class="delete-link"
+        >
+            Delete
+        </a>
+
+        {% endif %}
+
+    </div>
+
+    {% if article.approved %}
+
+        <span class="status-approved">
+            Status: Approved
+        </span>
+
+    {% elif article.editor_feedback %}
+
+        <span class="status-revision">
+            Status: Revisions Requested
+        </span>
+
+    {% else %}
+
+        <span class="status-pending">
+            Status: Pending Review
+        </span>
+
+    {% endif %}
+
+    <p class="article-meta">
+
+        Submitted:
+        {{ article.created_at }}
+
+    </p>
+
+    {% if article.editor_feedback %}
+
+    <div class="editor-feedback">
+
+        <strong>
+            Editor's Feedback
+        </strong>
+
+        <br><br>
+
+        {{ article.editor_feedback }}
+
+    </div>
+
+    {% endif %}
+
+    <p class="article-content">
+
+        {{ article.content }}
+
+    </p>
+
+    {% if article.editor_feedback %}
+
+    <div class="article-actions">
+
+        <a
+            href="{% url 'update_article' article.id %}"
+            class="edit-link"
+        >
+            Edit Article
+        </a>
+
+        <form
+            method="post"
+            action="{% url 'resubmit_article' article.id %}"
+            class="inline-form"
+        >
+
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                class="resubmit-button"
+            >
+                Resubmit for Review
+            </button>
+
+        </form>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% empty %}
+
+<div class="empty-state">
+
+    <h2>
+        No Articles Yet
+    </h2>
+
+    <p>
+        You have not submitted any articles.
+    </p>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

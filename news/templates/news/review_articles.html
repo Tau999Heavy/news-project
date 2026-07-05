@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}
+Review Articles
+{% endblock %}
+
+{% block content %}
+
+<div class="summary">
+
+    <h2>
+        Articles Awaiting Approval
+    </h2>
+
+    <p>
+        Current pending articles:
+        <strong>
+            {{ articles|length }}
+        </strong>
+    </p>
+
+</div>
+
+{% for article in articles %}
+
+<div class="article-card">
+
+    <div class="article-header">
+
+        <h2 class="article-title">
+            {{ article.title }}
+        </h2>
+
+        {% if article.can_delete %}
+
+        <a
+            href="{% url 'delete_article' article.id %}"
+            class="delete-link"
+        >
+            Delete
+        </a>
+
+        {% endif %}
+
+    </div>
+
+    <p class="article-meta">
+
+        Author:
+        {{ article.author }}
+
+        <br>
+
+        Submitted:
+        {{ article.created_at }}
+
+    </p>
+
+    <p class="article-content">
+        {{ article.content }}
+    </p>
+
+    <div class="review-actions">
+
+        <form
+            method="post"
+            action="{% url 'approve_article' article.id %}"
+        >
+
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                class="approve-button"
+            >
+                Approve
+            </button>
+
+        </form>
+
+        <a
+            href="{% url 'request_revision' article.id %}"
+            class="revision-button"
+        >
+            Request Revisions
+        </a>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<div class="empty-state">
+
+    <h2>
+        Editorial Queue Cleared
+    </h2>
+
+    <p>
+        There are currently no articles awaiting editorial approval.
+    </p>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

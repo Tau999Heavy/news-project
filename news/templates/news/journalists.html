@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}
+Journalists
+{% endblock %}
+
+{% block content %}
+
+<div class="summary">
+
+    <h2>
+        Journalists
+    </h2>
+
+    <p>
+        Independent journalists and
+        contributors on the platform.
+    </p>
+
+</div>
+
+{% for journalist in journalists %}
+
+<div class="article-card">
+
+    <h2 class="article-title">
+        {{ journalist.username }}
+    </h2>
+
+    <p class="article-meta">
+
+        {{ journalist.email }}
+
+    </p>
+
+    <p class="article-content">
+
+        <strong>
+            Articles Published:
+        </strong>
+
+        {{ journalist.article_set.count }}
+
+        <br><br>
+
+        <strong>
+            Subscribers:
+        </strong>
+
+        {{ journalist.journalist_subscribers.count }}
+
+    </p>
+
+</div>
+
+{% empty %}
+
+<div class="empty-state">
+
+    <h2>
+        No Journalists Available
+    </h2>
+
+    <p>
+        There are currently no journalists
+        registered on the platform.
+    </p>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

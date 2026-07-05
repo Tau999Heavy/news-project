@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}
+Publishers
+{% endblock %}
+
+{% block content %}
+
+<div class="summary">
+
+    <h2>
+        Publishers
+    </h2>
+
+    <p>
+        News publishers available on the
+        platform.
+    </p>
+
+</div>
+
+{% for publisher in publishers %}
+
+<div class="article-card">
+
+    <h2 class="article-title">
+        {{ publisher.name }}
+    </h2>
+
+    <p class="article-content">
+
+        <strong>
+            Editors:
+        </strong>
+
+        {{ publisher.editors.count }}
+
+        <br><br>
+
+        <strong>
+            Journalists:
+        </strong>
+
+        {{ publisher.journalists.count }}
+
+    </p>
+
+</div>
+
+{% empty %}
+
+<div class="empty-state">
+
+    <h2>
+        No Publishers Available
+    </h2>
+
+    <p>
+        There are currently no publishers.
+    </p>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block content %}
+
+<div class="hero-card">
+
+    <h2>
+        News Project
+    </h2>
+
+    <p>
+        A role-based news publishing platform built with
+        Django, Django REST Framework, MariaDB, and
+        token authentication.
+    </p>
+
+</div>
+
+<div class="feature-grid">
+
+    <div class="feature-card">
+
+        <h2>
+            {{ article_count }}
+        </h2>
+
+        <p>
+            Approved Articles
+        </p>
+
+    </div>
+
+    <div class="feature-card">
+
+        <h2>
+            {{ publisher_count }}
+        </h2>
+
+        <p>
+            Publishers
+        </p>
+
+    </div>
+
+    <div class="feature-card">
+
+        <h2>
+            {{ journalist_count }}
+        </h2>
+
+        <p>
+            Journalists
+        </p>
+
+    </div>
+
+    <div class="feature-card">
+
+        <h2>
+            {{ newsletter_count }}
+        </h2>
+
+        <p>
+            Newsletters
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="feature-grid">
+
+    <div class="feature-card">
+
+        <h3>
+            Readers
+        </h3>
+
+        <p>
+            View approved articles, newsletters,
+            and subscribe to publishers or
+            journalists.
+        </p>
+
+    </div>
+
+    <div class="feature-card">
+
+        <h3>
+            Journalists
+        </h3>
+
+        <p>
+            Create and manage articles and
+            newsletters for subscribers.
+        </p>
+
+    </div>
+
+    <div class="feature-card">
+
+        <h3>
+            Editors
+        </h3>
+
+        <p>
+            Review and approve content before
+            publication.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="summary">
+
+    <h3>
+        Project Features
+    </h3>
+
+    <ul>
+        <li>REST API</li>
+        <li>Token Authentication</li>
+        <li>Role-Based Access Control</li>
+        <li>Article Approval Workflow</li>
+        <li>Email Notifications</li>
+        <li>MariaDB Integration</li>
+        <li>Automated Testing</li>
+    </ul>
+
+</div>
+
+{% endblock %}
