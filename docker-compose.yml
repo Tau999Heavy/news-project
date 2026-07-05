@@ -1,0 +1,40 @@
+services:
+  web:
+    build: .
+    container_name: news-web
+
+    volumes:
+      - .:/app
+
+    ports:
+      - "8000:8000"
+
+    environment:
+      DB_NAME: news_project
+      DB_USER: root
+      DB_PASSWORD: __REMOVED_PRIVATE_VALUE_2__
+      DB_HOST: db
+      DB_PORT: 3306
+
+    depends_on:
+      - db
+
+  db:
+    image: mariadb:11
+
+    container_name: news-db
+
+    restart: unless-stopped
+
+    environment:
+      MARIADB_ROOT_PASSWORD: __REMOVED_PRIVATE_VALUE_2__
+      MARIADB_DATABASE: news_project
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+volumes:
+  mariadb_data:

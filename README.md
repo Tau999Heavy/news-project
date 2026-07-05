@@ -479,6 +479,60 @@ The project includes:
 - Automated testing
 - Responsive user interface
 
-The application successfully meets the requirements of the capstone project
-while extending the specification with additional editorial workflow features
-and improved user experience.
+
+----------------------------------------------
+
+
+## Running with Docker Compose
+
+This project includes a Docker Compose configuration that starts both the Django web application and a MariaDB database in separate containers.
+
+### Prerequisites
+
+* Docker Desktop installed and running
+* Docker Compose (included with modern Docker Desktop)
+
+### Build and start the application
+
+From the project root, run:
+
+```bash
+docker compose up --build
+```
+
+Docker Compose will:
+
+* Build the Django application image.
+* Download and start a MariaDB container.
+* Create a private Docker network so the application and database can communicate.
+* Start the Django development server.
+
+Once the containers are running, open your browser and navigate to:
+
+```
+http://localhost:8000
+```
+
+### Stopping the application
+
+Press `Ctrl + C` in the terminal, then run:
+
+```bash
+docker compose down
+```
+
+The MariaDB data is stored in a persistent Docker volume, so your database will be retained between restarts.
+
+### Database configuration
+
+The application uses environment variables for database configuration. Default values are supplied through the Docker Compose configuration, making the project portable and easy to run on another machine without modifying the source code.
+
+## Project Structure
+
+* `news/` – Django application containing models, views, serializers, forms, templates and API endpoints.
+* `news_project/` – Django project configuration.
+* `docs/` – Sphinx source files and generated HTML documentation.
+* `Dockerfile` – Builds the Django application image.
+* `docker-compose.yml` – Starts the Django application together with a MariaDB database.
+* `.dockerignore` – Excludes unnecessary files from the Docker build context.
+* `requirements.txt` – Python package dependencies.
