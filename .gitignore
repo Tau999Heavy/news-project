@@ -138,6 +138,7 @@ GitHub.sublime-settings
 
 # Sphinx build cache
 docs/build/doctrees/
+docs/build/html/.doctrees/
 # Private configuration and safe distributable template
 .env
 .env.*

@@ -1713,7 +1713,8 @@ object the first time, the query is executed.</p>
 <section id="news-permissions">
 <h2>news.permissions<a class="headerlink" href="#news-permissions" title="Link to this heading"></a></h2>
 <p>DRF role, Editor-group and ownership permissions.</p>
-<p id="module-news.permissions">Custom permission classes for the News Project.</p>
+<p id="module-news.permissions">DRF access checks for reader, journalist and editorial API actions.</p>
+<p>Article object checks delegate ownership decisions to the model helpers.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="news.permissions.IsReader">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.permissions.</span></span><span class="sig-name descname"><span class="pre">IsReader</span></span><a class="reference internal" href="_modules/news/permissions.html#IsReader"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.IsReader" title="Link to this definition"></a></dt>
@@ -1722,7 +1723,7 @@ object the first time, the query is executed.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="news.permissions.IsReader.has_permission">
 <span class="sig-name descname"><span class="pre">has_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/permissions.html#IsReader.has_permission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.IsReader.has_permission" title="Link to this definition"></a></dt>
-<dd><p>Return <cite>True</cite> if permission is granted, <cite>False</cite> otherwise.</p>
+<dd><p>Require an authenticated account with the reader role.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1735,7 +1736,7 @@ object the first time, the query is executed.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="news.permissions.IsJournalist.has_permission">
 <span class="sig-name descname"><span class="pre">has_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/permissions.html#IsJournalist.has_permission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.IsJournalist.has_permission" title="Link to this definition"></a></dt>
-<dd><p>Return <cite>True</cite> if permission is granted, <cite>False</cite> otherwise.</p>
+<dd><p>Require an authenticated account with the journalist role.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1748,7 +1749,7 @@ object the first time, the query is executed.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="news.permissions.IsEditor.has_permission">
 <span class="sig-name descname"><span class="pre">has_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/permissions.html#IsEditor.has_permission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.IsEditor.has_permission" title="Link to this definition"></a></dt>
-<dd><p>Return <cite>True</cite> if permission is granted, <cite>False</cite> otherwise.</p>
+<dd><p>Require active editor-role, Editor-group or superuser access.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1761,13 +1762,13 @@ object the first time, the query is executed.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="news.permissions.IsEditorOrJournalist.has_permission">
 <span class="sig-name descname"><span class="pre">has_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/permissions.html#IsEditorOrJournalist.has_permission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.IsEditorOrJournalist.has_permission" title="Link to this definition"></a></dt>
-<dd><p>Return <cite>True</cite> if permission is granted, <cite>False</cite> otherwise.</p>
+<dd><p>Allow editorial users or journalists to reach the object checks.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="news.permissions.IsEditorOrJournalist.has_object_permission">
 <span class="sig-name descname"><span class="pre">has_object_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/permissions.html#IsEditorOrJournalist.has_object_permission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.IsEditorOrJournalist.has_object_permission" title="Link to this definition"></a></dt>
-<dd><p>Return <cite>True</cite> if permission is granted, <cite>False</cite> otherwise.</p>
+<dd><p>Use deletion rules for DELETE and editing rules for other methods.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1941,17 +1942,49 @@ object the first time, the query is executed.</p>
 <section id="news-subscriptions">
 <h2>news.subscriptions<a class="headerlink" href="#news-subscriptions" title="Link to this heading"></a></h2>
 <p>Forward/reverse subscription validation and invalid-link cleanup.</p>
-<p id="module-news.subscriptions">Validate subscription changes and remove links invalidated by role changes.</p>
+<p id="module-news.subscriptions">Enforce reader subscriptions and repair links after account-role changes.</p>
+<p>Related-manager signals call the validator before adding links. Imports and
+bulk updates that bypass signals can use the cleanup helper afterwards.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="news.subscriptions.validate_subscription_add">
 <span class="sig-prename descclassname"><span class="pre">news.subscriptions.</span></span><span class="sig-name descname"><span class="pre">validate_subscription_add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">instance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pk_set</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reverse</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">using</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">journalists</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/subscriptions.html#validate_subscription_add"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.subscriptions.validate_subscription_add" title="Link to this definition"></a></dt>
-<dd><p>Check saved roles for both forward and reverse related-manager additions.</p>
+<dd><p>Reject links whose stored account roles cannot form a subscription.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>instance</strong> – Account or publisher on the related manager being changed.</p></li>
+<li><p><strong>pk_set</strong> – Primary keys proposed for addition by the manager.</p></li>
+<li><p><strong>reverse</strong> – Whether the change comes from the reverse manager.</p></li>
+<li><p><strong>using</strong> – Database alias supplied by the many-to-many signal.</p></li>
+<li><p><strong>journalists</strong> – Whether targets are journalists rather than publishers.</p></li>
+</ul>
+</dd>
+</dl>
+<p>Call within the related manager’s transaction: stored role rows are
+locked to serialize additions with concurrent role changes.</p>
+<p>Raises <cite>django.core.exceptions.ValidationError</cite> if a subscriber is not
+a reader, or a journalist subscription targets another account role.</p>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="news.subscriptions.cleanup_subscriptions">
 <span class="sig-prename descclassname"><span class="pre">news.subscriptions.</span></span><span class="sig-name descname"><span class="pre">cleanup_subscriptions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">using</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'default'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/subscriptions.html#cleanup_subscriptions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.subscriptions.cleanup_subscriptions" title="Link to this definition"></a></dt>
-<dd><p>Remove invalid links, optionally limited to one account’s role change.</p>
+<dd><p>Delete invalid subscription links atomically, preserving valid links.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>using</strong> – Database alias containing the subscriptions to repair.</p></li>
+<li><p><strong>user_id</strong> – Optional account ID; checks links owned by that account
+and journalist links targeting it. None checks all accounts.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Counts of deleted publisher and journalist links, in order.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
 </dd></dl>
 
 </section>

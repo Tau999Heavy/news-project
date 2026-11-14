@@ -8,6 +8,7 @@
   <title>news.permissions &mdash; News Project documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=59525ea0" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -45,9 +46,19 @@
 <li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#prerequisites">Prerequisites</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#create-a-mariadb-database">Create a MariaDB database</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#configure-credentials-and-start-django">Configure credentials and start Django</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#manage-account-passwords-in-administration">Manage account passwords in administration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#role-setup-and-legacy-data">Role setup and legacy data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#run-with-docker-compose">Run with Docker Compose</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#build-and-read-this-documentation">Build and read this documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#verification-limits">Verification limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../configuration.html">Private configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../configuration.html#module-news_project.environment">Loader reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../configuration.html#news_project.environment.load_project_environment"><code class="docutils literal notranslate"><span class="pre">load_project_environment()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../configuration.html#news_project.environment.required_environment"><code class="docutils literal notranslate"><span class="pre">required_environment()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../workflows.html">Roles and application workflows</a><ul>
@@ -56,6 +67,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../workflows.html#reading-and-subscriptions">Reading and subscriptions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../workflows.html#articles-newsletters-and-publishers">Articles, newsletters and publishers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../workflows.html#approval-notification-and-logging">Approval, notification and logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workflows.html#django-administration-approval">Django administration approval</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../api.html">REST API guide</a><ul>
@@ -109,6 +121,10 @@
 <li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_roles">news.test_roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_subscription_roles">news.test_subscription_roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.tests">news.tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_database_readiness">news.test_database_readiness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_admin_passwords">news.test_admin_passwords</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_admin_approval">news.test_admin_approval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_configuration">news.test_configuration</a></li>
 </ul>
 </li>
 </ul>
@@ -140,7 +156,10 @@
            <div itemprop="articleBody">
              
   <h1>Source code for news.permissions</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Custom permission classes for the News Project.&quot;&quot;&quot;</span>
+<span></span><span class="sd">&quot;&quot;&quot;DRF access checks for reader, journalist and editorial API actions.</span>
+
+<span class="sd">Article object checks delegate ownership decisions to the model helpers.</span>
+<span class="sd">&quot;&quot;&quot;</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.permissions</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">BasePermission</span><span class="p">,</span>
@@ -159,6 +178,7 @@
         <span class="n">request</span><span class="p">,</span>
         <span class="n">view</span><span class="p">,</span>
     <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Require an authenticated account with the reader role.&quot;&quot;&quot;</span>
 
         <span class="k">return</span> <span class="p">(</span>
             <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">is_authenticated</span>
@@ -181,6 +201,7 @@
         <span class="n">request</span><span class="p">,</span>
         <span class="n">view</span>
     <span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Require an authenticated account with the journalist role.&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="p">(</span>
             <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">is_authenticated</span>
             <span class="ow">and</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">role</span>
@@ -198,6 +219,7 @@
 <div class="viewcode-block" id="IsEditor.has_permission">
 <a class="viewcode-back" href="../../news.html#news.permissions.IsEditor.has_permission">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">has_permission</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">view</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Require active editor-role, Editor-group or superuser access.&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">is_authenticated</span> <span class="ow">and</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">has_editor_access</span></div>
 </div>
 
@@ -211,6 +233,7 @@
 <div class="viewcode-block" id="IsEditorOrJournalist.has_permission">
 <a class="viewcode-back" href="../../news.html#news.permissions.IsEditorOrJournalist.has_permission">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">has_permission</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">view</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Allow editorial users or journalists to reach the object checks.&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">is_authenticated</span> <span class="ow">and</span> <span class="p">(</span>
             <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">has_editor_access</span>
             <span class="ow">or</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">role</span> <span class="o">==</span> <span class="s2">&quot;journalist&quot;</span>
@@ -220,6 +243,7 @@
 <div class="viewcode-block" id="IsEditorOrJournalist.has_object_permission">
 <a class="viewcode-back" href="../../news.html#news.permissions.IsEditorOrJournalist.has_object_permission">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">has_object_permission</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">view</span><span class="p">,</span> <span class="n">obj</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Use deletion rules for DELETE and editing rules for other methods.&quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;DELETE&quot;</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">obj</span><span class="o">.</span><span class="n">can_be_deleted_by</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">obj</span><span class="o">.</span><span class="n">can_be_edited_by</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span></div>
@@ -235,7 +259,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Milan David Svoboda.
-      <span class="lastupdated">Last updated on 10 November 2026.
+      <span class="lastupdated">Last updated on 14 November 2026.
       </span></p>
   </div>
 
