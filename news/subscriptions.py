@@ -24,9 +24,8 @@ def validate_subscription_add(instance, pk_set, reverse, using, journalists=Fals
     Call within the related manager's transaction: stored role rows are
     locked to serialize additions with concurrent role changes.
 
-    Raises:
-        ValidationError: A subscriber is not a reader, or a journalist
-            subscription targets an account with another role.
+    Raises `django.core.exceptions.ValidationError` if a subscriber is not
+    a reader, or a journalist subscription targets another account role.
     """
     subscriber_ids = set(pk_set) if reverse else {instance.pk}
     journalist_ids = (
