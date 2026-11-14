@@ -1,18 +1,9 @@
-news.management package
-=======================
+Management commands
+===================
 
-Subpackages
------------
+Operational commands for initial setup and maintenance of legacy data.
 
 .. toctree::
-   :maxdepth: 4
+   :maxdepth: 2
 
    news.management.commands
-
-Module contents
----------------
-
-.. automodule:: news.management
-   :members:
-   :show-inheritance:
-   :undoc-members:

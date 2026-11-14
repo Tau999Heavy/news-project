@@ -1,0 +1,359 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>news.test_configuration &mdash; News Project documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=59525ea0" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            News Project
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Local setup and documentation builds</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#create-a-mariadb-database">Create a MariaDB database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#configure-credentials-and-start-django">Configure credentials and start Django</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#manage-account-passwords-in-administration">Manage account passwords in administration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#role-setup-and-legacy-data">Role setup and legacy data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#run-with-docker-compose">Run with Docker Compose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#build-and-read-this-documentation">Build and read this documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#verification-limits">Verification limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../configuration.html">Private configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../configuration.html#module-news_project.environment">Loader reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../configuration.html#news_project.environment.load_project_environment"><code class="docutils literal notranslate"><span class="pre">load_project_environment()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../configuration.html#news_project.environment.required_environment"><code class="docutils literal notranslate"><span class="pre">required_environment()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../workflows.html">Roles and application workflows</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../workflows.html#permissions">Permissions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workflows.html#registration-and-login">Registration and login</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workflows.html#reading-and-subscriptions">Reading and subscriptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workflows.html#articles-newsletters-and-publishers">Articles, newsletters and publishers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workflows.html#approval-notification-and-logging">Approval, notification and logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workflows.html#django-administration-approval">Django administration approval</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../api.html">REST API guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#authentication">Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#required-endpoints">Required endpoints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#legacy-aliases-and-draft-access">Legacy aliases and draft access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#article-validation">Article validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#internal-approval-logging">Internal approval logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#serializers-and-api-scope">Serializers and API scope</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../testing.html">Testing and verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../testing.html#run-checks">Run checks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../testing.html#coverage">Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../testing.html#last-verified-baseline">Last verified baseline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../testing.html#check-the-documentation-itself">Check the documentation itself</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../modules.html">Python API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../news.html">Application reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../news.management.html">Management commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.migrations.html">Migration reference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-admin">news.admin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-api-urls">news.api_urls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-api-views">news.api_views</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-approval">news.approval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-apps">news.apps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-forms">news.forms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-models">news.models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-permissions">news.permissions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-permissions-setup">news.permissions_setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-serializers">news.serializers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-signals">news.signals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-subscriptions">news.subscriptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-urls">news.urls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-views">news.views</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../news.tests.html">Automated test reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_api_routes">news.test_api_routes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_approval">news.test_approval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_article_deletion">news.test_article_deletion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_article_editing">news.test_article_editing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_article_publishers">news.test_article_publishers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_editor_group">news.test_editor_group</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_email_uniqueness">news.test_email_uniqueness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_protected_access">news.test_protected_access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_roles">news.test_roles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_subscription_roles">news.test_subscription_roles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.tests">news.tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_database_readiness">news.test_database_readiness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_admin_passwords">news.test_admin_passwords</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_admin_approval">news.test_admin_approval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_configuration">news.test_configuration</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">News Project</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">news.test_configuration</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for news.test_configuration</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;Private configuration must work without publishing or defaulting secrets.&quot;&quot;&quot;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemporaryDirectory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">unittest.mock</span><span class="w"> </span><span class="kn">import</span> <span class="n">patch</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImproperlyConfigured</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.test</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimpleTestCase</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">news_project.environment</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_project_environment</span><span class="p">,</span> <span class="n">required_environment</span>
+
+
+<div class="viewcode-block" id="PrivateConfigurationTests">
+<a class="viewcode-back" href="../../news.tests.html#news.test_configuration.PrivateConfigurationTests">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PrivateConfigurationTests</span><span class="p">(</span><span class="n">SimpleTestCase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Check local files, environment precedence and fresh settings imports.&quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="PrivateConfigurationTests.setUp">
+<a class="viewcode-back" href="../../news.tests.html#news.test_configuration.PrivateConfigurationTests.setUp">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">temporary</span> <span class="o">=</span> <span class="n">TemporaryDirectory</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">addCleanup</span><span class="p">(</span><span class="n">temporary</span><span class="o">.</span><span class="n">cleanup</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">root</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">temporary</span><span class="o">.</span><span class="n">name</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PrivateConfigurationTests.test_project_file_supplies_missing_environment_values">
+<a class="viewcode-back" href="../../news.tests.html#news.test_configuration.PrivateConfigurationTests.test_project_file_supplies_missing_environment_values">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_project_file_supplies_missing_environment_values</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span> <span class="o">/</span> <span class="s2">&quot;.env&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+            <span class="s2">&quot;PRIVATE_SAMPLE=&#39;from-file&#39;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span>
+        <span class="p">)</span>
+        <span class="k">with</span> <span class="n">patch</span><span class="o">.</span><span class="n">dict</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">,</span> <span class="p">{},</span> <span class="n">clear</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">load_project_environment</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">required_environment</span><span class="p">(</span><span class="s2">&quot;PRIVATE_SAMPLE&quot;</span><span class="p">),</span> <span class="s2">&quot;from-file&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PrivateConfigurationTests.test_existing_environment_takes_precedence_over_the_file">
+<a class="viewcode-back" href="../../news.tests.html#news.test_configuration.PrivateConfigurationTests.test_existing_environment_takes_precedence_over_the_file">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_existing_environment_takes_precedence_over_the_file</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span> <span class="o">/</span> <span class="s2">&quot;.env&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+            <span class="s2">&quot;PRIVATE_SAMPLE=&#39;from-file&#39;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span>
+        <span class="p">)</span>
+        <span class="k">with</span> <span class="n">patch</span><span class="o">.</span><span class="n">dict</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;PRIVATE_SAMPLE&quot;</span><span class="p">:</span> <span class="s2">&quot;from-environment&quot;</span><span class="p">},</span> <span class="n">clear</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="n">load_project_environment</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">required_environment</span><span class="p">(</span><span class="s2">&quot;PRIVATE_SAMPLE&quot;</span><span class="p">),</span> <span class="s2">&quot;from-environment&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PrivateConfigurationTests.test_secret_values_are_not_interpolated">
+<a class="viewcode-back" href="../../news.tests.html#news.test_configuration.PrivateConfigurationTests.test_secret_values_are_not_interpolated">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_secret_values_are_not_interpolated</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span> <span class="o">/</span> <span class="s2">&quot;.env&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+            <span class="s2">&quot;PRIVATE_SAMPLE=&#39;keep#$</span><span class="si">{OTHER_SAMPLE}</span><span class="s2">&#39;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span>
+        <span class="p">)</span>
+        <span class="k">with</span> <span class="n">patch</span><span class="o">.</span><span class="n">dict</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;OTHER_SAMPLE&quot;</span><span class="p">:</span> <span class="s2">&quot;must-not-expand&quot;</span><span class="p">},</span> <span class="n">clear</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="n">load_project_environment</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span>
+                <span class="n">required_environment</span><span class="p">(</span><span class="s2">&quot;PRIVATE_SAMPLE&quot;</span><span class="p">),</span> <span class="s2">&quot;keep#$</span><span class="si">{OTHER_SAMPLE}</span><span class="s2">&quot;</span>
+            <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PrivateConfigurationTests.test_missing_file_still_allows_environment_only_configuration">
+<a class="viewcode-back" href="../../news.tests.html#news.test_configuration.PrivateConfigurationTests.test_missing_file_still_allows_environment_only_configuration">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_missing_file_still_allows_environment_only_configuration</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">with</span> <span class="n">patch</span><span class="o">.</span><span class="n">dict</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;PRIVATE_SAMPLE&quot;</span><span class="p">:</span> <span class="s2">&quot;provided&quot;</span><span class="p">},</span> <span class="n">clear</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertFalse</span><span class="p">(</span><span class="n">load_project_environment</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">required_environment</span><span class="p">(</span><span class="s2">&quot;PRIVATE_SAMPLE&quot;</span><span class="p">),</span> <span class="s2">&quot;provided&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PrivateConfigurationTests.test_parent_directory_files_are_not_used">
+<a class="viewcode-back" href="../../news.tests.html#news.test_configuration.PrivateConfigurationTests.test_parent_directory_files_are_not_used">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_parent_directory_files_are_not_used</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span> <span class="o">/</span> <span class="s2">&quot;.env&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+            <span class="s2">&quot;PRIVATE_SAMPLE=&#39;parent-value&#39;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span>
+        <span class="p">)</span>
+        <span class="n">child</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">root</span> <span class="o">/</span> <span class="s2">&quot;project&quot;</span>
+        <span class="n">child</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+        <span class="k">with</span> <span class="n">patch</span><span class="o">.</span><span class="n">dict</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">,</span> <span class="p">{},</span> <span class="n">clear</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertFalse</span><span class="p">(</span><span class="n">load_project_environment</span><span class="p">(</span><span class="n">child</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s2">&quot;PRIVATE_SAMPLE&quot;</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PrivateConfigurationTests.test_missing_or_blank_required_values_fail_with_configuration_help">
+<a class="viewcode-back" href="../../news.tests.html#news.test_configuration.PrivateConfigurationTests.test_missing_or_blank_required_values_fail_with_configuration_help">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_missing_or_blank_required_values_fail_with_configuration_help</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="s2">&quot;   &quot;</span><span class="p">):</span>
+            <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">subTest</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">value</span><span class="p">),</span> <span class="n">patch</span><span class="o">.</span><span class="n">dict</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">,</span> <span class="p">{},</span> <span class="n">clear</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;PRIVATE_SAMPLE&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+                <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaisesMessage</span><span class="p">(</span>
+                    <span class="n">ImproperlyConfigured</span><span class="p">,</span> <span class="s2">&quot;Set PRIVATE_SAMPLE&quot;</span>
+                <span class="p">):</span>
+                    <span class="n">required_environment</span><span class="p">(</span><span class="s2">&quot;PRIVATE_SAMPLE&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PrivateConfigurationTests.test_valid_values_are_returned_without_changing_password_characters">
+<a class="viewcode-back" href="../../news.tests.html#news.test_configuration.PrivateConfigurationTests.test_valid_values_are_returned_without_changing_password_characters">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_valid_values_are_returned_without_changing_password_characters</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">with</span> <span class="n">patch</span><span class="o">.</span><span class="n">dict</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;PRIVATE_SAMPLE&quot;</span><span class="p">:</span> <span class="s2">&quot;  exact#value$  &quot;</span><span class="p">},</span> <span class="n">clear</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span>
+                <span class="n">required_environment</span><span class="p">(</span><span class="s2">&quot;PRIVATE_SAMPLE&quot;</span><span class="p">),</span> <span class="s2">&quot;  exact#value$  &quot;</span>
+            <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PrivateConfigurationTests.settings_process">
+<a class="viewcode-back" href="../../news.tests.html#news.test_configuration.PrivateConfigurationTests.settings_process">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">settings_process</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">local_file</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Import an isolated settings copy without reading the real local .env.&quot;&quot;&quot;</span>
+        <span class="n">package</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">root</span> <span class="o">/</span> <span class="s2">&quot;news_project&quot;</span>
+        <span class="n">package</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+        <span class="n">source</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parents</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="s2">&quot;news_project&quot;</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;__init__.py&quot;</span><span class="p">,</span> <span class="s2">&quot;environment.py&quot;</span><span class="p">,</span> <span class="s2">&quot;settings.py&quot;</span><span class="p">):</span>
+            <span class="n">shutil</span><span class="o">.</span><span class="n">copyfile</span><span class="p">(</span><span class="n">source</span> <span class="o">/</span> <span class="n">name</span><span class="p">,</span> <span class="n">package</span> <span class="o">/</span> <span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">local_file</span><span class="p">:</span>
+            <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span> <span class="o">/</span> <span class="s2">&quot;.env&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">local_file</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span>
+        <span class="n">environment</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;DJANGO_SECRET_KEY&quot;</span><span class="p">,</span> <span class="s2">&quot;DB_PASSWORD&quot;</span><span class="p">,</span> <span class="s2">&quot;PYTHON_DOTENV_DISABLED&quot;</span><span class="p">):</span>
+            <span class="n">environment</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">environment</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+        <span class="n">environment</span><span class="p">[</span><span class="s2">&quot;PYTHONPATH&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span><span class="p">)</span>
+        <span class="n">script</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="s2">&quot;import json; from news_project import settings; &quot;</span>
+            <span class="s2">&quot;print(json.dumps({&#39;key&#39;: bool(settings.SECRET_KEY), &quot;</span>
+            <span class="s2">&quot;&#39;password&#39;: bool(settings.DATABASES[&#39;default&#39;][&#39;PASSWORD&#39;]), &quot;</span>
+            <span class="s2">&quot;&#39;engine&#39;: settings.DATABASES[&#39;default&#39;][&#39;ENGINE&#39;]}))&quot;</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+            <span class="p">[</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s2">&quot;-B&quot;</span><span class="p">,</span> <span class="s2">&quot;-c&quot;</span><span class="p">,</span> <span class="n">script</span><span class="p">],</span> <span class="n">cwd</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span><span class="p">,</span> <span class="n">env</span><span class="o">=</span><span class="n">environment</span><span class="p">,</span>
+            <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PrivateConfigurationTests.test_fresh_settings_require_a_supplied_django_signing_key">
+<a class="viewcode-back" href="../../news.tests.html#news.test_configuration.PrivateConfigurationTests.test_fresh_settings_require_a_supplied_django_signing_key">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_fresh_settings_require_a_supplied_django_signing_key</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">settings_process</span><span class="p">({</span><span class="s2">&quot;DB_PASSWORD&quot;</span><span class="p">:</span> <span class="s2">&quot;non-live-test-value&quot;</span><span class="p">})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotEqual</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returncode</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">&quot;Set DJANGO_SECRET_KEY&quot;</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s2">&quot;non-live-test-value&quot;</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PrivateConfigurationTests.test_fresh_settings_require_a_supplied_database_password">
+<a class="viewcode-back" href="../../news.tests.html#news.test_configuration.PrivateConfigurationTests.test_fresh_settings_require_a_supplied_database_password">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_fresh_settings_require_a_supplied_database_password</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">settings_process</span><span class="p">({</span>
+            <span class="s2">&quot;DJANGO_SECRET_KEY&quot;</span><span class="p">:</span> <span class="s2">&quot;non-live-test-signing-key&quot;</span><span class="p">,</span>
+        <span class="p">})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotEqual</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returncode</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">&quot;Set DB_PASSWORD&quot;</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span><span class="s2">&quot;non-live-test-signing-key&quot;</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="PrivateConfigurationTests.test_fresh_settings_can_load_private_file_configuration">
+<a class="viewcode-back" href="../../news.tests.html#news.test_configuration.PrivateConfigurationTests.test_fresh_settings_can_load_private_file_configuration">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_fresh_settings_can_load_private_file_configuration</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">settings_process</span><span class="p">({},</span> <span class="p">(</span>
+            <span class="s2">&quot;DJANGO_SECRET_KEY=&#39;non-live-test-signing-key&#39;</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="s2">&quot;DB_PASSWORD=&#39;non-live-test-value&#39;</span><span class="se">\n</span><span class="s2">&quot;</span>
+        <span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">returncode</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">stdout</span><span class="p">),</span> <span class="p">{</span>
+            <span class="s2">&quot;key&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;password&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;engine&quot;</span><span class="p">:</span> <span class="s2">&quot;django.db.backends.mysql&quot;</span><span class="p">,</span>
+        <span class="p">})</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Milan David Svoboda.
+      <span class="lastupdated">Last updated on 14 November 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

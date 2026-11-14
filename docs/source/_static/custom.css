@@ -1,0 +1,26 @@
+/* Keep guide tables readable instead of forcing descriptions onto one line. */
+.wy-table-responsive table.docutils td,
+.wy-table-responsive table.docutils th {
+    white-space: normal;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.rst-content table.docutils code.literal,
+.rst-content table.docutils code.literal .pre {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 767px) {
+    .wy-table-responsive table.docutils td,
+    .wy-table-responsive table.docutils th {
+        padding: 8px;
+    }
+
+    .wy-table-responsive table.docutils td:first-child,
+    .wy-table-responsive table.docutils th:first-child {
+        min-width: 5em;
+        overflow-wrap: normal;
+    }
+}

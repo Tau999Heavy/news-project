@@ -6,9 +6,10 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>news.migrations package &mdash; News Project 1.0 documentation</title>
+  <title>Migration reference &mdash; News Project documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=59525ea0" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
@@ -18,7 +19,9 @@
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
-    <link rel="search" title="Search" href="search.html" /> 
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Automated test reference" href="news.tests.html" />
+    <link rel="prev" title="Setup and maintenance command reference" href="news.management.commands.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -40,48 +43,97 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <!-- Local TOC -->
-              <div class="local-toc"><ul>
-<li><a class="reference internal" href="#">news.migrations package</a><ul>
-<li><a class="reference internal" href="#submodules">Submodules</a></li>
-<li><a class="reference internal" href="#module-news.migrations.0001_initial">news.migrations.0001_initial module</a><ul>
-<li><a class="reference internal" href="#news.migrations.0001_initial.Migration"><code class="docutils literal notranslate"><span class="pre">Migration</span></code></a><ul>
-<li><a class="reference internal" href="#news.migrations.0001_initial.Migration.initial"><code class="docutils literal notranslate"><span class="pre">Migration.initial</span></code></a></li>
-<li><a class="reference internal" href="#news.migrations.0001_initial.Migration.dependencies"><code class="docutils literal notranslate"><span class="pre">Migration.dependencies</span></code></a></li>
-<li><a class="reference internal" href="#news.migrations.0001_initial.Migration.operations"><code class="docutils literal notranslate"><span class="pre">Migration.operations</span></code></a></li>
+              <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Local setup and documentation builds</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#create-a-mariadb-database">Create a MariaDB database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#configure-credentials-and-start-django">Configure credentials and start Django</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#manage-account-passwords-in-administration">Manage account passwords in administration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#role-setup-and-legacy-data">Role setup and legacy data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#run-with-docker-compose">Run with Docker Compose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#build-and-read-this-documentation">Build and read this documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#verification-limits">Verification limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Private configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#module-news_project.environment">Loader reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#news_project.environment.load_project_environment"><code class="docutils literal notranslate"><span class="pre">load_project_environment()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#news_project.environment.required_environment"><code class="docutils literal notranslate"><span class="pre">required_environment()</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a class="reference internal" href="#module-news.migrations.0002_article_approvedarticlelog_newsletter_publisher_and_more">news.migrations.0002_article_approvedarticlelog_newsletter_publisher_and_more module</a><ul>
-<li><a class="reference internal" href="#news.migrations.0002_article_approvedarticlelog_newsletter_publisher_and_more.Migration"><code class="docutils literal notranslate"><span class="pre">Migration</span></code></a><ul>
-<li><a class="reference internal" href="#news.migrations.0002_article_approvedarticlelog_newsletter_publisher_and_more.Migration.dependencies"><code class="docutils literal notranslate"><span class="pre">Migration.dependencies</span></code></a></li>
-<li><a class="reference internal" href="#news.migrations.0002_article_approvedarticlelog_newsletter_publisher_and_more.Migration.operations"><code class="docutils literal notranslate"><span class="pre">Migration.operations</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="workflows.html">Roles and application workflows</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="workflows.html#permissions">Permissions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows.html#registration-and-login">Registration and login</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows.html#reading-and-subscriptions">Reading and subscriptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows.html#articles-newsletters-and-publishers">Articles, newsletters and publishers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows.html#approval-notification-and-logging">Approval, notification and logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows.html#django-administration-approval">Django administration approval</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">REST API guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#authentication">Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#required-endpoints">Required endpoints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#legacy-aliases-and-draft-access">Legacy aliases and draft access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#article-validation">Article validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#internal-approval-logging">Internal approval logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#serializers-and-api-scope">Serializers and API scope</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing and verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#run-checks">Run checks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#coverage">Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#last-verified-baseline">Last verified baseline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#check-the-documentation-itself">Check the documentation itself</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">Python API reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="news.html">Application reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="news.management.html">Management commands</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Migration reference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-admin">news.admin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-api-urls">news.api_urls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-api-views">news.api_views</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-approval">news.approval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-apps">news.apps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-forms">news.forms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-models">news.models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-permissions">news.permissions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-permissions-setup">news.permissions_setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-serializers">news.serializers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-signals">news.signals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-subscriptions">news.subscriptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-urls">news.urls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-views">news.views</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="news.tests.html">Automated test reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_api_routes">news.test_api_routes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_approval">news.test_approval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_article_deletion">news.test_article_deletion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_article_editing">news.test_article_editing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_article_publishers">news.test_article_publishers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_editor_group">news.test_editor_group</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_email_uniqueness">news.test_email_uniqueness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_protected_access">news.test_protected_access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_roles">news.test_roles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_subscription_roles">news.test_subscription_roles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.tests">news.tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_database_readiness">news.test_database_readiness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_admin_passwords">news.test_admin_passwords</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_admin_approval">news.test_admin_approval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_configuration">news.test_configuration</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a class="reference internal" href="#module-news.migrations.0003_customuser_subscribed_journalists_and_more">news.migrations.0003_customuser_subscribed_journalists_and_more module</a><ul>
-<li><a class="reference internal" href="#news.migrations.0003_customuser_subscribed_journalists_and_more.Migration"><code class="docutils literal notranslate"><span class="pre">Migration</span></code></a><ul>
-<li><a class="reference internal" href="#news.migrations.0003_customuser_subscribed_journalists_and_more.Migration.dependencies"><code class="docutils literal notranslate"><span class="pre">Migration.dependencies</span></code></a></li>
-<li><a class="reference internal" href="#news.migrations.0003_customuser_subscribed_journalists_and_more.Migration.operations"><code class="docutils literal notranslate"><span class="pre">Migration.operations</span></code></a></li>
 </ul>
-</li>
-</ul>
-</li>
-<li><a class="reference internal" href="#module-news.migrations.0004_article_editor_feedback">news.migrations.0004_article_editor_feedback module</a><ul>
-<li><a class="reference internal" href="#news.migrations.0004_article_editor_feedback.Migration"><code class="docutils literal notranslate"><span class="pre">Migration</span></code></a><ul>
-<li><a class="reference internal" href="#news.migrations.0004_article_editor_feedback.Migration.dependencies"><code class="docutils literal notranslate"><span class="pre">Migration.dependencies</span></code></a></li>
-<li><a class="reference internal" href="#news.migrations.0004_article_editor_feedback.Migration.operations"><code class="docutils literal notranslate"><span class="pre">Migration.operations</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li><a class="reference internal" href="#module-news.migrations">Module contents</a></li>
-</ul>
-</li>
-</ul>
-</div>
+
         </div>
       </div>
     </nav>
@@ -96,7 +148,9 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">news.migrations package</li>
+          <li class="breadcrumb-item"><a href="modules.html">Python API reference</a></li>
+          <li class="breadcrumb-item"><a href="news.html">Application reference</a></li>
+      <li class="breadcrumb-item active">Migration reference</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/news.migrations.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -106,17 +160,25 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="news-migrations-package">
-<h1>news.migrations package<a class="headerlink" href="#news-migrations-package" title="Link to this heading"></a></h1>
-<section id="submodules">
-<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
-</section>
+  <section id="migration-reference">
+<h1>Migration reference<a class="headerlink" href="#migration-reference" title="Link to this heading"></a></h1>
+<p>Apply migrations with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">migrate</span></code>. These operations create
+or update the MariaDB schema; they do not import records from SQLite.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">0001</span></code> creates the custom user model.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">0002</span></code> adds publishers, articles, newsletters and approval logs.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">0003</span></code> adds reader subscription relationships.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">0004</span></code> adds article revision feedback.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">0005</span></code> adds approval-event and email-delivery tracking.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">0006</span></code> validates existing addresses, normalizes optional emails and adds
+case-insensitive email uniqueness without merging or deleting users.</p></li>
+</ul>
 <section id="module-news.migrations.0001_initial">
-<span id="news-migrations-0001-initial-module"></span><h2>news.migrations.0001_initial module<a class="headerlink" href="#module-news.migrations.0001_initial" title="Link to this heading"></a></h2>
+<span id="news-migrations-0001-initial"></span><h2>news.migrations.0001_initial<a class="headerlink" href="#module-news.migrations.0001_initial" title="Link to this heading"></a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="news.migrations.0001_initial.Migration">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.migrations.0001_initial.</span></span><span class="sig-name descname"><span class="pre">Migration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">app_label</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/migrations/0001_initial.html#Migration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.migrations.0001_initial.Migration" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Migration</span></code></p>
+<dd><p>Bases: <code class="docutils literal notranslate"><span class="pre">django.db.migrations.migration.Migration</span></code></p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="news.migrations.0001_initial.Migration.initial">
 <span class="sig-name descname"><span class="pre">initial</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#news.migrations.0001_initial.Migration.initial" title="Link to this definition"></a></dt>
@@ -136,11 +198,11 @@
 
 </section>
 <section id="module-news.migrations.0002_article_approvedarticlelog_newsletter_publisher_and_more">
-<span id="news-migrations-0002-article-approvedarticlelog-newsletter-publisher-and-more-module"></span><h2>news.migrations.0002_article_approvedarticlelog_newsletter_publisher_and_more module<a class="headerlink" href="#module-news.migrations.0002_article_approvedarticlelog_newsletter_publisher_and_more" title="Link to this heading"></a></h2>
+<span id="news-migrations-0002-article-approvedarticlelog-newsletter-publisher-and-more"></span><h2>news.migrations.0002_article_approvedarticlelog_newsletter_publisher_and_more<a class="headerlink" href="#module-news.migrations.0002_article_approvedarticlelog_newsletter_publisher_and_more" title="Link to this heading"></a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="news.migrations.0002_article_approvedarticlelog_newsletter_publisher_and_more.Migration">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.migrations.0002_article_approvedarticlelog_newsletter_publisher_and_more.</span></span><span class="sig-name descname"><span class="pre">Migration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">app_label</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/migrations/0002_article_approvedarticlelog_newsletter_publisher_and_more.html#Migration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.migrations.0002_article_approvedarticlelog_newsletter_publisher_and_more.Migration" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Migration</span></code></p>
+<dd><p>Bases: <code class="docutils literal notranslate"><span class="pre">django.db.migrations.migration.Migration</span></code></p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="news.migrations.0002_article_approvedarticlelog_newsletter_publisher_and_more.Migration.dependencies">
 <span class="sig-name descname"><span class="pre">dependencies</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[('news',</span> <span class="pre">'0001_initial')]</span></span><a class="headerlink" href="#news.migrations.0002_article_approvedarticlelog_newsletter_publisher_and_more.Migration.dependencies" title="Link to this definition"></a></dt>
@@ -155,11 +217,11 @@
 
 </section>
 <section id="module-news.migrations.0003_customuser_subscribed_journalists_and_more">
-<span id="news-migrations-0003-customuser-subscribed-journalists-and-more-module"></span><h2>news.migrations.0003_customuser_subscribed_journalists_and_more module<a class="headerlink" href="#module-news.migrations.0003_customuser_subscribed_journalists_and_more" title="Link to this heading"></a></h2>
+<span id="news-migrations-0003-customuser-subscribed-journalists-and-more"></span><h2>news.migrations.0003_customuser_subscribed_journalists_and_more<a class="headerlink" href="#module-news.migrations.0003_customuser_subscribed_journalists_and_more" title="Link to this heading"></a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="news.migrations.0003_customuser_subscribed_journalists_and_more.Migration">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.migrations.0003_customuser_subscribed_journalists_and_more.</span></span><span class="sig-name descname"><span class="pre">Migration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">app_label</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/migrations/0003_customuser_subscribed_journalists_and_more.html#Migration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.migrations.0003_customuser_subscribed_journalists_and_more.Migration" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Migration</span></code></p>
+<dd><p>Bases: <code class="docutils literal notranslate"><span class="pre">django.db.migrations.migration.Migration</span></code></p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="news.migrations.0003_customuser_subscribed_journalists_and_more.Migration.dependencies">
 <span class="sig-name descname"><span class="pre">dependencies</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[('news',</span> <span class="pre">'0002_article_approvedarticlelog_newsletter_publisher_and_more')]</span></span><a class="headerlink" href="#news.migrations.0003_customuser_subscribed_journalists_and_more.Migration.dependencies" title="Link to this definition"></a></dt>
@@ -174,11 +236,11 @@
 
 </section>
 <section id="module-news.migrations.0004_article_editor_feedback">
-<span id="news-migrations-0004-article-editor-feedback-module"></span><h2>news.migrations.0004_article_editor_feedback module<a class="headerlink" href="#module-news.migrations.0004_article_editor_feedback" title="Link to this heading"></a></h2>
+<span id="news-migrations-0004-article-editor-feedback"></span><h2>news.migrations.0004_article_editor_feedback<a class="headerlink" href="#module-news.migrations.0004_article_editor_feedback" title="Link to this heading"></a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="news.migrations.0004_article_editor_feedback.Migration">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.migrations.0004_article_editor_feedback.</span></span><span class="sig-name descname"><span class="pre">Migration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">app_label</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/migrations/0004_article_editor_feedback.html#Migration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.migrations.0004_article_editor_feedback.Migration" title="Link to this definition"></a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Migration</span></code></p>
+<dd><p>Bases: <code class="docutils literal notranslate"><span class="pre">django.db.migrations.migration.Migration</span></code></p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="news.migrations.0004_article_editor_feedback.Migration.dependencies">
 <span class="sig-name descname"><span class="pre">dependencies</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[('news',</span> <span class="pre">'0003_customuser_subscribed_journalists_and_more')]</span></span><a class="headerlink" href="#news.migrations.0004_article_editor_feedback.Migration.dependencies" title="Link to this definition"></a></dt>
@@ -192,20 +254,80 @@
 </dd></dl>
 
 </section>
-<section id="module-news.migrations">
-<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-news.migrations" title="Link to this heading"></a></h2>
+<section id="module-news.migrations.0005_approval_delivery_tracking">
+<span id="news-migrations-0005-approval-delivery-tracking"></span><h2>news.migrations.0005_approval_delivery_tracking<a class="headerlink" href="#module-news.migrations.0005_approval_delivery_tracking" title="Link to this heading"></a></h2>
+<p>Track approval events without changing historical approval records.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="news.migrations.0005_approval_delivery_tracking.Migration">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.migrations.0005_approval_delivery_tracking.</span></span><span class="sig-name descname"><span class="pre">Migration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">app_label</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/migrations/0005_approval_delivery_tracking.html#Migration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.migrations.0005_approval_delivery_tracking.Migration" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="docutils literal notranslate"><span class="pre">django.db.migrations.migration.Migration</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.migrations.0005_approval_delivery_tracking.Migration.dependencies">
+<span class="sig-name descname"><span class="pre">dependencies</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[('news',</span> <span class="pre">'0004_article_editor_feedback')]</span></span><a class="headerlink" href="#news.migrations.0005_approval_delivery_tracking.Migration.dependencies" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.migrations.0005_approval_delivery_tracking.Migration.operations">
+<span class="sig-name descname"><span class="pre">operations</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[&lt;AddField</span>&#160; <span class="pre">model_name='article',</span> <span class="pre">name='approval_event_id',</span> <span class="pre">field=&lt;django.db.models.fields.UUIDField&gt;&gt;,</span> <span class="pre">&lt;AddField</span>&#160; <span class="pre">model_name='article',</span> <span class="pre">name='approval_email_sent_at',</span> <span class="pre">field=&lt;django.db.models.fields.DateTimeField&gt;&gt;,</span> <span class="pre">&lt;AddField</span>&#160; <span class="pre">model_name='approvedarticlelog',</span> <span class="pre">name='approval_event_id',</span> <span class="pre">field=&lt;django.db.models.fields.UUIDField&gt;&gt;]</span></span><a class="headerlink" href="#news.migrations.0005_approval_delivery_tracking.Migration.operations" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-news.migrations.0006_unique_user_email">
+<span id="news-migrations-0006-unique-user-email"></span><h2>news.migrations.0006_unique_user_email<a class="headerlink" href="#module-news.migrations.0006_unique_user_email" title="Link to this heading"></a></h2>
+<p>Enforce case-insensitive email uniqueness while preserving optional emails.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="news.migrations.0006_unique_user_email.check_email_conflicts">
+<span class="sig-prename descclassname"><span class="pre">news.migrations.0006_unique_user_email.</span></span><span class="sig-name descname"><span class="pre">check_email_conflicts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">apps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">schema_editor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/migrations/0006_unique_user_email.html#check_email_conflicts"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.migrations.0006_unique_user_email.check_email_conflicts" title="Link to this definition"></a></dt>
+<dd><p>Stop before schema changes when existing addresses would conflict.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.migrations.0006_unique_user_email.normalize_existing_emails">
+<span class="sig-prename descclassname"><span class="pre">news.migrations.0006_unique_user_email.</span></span><span class="sig-name descname"><span class="pre">normalize_existing_emails</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">apps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">schema_editor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/migrations/0006_unique_user_email.html#normalize_existing_emails"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.migrations.0006_unique_user_email.normalize_existing_emails" title="Link to this definition"></a></dt>
+<dd><p>Trim addresses and use NULL for missing emails before adding uniqueness.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.migrations.0006_unique_user_email.restore_blank_emails">
+<span class="sig-prename descclassname"><span class="pre">news.migrations.0006_unique_user_email.</span></span><span class="sig-name descname"><span class="pre">restore_blank_emails</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">apps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">schema_editor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/migrations/0006_unique_user_email.html#restore_blank_emails"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.migrations.0006_unique_user_email.restore_blank_emails" title="Link to this definition"></a></dt>
+<dd><p>Restore the previous representation when reversing this migration.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="news.migrations.0006_unique_user_email.Migration">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.migrations.0006_unique_user_email.</span></span><span class="sig-name descname"><span class="pre">Migration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">app_label</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/migrations/0006_unique_user_email.html#Migration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.migrations.0006_unique_user_email.Migration" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="docutils literal notranslate"><span class="pre">django.db.migrations.migration.Migration</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.migrations.0006_unique_user_email.Migration.dependencies">
+<span class="sig-name descname"><span class="pre">dependencies</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[('news',</span> <span class="pre">'0005_approval_delivery_tracking')]</span></span><a class="headerlink" href="#news.migrations.0006_unique_user_email.Migration.dependencies" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.migrations.0006_unique_user_email.Migration.operations">
+<span class="sig-name descname"><span class="pre">operations</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[&lt;RunPython</span> <span class="pre">&lt;function</span> <span class="pre">check_email_conflicts&gt;,</span> <span class="pre">&lt;function</span> <span class="pre">RunPython.noop&gt;&gt;,</span> <span class="pre">&lt;AlterField</span>&#160; <span class="pre">model_name='customuser',</span> <span class="pre">name='email',</span> <span class="pre">field=&lt;django.db.models.fields.EmailField&gt;&gt;,</span> <span class="pre">&lt;RunPython</span> <span class="pre">&lt;function</span> <span class="pre">normalize_existing_emails&gt;,</span> <span class="pre">&lt;function</span> <span class="pre">restore_blank_emails&gt;&gt;,</span> <span class="pre">&lt;AlterField</span>&#160; <span class="pre">model_name='customuser',</span> <span class="pre">name='email',</span> <span class="pre">field=&lt;django.db.models.fields.EmailField&gt;&gt;]</span></span><a class="headerlink" href="#news.migrations.0006_unique_user_email.Migration.operations" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
 </section>
 </section>
 
 
            </div>
           </div>
-          <footer>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="news.management.commands.html" class="btn btn-neutral float-left" title="Setup and maintenance command reference" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="news.tests.html" class="btn btn-neutral float-right" title="Automated test reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, Milan David Svoboda.</p>
+    <p>&#169; Copyright 2026, Milan David Svoboda.
+      <span class="lastupdated">Last updated on 14 November 2026.
+      </span></p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

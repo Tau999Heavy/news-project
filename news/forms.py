@@ -1,16 +1,32 @@
 from django import forms
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import (
+    AdminUserCreationForm, UserChangeForm, UserCreationForm,
+)
+from django.db.models import Q
 
 from .models import (
     Article,
     CustomUser,
+    DUPLICATE_EMAIL_MESSAGE,
     Newsletter,
     Publisher,
 )
 
 
 class RegisterForm(UserCreationForm):
-    """Register a new user."""
+    """Register a new user with a required, unused email address."""
+
+    email = forms.EmailField(required=True)
+
+    def clean_email(self):
+        """Reject addresses already registered, regardless of capitalisation."""
+        email = self.cleaned_data["email"]
+        if CustomUser.objects.filter(email__iexact=email).exists():
+            raise forms.ValidationError(
+                DUPLICATE_EMAIL_MESSAGE,
+                code="duplicate_email",
+            )
+        return email
 
     class Meta:
         model = CustomUser
@@ -22,6 +38,36 @@ class RegisterForm(UserCreationForm):
             "password1",
             "password2",
         )
+
+
+class CustomUserAdminCreationForm(AdminUserCreationForm):
+    """Create admin-managed accounts using Django's password hashing."""
+
+    class Meta(AdminUserCreationForm.Meta):
+        model = CustomUser
+        fields = ("username", "email", "role")
+
+
+class CustomUserAdminForm(UserChangeForm):
+    """Preserve password hashes and validate role-specific subscriptions."""
+
+    class Meta(UserChangeForm.Meta):
+        model = CustomUser
+        fields = "__all__"
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["subscribed_journalists"].queryset = (
+            CustomUser.objects.filter(role="journalist")
+        )
+
+    def clean(self):
+        """Discard reader-only selections when an admin changes the role."""
+        cleaned = super().clean()
+        if cleaned.get("role") and cleaned["role"] != "reader":
+            cleaned["subscribed_publishers"] = Publisher.objects.none()
+            cleaned["subscribed_journalists"] = CustomUser.objects.none()
+        return cleaned
 
 
 class PublisherForm(forms.ModelForm):
@@ -53,8 +99,8 @@ class PublisherForm(forms.ModelForm):
             "editors"
         ].queryset = (
             CustomUser.objects.filter(
-                role="editor"
-            ).order_by(
+                Q(role="editor") | Q(groups__name="Editor")
+            ).distinct().order_by(
                 "username"
             )
         )
@@ -156,7 +202,7 @@ class ArticleFeedbackForm(forms.ModelForm):
 
 
 class NewsletterForm(forms.ModelForm):
-    """Form used by editors to create newsletters."""
+    """Form used by journalists and editors to create or edit newsletters."""
 
     class Meta:
         model = Newsletter

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>news.api_views &mdash; News Project 1.0 documentation</title>
+  <title>news.api_views &mdash; News Project documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
 
@@ -39,8 +39,82 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <!-- Local TOC -->
-              <div class="local-toc"></div>
+              <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Local setup and documentation builds</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#create-a-mariadb-database">Create a MariaDB database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#configure-credentials-and-start-django">Configure credentials and start Django</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#role-setup-and-legacy-data">Role setup and legacy data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#build-and-read-this-documentation">Build and read this documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#verification-limits">Verification limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../workflows.html">Roles and application workflows</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../workflows.html#permissions">Permissions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workflows.html#registration-and-login">Registration and login</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workflows.html#reading-and-subscriptions">Reading and subscriptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workflows.html#articles-newsletters-and-publishers">Articles, newsletters and publishers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workflows.html#approval-notification-and-logging">Approval, notification and logging</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../api.html">REST API guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#authentication">Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#required-endpoints">Required endpoints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#legacy-aliases-and-draft-access">Legacy aliases and draft access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#article-validation">Article validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#internal-approval-logging">Internal approval logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#serializers-and-api-scope">Serializers and API scope</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../testing.html">Testing and verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../testing.html#run-checks">Run checks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../testing.html#coverage">Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../testing.html#last-verified-baseline">Last verified baseline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../testing.html#check-the-documentation-itself">Check the documentation itself</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../modules.html">Python API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../news.html">Application reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../news.management.html">Management commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.migrations.html">Migration reference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-admin">news.admin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-api-urls">news.api_urls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-api-views">news.api_views</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-approval">news.approval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-apps">news.apps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-forms">news.forms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-models">news.models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-permissions">news.permissions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-permissions-setup">news.permissions_setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-serializers">news.serializers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-signals">news.signals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-subscriptions">news.subscriptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-urls">news.urls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-views">news.views</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../news.tests.html">Automated test reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_api_routes">news.test_api_routes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_approval">news.test_approval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_article_deletion">news.test_article_deletion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_article_editing">news.test_article_editing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_article_publishers">news.test_article_publishers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_editor_group">news.test_editor_group</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_email_uniqueness">news.test_email_uniqueness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_protected_access">news.test_protected_access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_roles">news.test_roles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_subscription_roles">news.test_subscription_roles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.tests">news.tests</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
         </div>
       </div>
     </nav>
@@ -68,22 +142,25 @@
   <h1>Source code for news.api_views</h1><div class="highlight"><pre>
 <span></span><span class="sd">&quot;&quot;&quot;REST API views for the News Project.&quot;&quot;&quot;</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
-
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Q</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework</span><span class="w"> </span><span class="kn">import</span> <span class="n">status</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework</span><span class="w"> </span><span class="kn">import</span> <span class="n">generics</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">django.core.mail</span><span class="w"> </span><span class="kn">import</span> <span class="n">send_mail</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">transaction</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.shortcuts</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_object_or_404</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.permissions</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">IsAuthenticated</span><span class="p">,</span>
+    <span class="n">SAFE_METHODS</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.response</span><span class="w"> </span><span class="kn">import</span> <span class="n">Response</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.approval</span><span class="w"> </span><span class="kn">import</span> <span class="n">approve_article</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">Article</span><span class="p">,</span>
     <span class="n">ApprovedArticleLog</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.permissions</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">IsReader</span><span class="p">,</span>
     <span class="n">IsEditor</span><span class="p">,</span>
     <span class="n">IsJournalist</span><span class="p">,</span>
     <span class="n">IsEditorOrJournalist</span><span class="p">,</span>
@@ -91,58 +168,91 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.serializers</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">ArticleSerializer</span><span class="p">,</span>
+    <span class="n">ApprovalLogRequestSerializer</span><span class="p">,</span>
 <span class="p">)</span>
+
+
+<div class="viewcode-block" id="ArticleWriteMixin">
+<a class="viewcode-back" href="../../news.html#news.api_views.ArticleWriteMixin">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ArticleWriteMixin</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Share author assignment and editorial state rules across API entry points.&quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="ArticleWriteMixin.perform_create">
+<a class="viewcode-back" href="../../news.html#news.api_views.ArticleWriteMixin.perform_create">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">perform_create</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">serializer</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Assign the authenticated journalist as author.&quot;&quot;&quot;</span>
+        <span class="n">serializer</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">author</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ArticleWriteMixin.perform_update">
+<a class="viewcode-back" href="../../news.html#news.api_views.ArticleWriteMixin.perform_update">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">perform_update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">serializer</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Apply the website&#39;s approval policy only when data actually changes.&quot;&quot;&quot;</span>
+        <span class="n">article</span> <span class="o">=</span> <span class="n">serializer</span><span class="o">.</span><span class="n">instance</span>
+        <span class="n">changed</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span>
+            <span class="nb">getattr</span><span class="p">(</span><span class="n">article</span><span class="p">,</span> <span class="n">field</span><span class="p">)</span> <span class="o">!=</span> <span class="n">value</span>
+            <span class="k">for</span> <span class="n">field</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">serializer</span><span class="o">.</span><span class="n">validated_data</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">changed</span><span class="p">:</span>
+            <span class="n">article</span><span class="o">.</span><span class="n">prepare_for_edit_by</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span>
+        <span class="n">serializer</span><span class="o">.</span><span class="n">save</span><span class="p">()</span></div>
+</div>
+
 
 
 <div class="viewcode-block" id="ApprovedArticleListView">
 <a class="viewcode-back" href="../../news.html#news.api_views.ApprovedArticleListView">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">ApprovedArticleListView</span><span class="p">(</span>
-    <span class="n">generics</span><span class="o">.</span><span class="n">ListAPIView</span>
-<span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return approved articles.&quot;&quot;&quot;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ApprovedArticleListView</span><span class="p">(</span><span class="n">ArticleWriteMixin</span><span class="p">,</span> <span class="n">generics</span><span class="o">.</span><span class="n">ListCreateAPIView</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;List approved articles or accept a journalist&#39;s new submission.&quot;&quot;&quot;</span>
 
-    <span class="n">serializer_class</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">ArticleSerializer</span>
-    <span class="p">)</span>
+    <span class="n">serializer_class</span> <span class="o">=</span> <span class="n">ArticleSerializer</span>
+    <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span><span class="n">IsAuthenticated</span><span class="p">]</span>
 
-    <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="n">IsAuthenticated</span><span class="p">,</span>
-    <span class="p">]</span>
+<div class="viewcode-block" id="ApprovedArticleListView.get_permissions">
+<a class="viewcode-back" href="../../news.html#news.api_views.ApprovedArticleListView.get_permissions">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_permissions</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;All authenticated roles can read; only journalists can create.&quot;&quot;&quot;</span>
+        <span class="n">permissions</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_permissions</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;POST&quot;</span><span class="p">:</span>
+            <span class="n">permissions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">IsJournalist</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">permissions</span></div>
+
 
 <div class="viewcode-block" id="ApprovedArticleListView.get_queryset">
 <a class="viewcode-back" href="../../news.html#news.api_views.ApprovedArticleListView.get_queryset">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_queryset</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return all approved articles.&quot;&quot;&quot;</span>
-
-        <span class="k">return</span> <span class="p">(</span>
-            <span class="n">Article</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
-                <span class="n">approved</span><span class="o">=</span><span class="kc">True</span>
-            <span class="p">)</span>
-        <span class="p">)</span></div>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Keep pending submissions out of the public collection response.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">Article</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">approved</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 </div>
 
 
 
 <div class="viewcode-block" id="ArticleDetailView">
 <a class="viewcode-back" href="../../news.html#news.api_views.ArticleDetailView">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">ArticleDetailView</span><span class="p">(</span>
-    <span class="n">generics</span><span class="o">.</span><span class="n">RetrieveAPIView</span>
-<span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a single article.&quot;&quot;&quot;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ArticleDetailView</span><span class="p">(</span><span class="n">ArticleWriteMixin</span><span class="p">,</span> <span class="n">generics</span><span class="o">.</span><span class="n">RetrieveUpdateDestroyAPIView</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read an approved article or update/delete one with ownership checks.&quot;&quot;&quot;</span>
 
-    <span class="n">queryset</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">Article</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
-            <span class="n">approved</span><span class="o">=</span><span class="kc">True</span>
-        <span class="p">)</span>
-    <span class="p">)</span>
+    <span class="n">queryset</span> <span class="o">=</span> <span class="n">Article</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s2">&quot;author&quot;</span><span class="p">,</span> <span class="s2">&quot;publisher&quot;</span><span class="p">)</span>
+    <span class="n">serializer_class</span> <span class="o">=</span> <span class="n">ArticleSerializer</span>
 
-    <span class="n">serializer_class</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">ArticleSerializer</span>
-    <span class="p">)</span>
+<div class="viewcode-block" id="ArticleDetailView.get_permissions">
+<a class="viewcode-back" href="../../news.html#news.api_views.ArticleDetailView.get_permissions">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_permissions</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Use public read access and protected editorial write permissions.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="ow">in</span> <span class="n">SAFE_METHODS</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[</span><span class="n">IsAuthenticated</span><span class="p">()]</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">IsAuthenticated</span><span class="p">(),</span> <span class="n">IsEditorOrJournalist</span><span class="p">()]</span></div>
 
-    <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="n">IsAuthenticated</span><span class="p">,</span>
-    <span class="p">]</span></div>
+
+<div class="viewcode-block" id="ArticleDetailView.get_queryset">
+<a class="viewcode-back" href="../../news.html#news.api_views.ArticleDetailView.get_queryset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_queryset</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Drafts stay private on reads while authorised users may still edit them.&quot;&quot;&quot;</span>
+        <span class="n">articles</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_queryset</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="ow">in</span> <span class="n">SAFE_METHODS</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">articles</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">approved</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">articles</span></div>
+</div>
 
 
 
@@ -159,6 +269,7 @@
 
     <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span>
         <span class="n">IsAuthenticated</span><span class="p">,</span>
+        <span class="n">IsReader</span><span class="p">,</span>
     <span class="p">]</span>
 
 <div class="viewcode-block" id="SubscribedArticleListView.get_queryset">
@@ -189,172 +300,73 @@
 
 <div class="viewcode-block" id="ArticleCreateView">
 <a class="viewcode-back" href="../../news.html#news.api_views.ArticleCreateView">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">ArticleCreateView</span><span class="p">(</span>
-    <span class="n">generics</span><span class="o">.</span><span class="n">CreateAPIView</span>
-<span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create article.&quot;&quot;&quot;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ArticleCreateView</span><span class="p">(</span><span class="n">ArticleWriteMixin</span><span class="p">,</span> <span class="n">generics</span><span class="o">.</span><span class="n">CreateAPIView</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Keep the original article creation URL available for existing clients.&quot;&quot;&quot;</span>
 
-    <span class="n">serializer_class</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">ArticleSerializer</span>
-    <span class="p">)</span>
-
-    <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="n">IsAuthenticated</span><span class="p">,</span>
-        <span class="n">IsJournalist</span><span class="p">,</span>
-    <span class="p">]</span>
-
-<div class="viewcode-block" id="ArticleCreateView.perform_create">
-<a class="viewcode-back" href="../../news.html#news.api_views.ArticleCreateView.perform_create">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">perform_create</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span>
-        <span class="n">serializer</span>
-    <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Assign the authenticated journalist as author.&quot;&quot;&quot;</span>
-        <span class="n">serializer</span><span class="o">.</span><span class="n">save</span><span class="p">(</span>
-            <span class="n">author</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">user</span>
-        <span class="p">)</span></div>
-</div>
+    <span class="n">serializer_class</span> <span class="o">=</span> <span class="n">ArticleSerializer</span>
+    <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span><span class="n">IsAuthenticated</span><span class="p">,</span> <span class="n">IsJournalist</span><span class="p">]</span></div>
 
 
 
 <div class="viewcode-block" id="ApproveArticleView">
 <a class="viewcode-back" href="../../news.html#news.api_views.ApproveArticleView">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">ApproveArticleView</span><span class="p">(</span>
-    <span class="n">generics</span><span class="o">.</span><span class="n">GenericAPIView</span>
-<span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Approve article.&quot;&quot;&quot;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ApproveArticleView</span><span class="p">(</span><span class="n">generics</span><span class="o">.</span><span class="n">GenericAPIView</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Use the same approval workflow as the website.&quot;&quot;&quot;</span>
 
-    <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="n">IsAuthenticated</span><span class="p">,</span>
-        <span class="n">IsEditor</span><span class="p">,</span>
-    <span class="p">]</span>
+    <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span><span class="n">IsAuthenticated</span><span class="p">,</span> <span class="n">IsEditor</span><span class="p">]</span>
+    <span class="n">serializer_class</span> <span class="o">=</span> <span class="n">ArticleSerializer</span>
 
 <div class="viewcode-block" id="ApproveArticleView.post">
 <a class="viewcode-back" href="../../news.html#news.api_views.ApproveArticleView.post">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">post</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span>
-        <span class="n">request</span><span class="p">,</span>
-        <span class="n">pk</span>
-    <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Approve an article and notify subscribers.&quot;&quot;&quot;</span>
-
-        <span class="n">article</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">Article</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-                <span class="n">pk</span><span class="o">=</span><span class="n">pk</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">post</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="p">):</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">approve_article</span><span class="p">(</span><span class="n">article_id</span><span class="o">=</span><span class="n">pk</span><span class="p">,</span> <span class="n">editor</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">error</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">Response</span><span class="p">(</span>
+                <span class="p">{</span><span class="s2">&quot;detail&quot;</span><span class="p">:</span> <span class="n">result</span><span class="o">.</span><span class="n">error</span><span class="p">,</span> <span class="s2">&quot;approved&quot;</span><span class="p">:</span> <span class="n">result</span><span class="o">.</span><span class="n">article</span><span class="o">.</span><span class="n">approved</span><span class="p">},</span>
+                <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_503_SERVICE_UNAVAILABLE</span><span class="p">,</span>
             <span class="p">)</span>
-        <span class="p">)</span>
-
-        <span class="n">article</span><span class="o">.</span><span class="n">approved</span> <span class="o">=</span> <span class="kc">True</span>
-        <span class="n">article</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
-
-        <span class="n">subscriber_emails</span> <span class="o">=</span> <span class="p">[]</span>
-
-        <span class="k">for</span> <span class="n">reader</span> <span class="ow">in</span> <span class="p">(</span>
-            <span class="n">article</span><span class="o">.</span><span class="n">author</span><span class="o">.</span>
-            <span class="n">journalist_subscribers</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
-        <span class="p">):</span>
-            <span class="k">if</span> <span class="n">reader</span><span class="o">.</span><span class="n">email</span><span class="p">:</span>
-                <span class="n">subscriber_emails</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-                    <span class="n">reader</span><span class="o">.</span><span class="n">email</span>
-                <span class="p">)</span>
-
-        <span class="k">if</span> <span class="p">(</span>
-            <span class="n">article</span><span class="o">.</span><span class="n">publisher</span>
-        <span class="p">):</span>
-            <span class="k">for</span> <span class="n">reader</span> <span class="ow">in</span> <span class="p">(</span>
-                <span class="n">article</span><span class="o">.</span><span class="n">publisher</span><span class="o">.</span>
-                <span class="n">subscribers</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
-            <span class="p">):</span>
-                <span class="k">if</span> <span class="p">(</span>
-                    <span class="n">reader</span><span class="o">.</span><span class="n">email</span>
-                    <span class="ow">not</span> <span class="ow">in</span>
-                    <span class="n">subscriber_emails</span>
-                <span class="p">):</span>
-                    <span class="n">subscriber_emails</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-                        <span class="n">reader</span><span class="o">.</span><span class="n">email</span>
-                    <span class="p">)</span>
-
-        <span class="k">if</span> <span class="n">subscriber_emails</span><span class="p">:</span>
-
-            <span class="n">send_mail</span><span class="p">(</span>
-                <span class="n">subject</span><span class="o">=</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;New approved article: &quot;</span>
-                    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">article</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s2">&quot;</span>
-                <span class="p">),</span>
-                <span class="n">message</span><span class="o">=</span><span class="p">(</span>
-                    <span class="n">article</span><span class="o">.</span><span class="n">content</span>
-                <span class="p">),</span>
-                <span class="n">from_email</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-                <span class="n">recipient_list</span><span class="o">=</span><span class="p">(</span>
-                    <span class="n">subscriber_emails</span>
-                <span class="p">),</span>
-                <span class="n">fail_silently</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-            <span class="p">)</span>
-
-        <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
-            <span class="s2">&quot;http://127.0.0.1:8000/api/approved/&quot;</span><span class="p">,</span>
-            <span class="n">json</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">&quot;article_id&quot;</span><span class="p">:</span> <span class="n">article</span><span class="o">.</span><span class="n">id</span>
-            <span class="p">},</span>
-            <span class="n">headers</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">&quot;Authorization&quot;</span><span class="p">:</span>
-                <span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-                    <span class="s2">&quot;Authorization&quot;</span>
-                <span class="p">)</span>
-            <span class="p">},</span>
-        <span class="p">)</span>
-
-        <span class="n">serializer</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">ArticleSerializer</span><span class="p">(</span>
-                <span class="n">article</span>
-            <span class="p">)</span>
-        <span class="p">)</span>
-
-        <span class="k">return</span> <span class="n">Response</span><span class="p">(</span>
-            <span class="n">serializer</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
-            <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_200_OK</span><span class="p">,</span>
-        <span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_serializer</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">article</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">)</span></div>
 </div>
 
 
 
 <div class="viewcode-block" id="ApprovedArticleLogView">
 <a class="viewcode-back" href="../../news.html#news.api_views.ApprovedArticleLogView">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">ApprovedArticleLogView</span><span class="p">(</span>
-    <span class="n">generics</span><span class="o">.</span><span class="n">GenericAPIView</span>
-<span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Log approved article.&quot;&quot;&quot;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ApprovedArticleLogView</span><span class="p">(</span><span class="n">generics</span><span class="o">.</span><span class="n">GenericAPIView</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Receive one idempotent log per current approved article event.&quot;&quot;&quot;</span>
 
-    <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="n">IsAuthenticated</span><span class="p">,</span>
-    <span class="p">]</span>
+    <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span><span class="n">IsAuthenticated</span><span class="p">,</span> <span class="n">IsEditor</span><span class="p">]</span>
+    <span class="n">serializer_class</span> <span class="o">=</span> <span class="n">ApprovalLogRequestSerializer</span>
 
 <div class="viewcode-block" id="ApprovedArticleLogView.post">
 <a class="viewcode-back" href="../../news.html#news.api_views.ApprovedArticleLogView.post">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">post</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span>
-        <span class="n">request</span>
-    <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create an approval log entry.&quot;&quot;&quot;</span>
-
-        <span class="n">article</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">Article</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-                <span class="n">pk</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">data</span><span class="p">[</span>
-                    <span class="s2">&quot;article_id&quot;</span>
-                <span class="p">]</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">post</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+        <span class="n">serializer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_serializer</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+        <span class="n">serializer</span><span class="o">.</span><span class="n">is_valid</span><span class="p">(</span><span class="n">raise_exception</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">serializer</span><span class="o">.</span><span class="n">validated_data</span>
+        <span class="k">with</span> <span class="n">transaction</span><span class="o">.</span><span class="n">atomic</span><span class="p">():</span>
+            <span class="n">article</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span>
+                <span class="n">Article</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">select_for_update</span><span class="p">(),</span> <span class="n">pk</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;article_id&quot;</span><span class="p">]</span>
             <span class="p">)</span>
-        <span class="p">)</span>
-
-        <span class="n">ApprovedArticleLog</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
-            <span class="n">article</span><span class="o">=</span><span class="n">article</span>
-        <span class="p">)</span>
-
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="ow">not</span> <span class="n">article</span><span class="o">.</span><span class="n">approved</span>
+                <span class="ow">or</span> <span class="n">article</span><span class="o">.</span><span class="n">approval_event_id</span> <span class="o">!=</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;approval_event_id&quot;</span><span class="p">]</span>
+            <span class="p">):</span>
+                <span class="k">return</span> <span class="n">Response</span><span class="p">(</span>
+                    <span class="p">{</span><span class="s2">&quot;detail&quot;</span><span class="p">:</span> <span class="s2">&quot;This approval event is no longer current.&quot;</span><span class="p">},</span>
+                    <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_409_CONFLICT</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="n">_</span><span class="p">,</span> <span class="n">created</span> <span class="o">=</span> <span class="n">ApprovedArticleLog</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get_or_create</span><span class="p">(</span>
+                <span class="n">approval_event_id</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;approval_event_id&quot;</span><span class="p">],</span>
+                <span class="n">defaults</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;article&quot;</span><span class="p">:</span> <span class="n">article</span><span class="p">},</span>
+            <span class="p">)</span>
         <span class="k">return</span> <span class="n">Response</span><span class="p">(</span>
             <span class="p">{</span>
-                <span class="s2">&quot;message&quot;</span><span class="p">:</span>
-                <span class="s2">&quot;Article logged.&quot;</span>
+                <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;Article logged.&quot;</span> <span class="k">if</span> <span class="n">created</span> <span class="k">else</span> <span class="s2">&quot;Article already logged.&quot;</span><span class="p">,</span>
+                <span class="s2">&quot;article_id&quot;</span><span class="p">:</span> <span class="n">article</span><span class="o">.</span><span class="n">pk</span><span class="p">,</span>
+                <span class="s2">&quot;approval_event_id&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;approval_event_id&quot;</span><span class="p">]),</span>
             <span class="p">},</span>
-            <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_201_CREATED</span><span class="p">,</span>
+            <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_201_CREATED</span> <span class="k">if</span> <span class="n">created</span> <span class="k">else</span> <span class="n">status</span><span class="o">.</span><span class="n">HTTP_200_OK</span><span class="p">,</span>
         <span class="p">)</span></div>
 </div>
 
@@ -363,22 +375,13 @@
 <div class="viewcode-block" id="ArticleUpdateDeleteView">
 <a class="viewcode-back" href="../../news.html#news.api_views.ArticleUpdateDeleteView">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ArticleUpdateDeleteView</span><span class="p">(</span>
-    <span class="n">generics</span><span class="o">.</span><span class="n">RetrieveUpdateDestroyAPIView</span>
+    <span class="n">ArticleWriteMixin</span><span class="p">,</span> <span class="n">generics</span><span class="o">.</span><span class="n">RetrieveUpdateDestroyAPIView</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Update or delete article.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Keep the original ownership-protected management URL available.&quot;&quot;&quot;</span>
 
-    <span class="n">queryset</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">Article</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
-    <span class="p">)</span>
-
-    <span class="n">serializer_class</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">ArticleSerializer</span>
-    <span class="p">)</span>
-
-    <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="n">IsAuthenticated</span><span class="p">,</span>
-        <span class="n">IsEditorOrJournalist</span><span class="p">,</span>
-    <span class="p">]</span></div>
+    <span class="n">queryset</span> <span class="o">=</span> <span class="n">Article</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s2">&quot;author&quot;</span><span class="p">,</span> <span class="s2">&quot;publisher&quot;</span><span class="p">)</span>
+    <span class="n">serializer_class</span> <span class="o">=</span> <span class="n">ArticleSerializer</span>
+    <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span><span class="n">IsAuthenticated</span><span class="p">,</span> <span class="n">IsEditorOrJournalist</span><span class="p">]</span></div>
 
 </pre></div>
 
@@ -389,7 +392,9 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, Milan David Svoboda.</p>
+    <p>&#169; Copyright 2026, Milan David Svoboda.
+      <span class="lastupdated">Last updated on 10 November 2026.
+      </span></p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

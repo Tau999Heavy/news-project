@@ -2,6 +2,13 @@ venv/
 .venv/
 __pycache__/
 *.pyc
+*.log
 db.sqlite3
 .git
-docs/build/doctrees/
+.env
+.env.*
+.idea/
+.vscode/
+docs/build/
+screenshots/
+planning/

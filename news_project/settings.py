@@ -12,19 +12,18 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 import os
 from pathlib import Path
 
+from .environment import load_project_environment, required_environment
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_project_environment(BASE_DIR)
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = (
-    "django-insecure-"
-    "nx3a2!6f+8n@qp-%7!)w66xb25+sl4^4"
-    "t55lxx)dowcg7mo3d9"
-)
+SECRET_KEY = required_environment("DJANGO_SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -84,7 +83,7 @@ DATABASES = {
         "ENGINE": "django.db.backends.mysql",
         "NAME": os.getenv("DB_NAME", "news_project"),
         "USER": os.getenv("DB_USER", "root"),
-        "PASSWORD": os.getenv("DB_PASSWORD", "__REMOVED_PRIVATE_VALUE_2__"),
+        "PASSWORD": required_environment("DB_PASSWORD"),
         "HOST": os.getenv("DB_HOST", "127.0.0.1"),
         "PORT": os.getenv("DB_PORT", "3306"),
     }
@@ -154,6 +153,7 @@ DEFAULT_FROM_EMAIL = (
     "news@example.com"
 )
 
+LOGIN_URL = "/login/"
 LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "/"
 
@@ -165,3 +165,10 @@ REST_FRAMEWORK = {
         ),
     ],
 }
+
+# Internal approval callback; configurable for another local port or Docker setup.
+APPROVAL_API_URL = os.getenv(
+    "APPROVAL_API_URL", "http://127.0.0.1:8000/api/approved/"
+)
+APPROVAL_API_TIMEOUT = float(os.getenv("APPROVAL_API_TIMEOUT", "5"))
+EMAIL_TIMEOUT = 10

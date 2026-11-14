@@ -1,38 +1,43 @@
 services:
   web:
     build: .
-    container_name: news-web
-
-    volumes:
-      - .:/app
-
     ports:
-      - "8000:8000"
-
+      - "127.0.0.1:${NEWS_WEB_PORT:-8000}:8000"
     environment:
-      DB_NAME: news_project
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY in .env or your environment}
+      DB_NAME: ${DOCKER_DB_NAME:-news_project}
       DB_USER: root
-      DB_PASSWORD: __REMOVED_PRIVATE_VALUE_2__
+      DB_PASSWORD: ${DOCKER_DB_PASSWORD:?Set DOCKER_DB_PASSWORD in .env or your environment}
       DB_HOST: db
-      DB_PORT: 3306
-
+      DB_PORT: "3306"
+      DB_WAIT_TIMEOUT: ${DB_WAIT_TIMEOUT:-60}
+      APPROVAL_API_URL: http://127.0.0.1:8000/api/approved/
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/', timeout=3)"
+      start_period: 30s
+      interval: 5s
+      timeout: 5s
+      retries: 12
 
   db:
     image: mariadb:11
-
-    container_name: news-db
-
     restart: unless-stopped
-
     environment:
-      MARIADB_ROOT_PASSWORD: __REMOVED_PRIVATE_VALUE_2__
-      MARIADB_DATABASE: news_project
-
-    ports:
-      - "3306:3306"
-
+      MARIADB_ROOT_PASSWORD: ${DOCKER_DB_PASSWORD:?Set DOCKER_DB_PASSWORD in .env or your environment}
+      MARIADB_DATABASE: ${DOCKER_DB_NAME:-news_project}
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 15s
+      interval: 5s
+      timeout: 5s
+      retries: 12
     volumes:
       - mariadb_data:/var/lib/mysql
 

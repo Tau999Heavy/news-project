@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}
 Register
@@ -12,14 +13,48 @@ Register
         Register New User
     </h2>
 
+    <div
+        class="message-warning"
+        id="{{ form.email.auto_id }}_error"
+        role="alert"
+        data-persistent
+        {% if form.email.errors.as_data.0.code == "duplicate_email" %}
+        data-duplicate="true"
+        {% else %}
+        hidden
+        {% endif %}
+    >
+        This email address is already registered.
+    </div>
+
     <form
         method="post"
         class="register-form"
+        data-email-check-url="{% url 'check_registration_email' %}"
     >
 
         {% csrf_token %}
 
-        {{ form.as_p }}
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+
+            {% if field.name != "email" or field.errors.as_data.0.code != "duplicate_email" %}
+                {{ field.errors }}
+            {% endif %}
+
+            <p>
+                {{ field.label_tag }}
+                {{ field }}
+
+                {% if field.help_text %}
+                <span class="helptext" id="{{ field.auto_id }}_helptext">
+                    {{ field.help_text|safe }}
+                </span>
+                {% endif %}
+            </p>
+
+        {% endfor %}
 
         <button type="submit">
             Register
@@ -28,5 +63,7 @@ Register
     </form>
 
 </div>
+
+<script src="{% static 'news/js/register.js' %}" defer></script>
 
 {% endblock %}

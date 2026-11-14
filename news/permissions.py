@@ -37,34 +37,22 @@ class IsJournalist(BasePermission):
 
 
 class IsEditor(BasePermission):
-    """Allow editors only."""
+    """Allow the Editor role or group, and system administrators."""
 
-    def has_permission(
-        self,
-        request,
-        view
-    ):
-        return (
-            request.user.is_authenticated
-            and request.user.role
-            == "editor"
+    def has_permission(self, request, view):
+        return request.user.is_authenticated and request.user.has_editor_access
+
+
+class IsEditorOrJournalist(BasePermission):
+    """Allow editorial users and journalists with ownership-aware article access."""
+
+    def has_permission(self, request, view):
+        return request.user.is_authenticated and (
+            request.user.has_editor_access
+            or request.user.role == "journalist"
         )
 
-
-class IsEditorOrJournalist(
-    BasePermission
-):
-    """Allow editors or journalists."""
-
-    def has_permission(
-        self,
-        request,
-        view
-    ):
-        return (
-            request.user.is_authenticated
-            and request.user.role in [
-                "editor",
-                "journalist",
-            ]
-        )
+    def has_object_permission(self, request, view, obj):
+        if request.method == "DELETE":
+            return obj.can_be_deleted_by(request.user)
+        return obj.can_be_edited_by(request.user)

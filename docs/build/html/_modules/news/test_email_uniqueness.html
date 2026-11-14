@@ -1,0 +1,490 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>news.test_email_uniqueness &mdash; News Project documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            News Project
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Local setup and documentation builds</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#create-a-mariadb-database">Create a MariaDB database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#configure-credentials-and-start-django">Configure credentials and start Django</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#role-setup-and-legacy-data">Role setup and legacy data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#build-and-read-this-documentation">Build and read this documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#verification-limits">Verification limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../workflows.html">Roles and application workflows</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../workflows.html#permissions">Permissions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workflows.html#registration-and-login">Registration and login</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workflows.html#reading-and-subscriptions">Reading and subscriptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workflows.html#articles-newsletters-and-publishers">Articles, newsletters and publishers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../workflows.html#approval-notification-and-logging">Approval, notification and logging</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../api.html">REST API guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#authentication">Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#required-endpoints">Required endpoints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#legacy-aliases-and-draft-access">Legacy aliases and draft access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#article-validation">Article validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#internal-approval-logging">Internal approval logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#serializers-and-api-scope">Serializers and API scope</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../testing.html">Testing and verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../testing.html#run-checks">Run checks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../testing.html#coverage">Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../testing.html#last-verified-baseline">Last verified baseline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../testing.html#check-the-documentation-itself">Check the documentation itself</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../modules.html">Python API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../news.html">Application reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../news.management.html">Management commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.migrations.html">Migration reference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-admin">news.admin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-api-urls">news.api_urls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-api-views">news.api_views</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-approval">news.approval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-apps">news.apps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-forms">news.forms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-models">news.models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-permissions">news.permissions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-permissions-setup">news.permissions_setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-serializers">news.serializers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-signals">news.signals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-subscriptions">news.subscriptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-urls">news.urls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.html#news-views">news.views</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../news.tests.html">Automated test reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_api_routes">news.test_api_routes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_approval">news.test_approval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_article_deletion">news.test_article_deletion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_article_editing">news.test_article_editing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_article_publishers">news.test_article_publishers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_editor_group">news.test_editor_group</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_email_uniqueness">news.test_email_uniqueness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_protected_access">news.test_protected_access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_roles">news.test_roles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.test_subscription_roles">news.test_subscription_roles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../news.tests.html#module-news.tests">news.tests</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">News Project</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">news.test_email_uniqueness</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for news.test_email_uniqueness</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;Email uniqueness, concurrent registration, and migration regression tests.&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">concurrent.futures</span><span class="w"> </span><span class="kn">import</span> <span class="n">ThreadPoolExecutor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">threading</span><span class="w"> </span><span class="kn">import</span> <span class="n">Barrier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">unittest.mock</span><span class="w"> </span><span class="kn">import</span> <span class="n">patch</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">django</span><span class="w"> </span><span class="kn">import</span> <span class="n">forms</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.messages</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_messages</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntegrityError</span><span class="p">,</span> <span class="n">close_old_connections</span><span class="p">,</span> <span class="n">connection</span><span class="p">,</span> <span class="n">transaction</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.db.migrations.executor</span><span class="w"> </span><span class="kn">import</span> <span class="n">MigrationExecutor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.db.migrations.recorder</span><span class="w"> </span><span class="kn">import</span> <span class="n">MigrationRecorder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.test</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span><span class="p">,</span> <span class="n">TestCase</span><span class="p">,</span> <span class="n">TransactionTestCase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.urls</span><span class="w"> </span><span class="kn">import</span> <span class="n">reverse</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">CustomUserAdminForm</span><span class="p">,</span> <span class="n">RegisterForm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">CustomUser</span><span class="p">,</span> <span class="n">DUPLICATE_EMAIL_MESSAGE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">RegisterView</span>
+
+
+<div class="viewcode-block" id="EmailUniquenessTests">
+<a class="viewcode-back" href="../../news.tests.html#news.test_email_uniqueness.EmailUniquenessTests">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">EmailUniquenessTests</span><span class="p">(</span><span class="n">TestCase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A unique database index protects every account write, not just forms.&quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="EmailUniquenessTests.setUp">
+<a class="viewcode-back" href="../../news.tests.html#news.test_email_uniqueness.EmailUniquenessTests.setUp">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">existing</span> <span class="o">=</span> <span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create_user</span><span class="p">(</span>
+            <span class="n">username</span><span class="o">=</span><span class="s2">&quot;email_existing&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">&quot;existing@example.com&quot;</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">&quot;reader&quot;</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;username&quot;</span><span class="p">:</span> <span class="s2">&quot;email_new&quot;</span><span class="p">,</span> <span class="s2">&quot;email&quot;</span><span class="p">:</span> <span class="s2">&quot;new@example.com&quot;</span><span class="p">,</span> <span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;reader&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;password1&quot;</span><span class="p">:</span> <span class="s2">&quot;New-account-password-42!&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;password2&quot;</span><span class="p">:</span> <span class="s2">&quot;New-account-password-42!&quot;</span><span class="p">,</span>
+        <span class="p">}</span></div>
+
+
+<div class="viewcode-block" id="EmailUniquenessTests.test_database_rejects_duplicate_emails_regardless_of_case">
+<a class="viewcode-back" href="../../news.tests.html#news.test_email_uniqueness.EmailUniquenessTests.test_database_rejects_duplicate_emails_regardless_of_case">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_database_rejects_duplicate_emails_regardless_of_case</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">email</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;existing@example.com&quot;</span><span class="p">,</span> <span class="s2">&quot;EXISTING@EXAMPLE.COM&quot;</span><span class="p">):</span>
+            <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">subTest</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="n">email</span><span class="p">):</span>
+                <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="n">IntegrityError</span><span class="p">),</span> <span class="n">transaction</span><span class="o">.</span><span class="n">atomic</span><span class="p">():</span>
+                    <span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create_user</span><span class="p">(</span>
+                        <span class="n">username</span><span class="o">=</span><span class="s2">&quot;email_duplicate&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="n">email</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">&quot;journalist&quot;</span>
+                    <span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">assertFalse</span><span class="p">(</span>
+                    <span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">username</span><span class="o">=</span><span class="s2">&quot;email_duplicate&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+                <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">count</span><span class="p">(),</span> <span class="mi">1</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="EmailUniquenessTests.test_duplicate_email_updates_are_blocked_without_changing_saved_account">
+<a class="viewcode-back" href="../../news.tests.html#news.test_email_uniqueness.EmailUniquenessTests.test_duplicate_email_updates_are_blocked_without_changing_saved_account">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_duplicate_email_updates_are_blocked_without_changing_saved_account</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">other</span> <span class="o">=</span> <span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create_user</span><span class="p">(</span>
+            <span class="n">username</span><span class="o">=</span><span class="s2">&quot;email_other&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">&quot;other@example.com&quot;</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">&quot;reader&quot;</span>
+        <span class="p">)</span>
+        <span class="n">other</span><span class="o">.</span><span class="n">email</span> <span class="o">=</span> <span class="s2">&quot;EXISTING@example.com&quot;</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="n">IntegrityError</span><span class="p">),</span> <span class="n">transaction</span><span class="o">.</span><span class="n">atomic</span><span class="p">():</span>
+            <span class="n">other</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">update_fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;email&quot;</span><span class="p">])</span>
+        <span class="n">other</span><span class="o">.</span><span class="n">refresh_from_db</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">email</span><span class="p">,</span> <span class="s2">&quot;other@example.com&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">existing</span><span class="o">.</span><span class="n">email</span><span class="p">,</span> <span class="s2">&quot;existing@example.com&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="EmailUniquenessTests.test_multiple_administrative_accounts_can_have_no_email">
+<a class="viewcode-back" href="../../news.tests.html#news.test_email_uniqueness.EmailUniquenessTests.test_multiple_administrative_accounts_can_have_no_email">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_multiple_administrative_accounts_can_have_no_email</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">email</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">((</span><span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="s2">&quot;   &quot;</span><span class="p">)):</span>
+            <span class="n">user</span> <span class="o">=</span> <span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create_user</span><span class="p">(</span>
+                <span class="n">username</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;email_blank_</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="n">email</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">&quot;reader&quot;</span>
+            <span class="p">)</span>
+            <span class="n">user</span><span class="o">.</span><span class="n">refresh_from_db</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">assertIsNone</span><span class="p">(</span><span class="n">user</span><span class="o">.</span><span class="n">email</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">email__isnull</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">(),</span> <span class="mi">3</span><span class="p">)</span>
+        <span class="n">form</span> <span class="o">=</span> <span class="n">RegisterForm</span><span class="p">({</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;email&quot;</span><span class="p">:</span> <span class="s2">&quot;&quot;</span><span class="p">})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertFalse</span><span class="p">(</span><span class="n">form</span><span class="o">.</span><span class="n">is_valid</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">&quot;email&quot;</span><span class="p">,</span> <span class="n">form</span><span class="o">.</span><span class="n">errors</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="EmailUniquenessTests.test_saving_email_trims_whitespace_before_database_validation">
+<a class="viewcode-back" href="../../news.tests.html#news.test_email_uniqueness.EmailUniquenessTests.test_saving_email_trims_whitespace_before_database_validation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_saving_email_trims_whitespace_before_database_validation</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">user</span> <span class="o">=</span> <span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create_user</span><span class="p">(</span>
+            <span class="n">username</span><span class="o">=</span><span class="s2">&quot;email_trimmed&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">&quot;  trimmed@example.com  &quot;</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">&quot;reader&quot;</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">user</span><span class="o">.</span><span class="n">email</span><span class="p">,</span> <span class="s2">&quot;trimmed@example.com&quot;</span><span class="p">)</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="n">IntegrityError</span><span class="p">),</span> <span class="n">transaction</span><span class="o">.</span><span class="n">atomic</span><span class="p">():</span>
+            <span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create_user</span><span class="p">(</span>
+                <span class="n">username</span><span class="o">=</span><span class="s2">&quot;email_trimmed_duplicate&quot;</span><span class="p">,</span>
+                <span class="n">email</span><span class="o">=</span><span class="s2">&quot; TRIMMED@example.com &quot;</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">&quot;reader&quot;</span><span class="p">,</span>
+            <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="EmailUniquenessTests.test_bulk_writes_cannot_bypass_database_uniqueness">
+<a class="viewcode-back" href="../../news.tests.html#news.test_email_uniqueness.EmailUniquenessTests.test_bulk_writes_cannot_bypass_database_uniqueness">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_bulk_writes_cannot_bypass_database_uniqueness</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="n">IntegrityError</span><span class="p">),</span> <span class="n">transaction</span><span class="o">.</span><span class="n">atomic</span><span class="p">():</span>
+            <span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">bulk_create</span><span class="p">([</span>
+                <span class="n">CustomUser</span><span class="p">(</span>
+                    <span class="n">username</span><span class="o">=</span><span class="s2">&quot;email_bulk&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">&quot;EXISTING@example.com&quot;</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">&quot;reader&quot;</span>
+                <span class="p">),</span>
+            <span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertFalse</span><span class="p">(</span><span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">username</span><span class="o">=</span><span class="s2">&quot;email_bulk&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="EmailUniquenessTests.test_two_prevalidated_forms_cannot_save_the_same_email">
+<a class="viewcode-back" href="../../news.tests.html#news.test_email_uniqueness.EmailUniquenessTests.test_two_prevalidated_forms_cannot_save_the_same_email">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_two_prevalidated_forms_cannot_save_the_same_email</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">first</span> <span class="o">=</span> <span class="n">RegisterForm</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+        <span class="n">second</span> <span class="o">=</span> <span class="n">RegisterForm</span><span class="p">({</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;username&quot;</span><span class="p">:</span> <span class="s2">&quot;email_second&quot;</span><span class="p">})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">first</span><span class="o">.</span><span class="n">is_valid</span><span class="p">(),</span> <span class="n">first</span><span class="o">.</span><span class="n">errors</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">second</span><span class="o">.</span><span class="n">is_valid</span><span class="p">(),</span> <span class="n">second</span><span class="o">.</span><span class="n">errors</span><span class="p">)</span>
+        <span class="n">first</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="n">IntegrityError</span><span class="p">),</span> <span class="n">transaction</span><span class="o">.</span><span class="n">atomic</span><span class="p">():</span>
+            <span class="n">second</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span>
+            <span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">email__iexact</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;email&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">count</span><span class="p">(),</span> <span class="mi">1</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertFalse</span><span class="p">(</span><span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">username</span><span class="o">=</span><span class="s2">&quot;email_second&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="EmailUniquenessTests.test_registration_race_shows_warning_and_preserves_submitted_fields">
+<a class="viewcode-back" href="../../news.tests.html#news.test_email_uniqueness.EmailUniquenessTests.test_registration_race_shows_warning_and_preserves_submitted_fields">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_registration_race_shows_warning_and_preserves_submitted_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">original_validation</span> <span class="o">=</span> <span class="n">RegisterForm</span><span class="o">.</span><span class="n">is_valid</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">competing_registration</span><span class="p">(</span><span class="n">form</span><span class="p">):</span>
+            <span class="n">valid</span> <span class="o">=</span> <span class="n">original_validation</span><span class="p">(</span><span class="n">form</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">valid</span><span class="p">:</span>
+                <span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create_user</span><span class="p">(</span>
+                    <span class="n">username</span><span class="o">=</span><span class="s2">&quot;email_winner&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="n">form</span><span class="o">.</span><span class="n">cleaned_data</span><span class="p">[</span><span class="s2">&quot;email&quot;</span><span class="p">],</span>
+                    <span class="n">role</span><span class="o">=</span><span class="s2">&quot;reader&quot;</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">return</span> <span class="n">valid</span>
+
+        <span class="k">with</span> <span class="n">patch</span><span class="o">.</span><span class="n">object</span><span class="p">(</span><span class="n">RegisterForm</span><span class="p">,</span> <span class="s2">&quot;is_valid&quot;</span><span class="p">,</span> <span class="n">competing_registration</span><span class="p">):</span>
+            <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">reverse</span><span class="p">(</span><span class="s2">&quot;register&quot;</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertContains</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="s1">&#39;class=&quot;message-warning&quot;&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertContains</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="s1">&#39;data-duplicate=&quot;true&quot;&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertContains</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="n">DUPLICATE_EMAIL_MESSAGE</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotContains</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="s2">&quot;&lt;li&gt;&quot;</span> <span class="o">+</span> <span class="n">DUPLICATE_EMAIL_MESSAGE</span> <span class="o">+</span> <span class="s2">&quot;&lt;/li&gt;&quot;</span><span class="p">)</span>
+        <span class="n">form</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">context</span><span class="p">[</span><span class="s2">&quot;form&quot;</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">form</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">as_data</span><span class="p">()[</span><span class="s2">&quot;email&quot;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="s2">&quot;duplicate_email&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">form</span><span class="p">[</span><span class="s2">&quot;username&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;username&quot;</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">form</span><span class="p">[</span><span class="s2">&quot;email&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;email&quot;</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertFalse</span><span class="p">(</span><span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">username</span><span class="o">=</span><span class="s2">&quot;email_new&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">username</span><span class="o">=</span><span class="s2">&quot;email_winner&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertFalse</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">get_messages</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">wsgi_request</span><span class="p">)))</span></div>
+
+
+<div class="viewcode-block" id="EmailUniquenessTests.test_unrelated_integrity_errors_are_not_misreported_as_duplicate_emails">
+<a class="viewcode-back" href="../../news.tests.html#news.test_email_uniqueness.EmailUniquenessTests.test_unrelated_integrity_errors_are_not_misreported_as_duplicate_emails">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_unrelated_integrity_errors_are_not_misreported_as_duplicate_emails</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">with</span> <span class="n">patch</span><span class="o">.</span><span class="n">object</span><span class="p">(</span>
+            <span class="n">RegisterForm</span><span class="p">,</span> <span class="s2">&quot;save&quot;</span><span class="p">,</span> <span class="n">side_effect</span><span class="o">=</span><span class="n">IntegrityError</span><span class="p">(</span><span class="s2">&quot;Other failure&quot;</span><span class="p">)</span>
+        <span class="p">):</span>
+            <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="n">IntegrityError</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">reverse</span><span class="p">(</span><span class="s2">&quot;register&quot;</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertFalse</span><span class="p">(</span><span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">username</span><span class="o">=</span><span class="s2">&quot;email_new&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="EmailUniquenessTests.test_admin_rejects_another_accounts_email_but_accepts_own_email">
+<a class="viewcode-back" href="../../news.tests.html#news.test_email_uniqueness.EmailUniquenessTests.test_admin_rejects_another_accounts_email_but_accepts_own_email">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_admin_rejects_another_accounts_email_but_accepts_own_email</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">form_type</span> <span class="o">=</span> <span class="n">forms</span><span class="o">.</span><span class="n">modelform_factory</span><span class="p">(</span>
+            <span class="n">CustomUser</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">CustomUserAdminForm</span><span class="p">,</span>
+            <span class="n">fields</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;username&quot;</span><span class="p">,</span> <span class="s2">&quot;role&quot;</span><span class="p">,</span> <span class="s2">&quot;email&quot;</span><span class="p">,</span>
+                    <span class="s2">&quot;subscribed_publishers&quot;</span><span class="p">,</span> <span class="s2">&quot;subscribed_journalists&quot;</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">other</span> <span class="o">=</span> <span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create_user</span><span class="p">(</span>
+            <span class="n">username</span><span class="o">=</span><span class="s2">&quot;email_admin_other&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">&quot;admin-other@example.com&quot;</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">&quot;reader&quot;</span>
+        <span class="p">)</span>
+        <span class="n">invalid</span> <span class="o">=</span> <span class="n">form_type</span><span class="p">({</span>
+            <span class="s2">&quot;username&quot;</span><span class="p">:</span> <span class="n">other</span><span class="o">.</span><span class="n">username</span><span class="p">,</span> <span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;reader&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;email&quot;</span><span class="p">:</span> <span class="s2">&quot;EXISTING@example.com&quot;</span><span class="p">,</span>
+        <span class="p">},</span> <span class="n">instance</span><span class="o">=</span><span class="n">other</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertFalse</span><span class="p">(</span><span class="n">invalid</span><span class="o">.</span><span class="n">is_valid</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s2">&quot;email&quot;</span><span class="p">,</span> <span class="n">invalid</span><span class="o">.</span><span class="n">errors</span><span class="p">)</span>
+        <span class="n">own</span> <span class="o">=</span> <span class="n">form_type</span><span class="p">({</span>
+            <span class="s2">&quot;username&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">existing</span><span class="o">.</span><span class="n">username</span><span class="p">,</span> <span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;reader&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;email&quot;</span><span class="p">:</span> <span class="s2">&quot;EXISTING@example.com&quot;</span><span class="p">,</span>
+        <span class="p">},</span> <span class="n">instance</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">existing</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">own</span><span class="o">.</span><span class="n">is_valid</span><span class="p">(),</span> <span class="n">own</span><span class="o">.</span><span class="n">errors</span><span class="p">)</span>
+        <span class="n">own</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">count</span><span class="p">(),</span> <span class="mi">2</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ConcurrentEmailRegistrationTests">
+<a class="viewcode-back" href="../../news.tests.html#news.test_email_uniqueness.ConcurrentEmailRegistrationTests">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ConcurrentEmailRegistrationTests</span><span class="p">(</span><span class="n">TransactionTestCase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Exercise two real concurrent registration requests on separate connections.&quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="ConcurrentEmailRegistrationTests.test_simultaneous_requests_create_one_account_and_one_warning">
+<a class="viewcode-back" href="../../news.tests.html#news.test_email_uniqueness.ConcurrentEmailRegistrationTests.test_simultaneous_requests_create_one_account_and_one_warning">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_simultaneous_requests_create_one_account_and_one_warning</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">barrier</span> <span class="o">=</span> <span class="n">Barrier</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">original_save</span> <span class="o">=</span> <span class="n">RegisterView</span><span class="o">.</span><span class="n">form_valid</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">synchronized_save</span><span class="p">(</span><span class="n">view</span><span class="p">,</span> <span class="n">form</span><span class="p">):</span>
+            <span class="n">barrier</span><span class="o">.</span><span class="n">wait</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">original_save</span><span class="p">(</span><span class="n">view</span><span class="p">,</span> <span class="n">form</span><span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="n">index</span><span class="p">):</span>
+            <span class="n">close_old_connections</span><span class="p">()</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">response</span> <span class="o">=</span> <span class="n">Client</span><span class="p">()</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">reverse</span><span class="p">(</span><span class="s2">&quot;register&quot;</span><span class="p">),</span> <span class="p">{</span>
+                    <span class="s2">&quot;username&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;email_concurrent_</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+                    <span class="s2">&quot;email&quot;</span><span class="p">:</span> <span class="p">(</span>
+                        <span class="s2">&quot;CONCURRENT@example.com&quot;</span> <span class="k">if</span> <span class="n">index</span> <span class="k">else</span> <span class="s2">&quot;concurrent@example.com&quot;</span>
+                    <span class="p">),</span>
+                    <span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;reader&quot;</span><span class="p">,</span> <span class="s2">&quot;password1&quot;</span><span class="p">:</span> <span class="s2">&quot;Concurrent-account-pass-42!&quot;</span><span class="p">,</span>
+                    <span class="s2">&quot;password2&quot;</span><span class="p">:</span> <span class="s2">&quot;Concurrent-account-pass-42!&quot;</span><span class="p">,</span>
+                <span class="p">})</span>
+                <span class="k">return</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="n">response</span><span class="o">.</span><span class="n">content</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span>
+            <span class="k">finally</span><span class="p">:</span>
+                <span class="n">close_old_connections</span><span class="p">()</span>
+
+        <span class="k">with</span> <span class="n">patch</span><span class="o">.</span><span class="n">object</span><span class="p">(</span><span class="n">RegisterView</span><span class="p">,</span> <span class="s2">&quot;form_valid&quot;</span><span class="p">,</span> <span class="n">synchronized_save</span><span class="p">):</span>
+            <span class="k">with</span> <span class="n">ThreadPoolExecutor</span><span class="p">(</span><span class="n">max_workers</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="k">as</span> <span class="n">executor</span><span class="p">:</span>
+                <span class="n">results</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">executor</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">register</span><span class="p">,</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">)))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">status</span> <span class="k">for</span> <span class="n">status</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">results</span><span class="p">),</span> <span class="p">[</span><span class="mi">200</span><span class="p">,</span> <span class="mi">302</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">DUPLICATE_EMAIL_MESSAGE</span> <span class="ow">in</span> <span class="n">body</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">body</span> <span class="ow">in</span> <span class="n">results</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">winner</span> <span class="o">=</span> <span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">email__iexact</span><span class="o">=</span><span class="s2">&quot;concurrent@example.com&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">winner</span><span class="o">.</span><span class="n">groups</span><span class="o">.</span><span class="n">get</span><span class="p">()</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;Reader&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">count</span><span class="p">(),</span> <span class="mi">1</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="EmailMigrationTests">
+<a class="viewcode-back" href="../../news.tests.html#news.test_email_uniqueness.EmailMigrationTests">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">EmailMigrationTests</span><span class="p">(</span><span class="n">TransactionTestCase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Verify legacy email normalization and safe refusal of conflicting data.&quot;&quot;&quot;</span>
+
+    <span class="n">old_target</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">&quot;news&quot;</span><span class="p">,</span> <span class="s2">&quot;0005_approval_delivery_tracking&quot;</span><span class="p">)]</span>
+    <span class="n">new_target</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">&quot;news&quot;</span><span class="p">,</span> <span class="s2">&quot;0006_unique_user_email&quot;</span><span class="p">)]</span>
+
+<div class="viewcode-block" id="EmailMigrationTests.setUp">
+<a class="viewcode-back" href="../../news.tests.html#news.test_email_uniqueness.EmailMigrationTests.setUp">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">setUp</span><span class="p">()</span>
+        <span class="n">executor</span> <span class="o">=</span> <span class="n">MigrationExecutor</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span>
+        <span class="n">executor</span><span class="o">.</span><span class="n">migrate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">old_target</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">old_users</span> <span class="o">=</span> <span class="n">executor</span><span class="o">.</span><span class="n">loader</span><span class="o">.</span><span class="n">project_state</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">old_target</span><span class="p">)</span><span class="o">.</span><span class="n">apps</span><span class="o">.</span><span class="n">get_model</span><span class="p">(</span>
+            <span class="s2">&quot;news&quot;</span><span class="p">,</span> <span class="s2">&quot;CustomUser&quot;</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="EmailMigrationTests.tearDown">
+<a class="viewcode-back" href="../../news.tests.html#news.test_email_uniqueness.EmailMigrationTests.tearDown">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tearDown</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">old_users</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+                <span class="n">username__startswith</span><span class="o">=</span><span class="s2">&quot;email_migration_&quot;</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">delete</span><span class="p">()</span>
+            <span class="n">MigrationExecutor</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span><span class="o">.</span><span class="n">migrate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">new_target</span><span class="p">)</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">tearDown</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="EmailMigrationTests.test_migration_preserves_accounts_and_normalizes_optional_addresses">
+<a class="viewcode-back" href="../../news.tests.html#news.test_email_uniqueness.EmailMigrationTests.test_migration_preserves_accounts_and_normalizes_optional_addresses">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_migration_preserves_accounts_and_normalizes_optional_addresses</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">first</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">old_users</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+            <span class="n">username</span><span class="o">=</span><span class="s2">&quot;email_migration_blank&quot;</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">&quot;reader&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">&quot;&quot;</span>
+        <span class="p">)</span>
+        <span class="n">second</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">old_users</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+            <span class="n">username</span><span class="o">=</span><span class="s2">&quot;email_migration_spaces&quot;</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">&quot;editor&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">&quot;   &quot;</span>
+        <span class="p">)</span>
+        <span class="n">third</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">old_users</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+            <span class="n">username</span><span class="o">=</span><span class="s2">&quot;email_migration_address&quot;</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">&quot;journalist&quot;</span><span class="p">,</span>
+            <span class="n">email</span><span class="o">=</span><span class="s2">&quot; Existing@Example.com &quot;</span><span class="p">,</span> <span class="n">first_name</span><span class="o">=</span><span class="s2">&quot;Preserved&quot;</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">MigrationExecutor</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span><span class="o">.</span><span class="n">migrate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">new_target</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIsNone</span><span class="p">(</span><span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">first</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span><span class="o">.</span><span class="n">email</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIsNone</span><span class="p">(</span><span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">second</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span><span class="o">.</span><span class="n">email</span><span class="p">)</span>
+        <span class="n">migrated</span> <span class="o">=</span> <span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">third</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">migrated</span><span class="o">.</span><span class="n">email</span><span class="p">,</span> <span class="s2">&quot;Existing@Example.com&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">migrated</span><span class="o">.</span><span class="n">first_name</span><span class="p">,</span> <span class="s2">&quot;Preserved&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">migrated</span><span class="o">.</span><span class="n">role</span><span class="p">,</span> <span class="s2">&quot;journalist&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">count</span><span class="p">(),</span> <span class="mi">3</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">connection</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span> <span class="k">as</span> <span class="n">cursor</span><span class="p">:</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;SHOW FULL COLUMNS FROM news_customuser LIKE </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;email&quot;</span><span class="p">])</span>
+            <span class="n">column</span> <span class="o">=</span> <span class="n">cursor</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">column</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="s2">&quot;utf8mb4_unicode_ci&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">column</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="s2">&quot;YES&quot;</span><span class="p">)</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="n">IntegrityError</span><span class="p">),</span> <span class="n">transaction</span><span class="o">.</span><span class="n">atomic</span><span class="p">():</span>
+            <span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create_user</span><span class="p">(</span>
+                <span class="n">username</span><span class="o">=</span><span class="s2">&quot;email_migration_duplicate&quot;</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">&quot;reader&quot;</span><span class="p">,</span>
+                <span class="n">email</span><span class="o">=</span><span class="s2">&quot;existing@example.com&quot;</span><span class="p">,</span>
+            <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="EmailMigrationTests.test_migration_stops_before_changes_when_existing_emails_conflict">
+<a class="viewcode-back" href="../../news.tests.html#news.test_email_uniqueness.EmailMigrationTests.test_migration_stops_before_changes_when_existing_emails_conflict">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_migration_stops_before_changes_when_existing_emails_conflict</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">emails</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;duplicate@example.com&quot;</span><span class="p">,</span> <span class="s2">&quot; DUPLICATE@example.com &quot;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">email</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">emails</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">old_users</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+                <span class="n">username</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;email_migration_conflict_</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="n">email</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">&quot;reader&quot;</span>
+            <span class="p">)</span>
+        <span class="n">before</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">old_users</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s2">&quot;pk&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaisesMessage</span><span class="p">(</span><span class="ne">RuntimeError</span><span class="p">,</span> <span class="s2">&quot;Duplicate email addresses&quot;</span><span class="p">):</span>
+            <span class="n">MigrationExecutor</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span><span class="o">.</span><span class="n">migrate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">new_target</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">before</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">old_users</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s2">&quot;pk&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotIn</span><span class="p">(</span>
+            <span class="p">(</span><span class="s2">&quot;news&quot;</span><span class="p">,</span> <span class="s2">&quot;0006_unique_user_email&quot;</span><span class="p">),</span>
+            <span class="n">MigrationRecorder</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span><span class="o">.</span><span class="n">applied_migrations</span><span class="p">(),</span>
+        <span class="p">)</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Milan David Svoboda.
+      <span class="lastupdated">Last updated on 10 November 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

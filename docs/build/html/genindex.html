@@ -5,9 +5,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Index &mdash; News Project 1.0 documentation</title>
+  <title>Index &mdash; News Project documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=59525ea0" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
@@ -39,9 +40,95 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="modules.html">news</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Local setup and documentation builds</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#create-a-mariadb-database">Create a MariaDB database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#configure-credentials-and-start-django">Configure credentials and start Django</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#manage-account-passwords-in-administration">Manage account passwords in administration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#role-setup-and-legacy-data">Role setup and legacy data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#run-with-docker-compose">Run with Docker Compose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#build-and-read-this-documentation">Build and read this documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#verification-limits">Verification limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Private configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#module-news_project.environment">Loader reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#news_project.environment.load_project_environment"><code class="docutils literal notranslate"><span class="pre">load_project_environment()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#news_project.environment.required_environment"><code class="docutils literal notranslate"><span class="pre">required_environment()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="workflows.html">Roles and application workflows</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="workflows.html#permissions">Permissions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows.html#registration-and-login">Registration and login</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows.html#reading-and-subscriptions">Reading and subscriptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows.html#articles-newsletters-and-publishers">Articles, newsletters and publishers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows.html#approval-notification-and-logging">Approval, notification and logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows.html#django-administration-approval">Django administration approval</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">REST API guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#authentication">Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#required-endpoints">Required endpoints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#legacy-aliases-and-draft-access">Legacy aliases and draft access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#article-validation">Article validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#internal-approval-logging">Internal approval logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#serializers-and-api-scope">Serializers and API scope</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing and verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#run-checks">Run checks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#coverage">Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#last-verified-baseline">Last verified baseline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#check-the-documentation-itself">Check the documentation itself</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modules.html">Python API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="news.html">Application reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="news.management.html">Management commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.migrations.html">Migration reference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-admin">news.admin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-api-urls">news.api_urls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-api-views">news.api_views</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-approval">news.approval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-apps">news.apps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-forms">news.forms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-models">news.models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-permissions">news.permissions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-permissions-setup">news.permissions_setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-serializers">news.serializers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-signals">news.signals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-subscriptions">news.subscriptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-urls">news.urls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-views">news.views</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="news.tests.html">Automated test reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_api_routes">news.test_api_routes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_approval">news.test_approval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_article_deletion">news.test_article_deletion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_article_editing">news.test_article_editing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_article_publishers">news.test_article_publishers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_editor_group">news.test_editor_group</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_email_uniqueness">news.test_email_uniqueness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_protected_access">news.test_protected_access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_roles">news.test_roles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_subscription_roles">news.test_subscription_roles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.tests">news.tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_database_readiness">news.test_database_readiness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_admin_passwords">news.test_admin_passwords</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_admin_approval">news.test_admin_approval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_configuration">news.test_configuration</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 
         </div>
@@ -91,12 +178,57 @@
  | <a href="#S"><strong>S</strong></a>
  | <a href="#T"><strong>T</strong></a>
  | <a href="#U"><strong>U</strong></a>
+ | <a href="#V"><strong>V</strong></a>
  | <a href="#W"><strong>W</strong></a>
  
 </div>
 <h2 id="A">A</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="news.html#news.admin.ArticleAdmin.actions">actions (news.admin.ArticleAdmin attribute)</a>
+</li>
+      <li><a href="news.management.commands.html#news.management.commands.wait_for_db.Command.add_arguments">add_arguments() (news.management.commands.wait_for_db.Command method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_passwords.AdminUserPasswordTests.add_data">add_data() (news.test_admin_passwords.AdminUserPasswordTests method)</a>
+</li>
+      <li><a href="news.html#news.admin.CustomUserAdmin.add_fieldsets">add_fieldsets (news.admin.CustomUserAdmin attribute)</a>
+</li>
+      <li><a href="news.html#news.admin.CustomUserAdmin.add_form">add_form (news.admin.CustomUserAdmin attribute)</a>
+</li>
+      <li><a href="news.tests.html#news.test_subscription_roles.SubscriptionRoleTests.admin_form">admin_form() (news.test_subscription_roles.SubscriptionRoleTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_approval.AdminApprovalHTTPTests">AdminApprovalHTTPTests (class in news.test_admin_approval)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_approval.AdminArticleApprovalTests">AdminArticleApprovalTests (class in news.test_admin_approval)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_passwords.AdminUserPasswordTests">AdminUserPasswordTests (class in news.test_admin_passwords)</a>
+</li>
+      <li><a href="news.html#news.approval.ApprovalResult.already_approved">already_approved (news.approval.ApprovalResult attribute)</a>
+</li>
+      <li><a href="news.tests.html#news.test_approval.ApprovalWorkflowTests.api_approve">api_approve() (news.test_approval.ApprovalWorkflowTests method)</a>
+</li>
+      <li><a href="news.html#news.models.Article.approval_email_sent_at">approval_email_sent_at (news.models.Article attribute)</a>
+</li>
+      <li><a href="news.html#news.models.ApprovedArticleLog.approval_event_id">approval_event_id (news.models.ApprovedArticleLog attribute)</a>
+
+      <ul>
+        <li><a href="news.html#news.models.Article.approval_event_id">(news.models.Article attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="news.tests.html#news.test_approval.ApprovalHTTPIntegrationTests">ApprovalHTTPIntegrationTests (class in news.test_approval)</a>
+</li>
+      <li><a href="news.html#news.serializers.ApprovalLogRequestSerializer">ApprovalLogRequestSerializer (class in news.serializers)</a>
+</li>
+      <li><a href="news.html#news.approval.ApprovalResult">ApprovalResult (class in news.approval)</a>
+</li>
+      <li><a href="news.tests.html#news.test_approval.ApprovalWorkflowTests">ApprovalWorkflowTests (class in news.test_approval)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_approval.AdminArticleApprovalTests.approve">approve() (news.test_admin_approval.AdminArticleApprovalTests method)</a>
+</li>
+      <li><a href="news.html#news.approval.approve_article">approve_article() (in module news.approval)</a>
+</li>
+      <li><a href="news.html#news.admin.ArticleAdmin.approve_selected_articles">approve_selected_articles() (news.admin.ArticleAdmin method)</a>
+</li>
       <li><a href="news.html#news.views.ApproveArticleTemplateView">ApproveArticleTemplateView (class in news.views)</a>
 </li>
       <li><a href="news.html#news.api_views.ApproveArticleView">ApproveArticleView (class in news.api_views)</a>
@@ -121,7 +253,15 @@
 </li>
       <li><a href="news.html#news.models.Article">Article (class in news.models)</a>
 </li>
-      <li><a href="news.html#news.models.ApprovedArticleLog.article">article (news.models.ApprovedArticleLog attribute)</a>
+      <li><a href="news.html#news.approval.ApprovalResult.article">article (news.approval.ApprovalResult attribute)</a>
+
+      <ul>
+        <li><a href="news.html#news.models.ApprovedArticleLog.article">(news.models.ApprovedArticleLog attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="news.tests.html#news.test_article_publishers.ArticlePublisherAccessTests.article">article() (news.test_article_publishers.ArticlePublisherAccessTests method)</a>
 </li>
       <li><a href="news.html#news.models.Article.DoesNotExist">Article.DoesNotExist</a>
 </li>
@@ -133,13 +273,23 @@
 </li>
       <li><a href="news.html#news.models.Publisher.article_set">article_set (news.models.Publisher attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="news.html#news.tests.ArticleAPITests">ArticleAPITests (class in news.tests)</a>
+      <li><a href="news.html#news.admin.ArticleAdmin">ArticleAdmin (class in news.admin)</a>
+</li>
+      <li><a href="news.tests.html#news.test_api_routes.ArticleAPIRouteTests">ArticleAPIRouteTests (class in news.test_api_routes)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.ArticleAPITests">ArticleAPITests (class in news.tests)</a>
 </li>
       <li><a href="news.html#news.api_views.ArticleCreateView">ArticleCreateView (class in news.api_views)</a>
 </li>
+      <li><a href="news.tests.html#news.test_article_deletion.ArticleDeletionTests">ArticleDeletionTests (class in news.test_article_deletion)</a>
+</li>
       <li><a href="news.html#news.api_views.ArticleDetailView">ArticleDetailView (class in news.api_views)</a>
+
+      <ul>
+        <li><a href="news.html#news.views.ArticleDetailView">(class in news.views)</a>
+</li>
+      </ul></li>
+      <li><a href="news.tests.html#news.test_article_editing.ArticleEditingTests">ArticleEditingTests (class in news.test_article_editing)</a>
 </li>
       <li><a href="news.html#news.forms.ArticleFeedbackForm">ArticleFeedbackForm (class in news.forms)</a>
 </li>
@@ -150,6 +300,10 @@
       <li><a href="news.html#news.forms.ArticleForm.Meta">ArticleForm.Meta (class in news.forms)</a>
 </li>
       <li><a href="news.html#news.views.ArticleListView">ArticleListView (class in news.views)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_publishers.ArticlePublisherAccessTests">ArticlePublisherAccessTests (class in news.test_article_publishers)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.ArticleReadingTests">ArticleReadingTests (class in news.tests)</a>
 </li>
       <li><a href="news.html#news.models.CustomUser.articles">articles (news.models.CustomUser attribute)</a>
 
@@ -162,6 +316,12 @@
       <li><a href="news.html#news.serializers.ArticleSerializer.Meta">ArticleSerializer.Meta (class in news.serializers)</a>
 </li>
       <li><a href="news.html#news.api_views.ArticleUpdateDeleteView">ArticleUpdateDeleteView (class in news.api_views)</a>
+</li>
+      <li><a href="news.html#news.api_views.ArticleWriteMixin">ArticleWriteMixin (class in news.api_views)</a>
+</li>
+      <li><a href="news.tests.html#news.test_subscription_roles.SubscriptionRoleTests.assert_invalid_add">assert_invalid_add() (news.test_subscription_roles.SubscriptionRoleTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_passwords.AdminUserPasswordTests.assert_password_works">assert_password_works() (news.test_admin_passwords.AdminUserPasswordTests method)</a>
 </li>
       <li><a href="news.html#news.signals.assign_user_group">assign_user_group() (in module news.signals)</a>
 </li>
@@ -190,6 +350,10 @@
       <ul>
         <li><a href="news.html#news.forms.ArticleForm.base_fields">(news.forms.ArticleForm attribute)</a>
 </li>
+        <li><a href="news.html#news.forms.CustomUserAdminCreationForm.base_fields">(news.forms.CustomUserAdminCreationForm attribute)</a>
+</li>
+        <li><a href="news.html#news.forms.CustomUserAdminForm.base_fields">(news.forms.CustomUserAdminForm attribute)</a>
+</li>
         <li><a href="news.html#news.forms.NewsletterForm.base_fields">(news.forms.NewsletterForm attribute)</a>
 </li>
         <li><a href="news.html#news.forms.PublisherForm.base_fields">(news.forms.PublisherForm attribute)</a>
@@ -209,22 +373,56 @@
         <li><a href="news.html#news.models.Newsletter.can_be_deleted_by">(news.models.Newsletter method)</a>
 </li>
       </ul></li>
-      <li><a href="news.management.commands.html#news.management.commands.setup_roles.Command">Command (class in news.management.commands.setup_roles)</a>
+      <li><a href="news.html#news.models.Article.can_be_edited_by">can_be_edited_by() (news.models.Article method)</a>
+
+      <ul>
+        <li><a href="news.html#news.models.Newsletter.can_be_edited_by">(news.models.Newsletter method)</a>
+</li>
+      </ul></li>
+      <li><a href="news.tests.html#news.test_admin_passwords.AdminUserPasswordTests.change_data">change_data() (news.test_admin_passwords.AdminUserPasswordTests method)</a>
+</li>
+      <li><a href="news.migrations.html#news.migrations.0006_unique_user_email.check_email_conflicts">check_email_conflicts() (in module news.migrations.0006_unique_user_email)</a>
+</li>
+      <li><a href="news.html#news.views.CheckRegistrationEmailView">CheckRegistrationEmailView (class in news.views)</a>
+</li>
+      <li><a href="news.html#news.forms.CustomUserAdminForm.clean">clean() (news.forms.CustomUserAdminForm method)</a>
+</li>
+      <li><a href="news.html#news.forms.RegisterForm.clean_email">clean_email() (news.forms.RegisterForm method)</a>
+</li>
+      <li><a href="news.html#news.subscriptions.cleanup_subscriptions">cleanup_subscriptions() (in module news.subscriptions)</a>
+</li>
+      <li><a href="news.management.commands.html#news.management.commands.cleanup_subscriptions.Command">Command (class in news.management.commands.cleanup_subscriptions)</a>
+
+      <ul>
+        <li><a href="news.management.commands.html#news.management.commands.setup_roles.Command">(class in news.management.commands.setup_roles)</a>
+</li>
+        <li><a href="news.management.commands.html#news.management.commands.wait_for_db.Command">(class in news.management.commands.wait_for_db)</a>
+</li>
+      </ul></li>
+      <li><a href="news.tests.html#news.test_email_uniqueness.ConcurrentEmailRegistrationTests">ConcurrentEmailRegistrationTests (class in news.test_email_uniqueness)</a>
 </li>
       <li><a href="news.html#news.models.Article.content">content (news.models.Article attribute)</a>
 </li>
-      <li><a href="news.html#news.views.ArticleListView.context_object_name">context_object_name (news.views.ArticleListView attribute)</a>
+      <li><a href="news.html#news.views.ArticleDetailView.context_object_name">context_object_name (news.views.ArticleDetailView attribute)</a>
 
       <ul>
+        <li><a href="news.html#news.views.ArticleListView.context_object_name">(news.views.ArticleListView attribute)</a>
+</li>
         <li><a href="news.html#news.views.JournalistListView.context_object_name">(news.views.JournalistListView attribute)</a>
 </li>
         <li><a href="news.html#news.views.MyArticlesView.context_object_name">(news.views.MyArticlesView attribute)</a>
+</li>
+        <li><a href="news.html#news.views.NewsletterDetailView.context_object_name">(news.views.NewsletterDetailView attribute)</a>
 </li>
         <li><a href="news.html#news.views.NewsletterListView.context_object_name">(news.views.NewsletterListView attribute)</a>
 </li>
         <li><a href="news.html#news.views.PublisherListView.context_object_name">(news.views.PublisherListView attribute)</a>
 </li>
         <li><a href="news.html#news.views.ReviewArticlesView.context_object_name">(news.views.ReviewArticlesView attribute)</a>
+</li>
+        <li><a href="news.html#news.views.UpdateArticleView.context_object_name">(news.views.UpdateArticleView attribute)</a>
+</li>
+        <li><a href="news.html#news.views.UpdateNewsletterView.context_object_name">(news.views.UpdateNewsletterView attribute)</a>
 </li>
       </ul></li>
   </ul></td>
@@ -243,6 +441,8 @@
 </li>
       <li><a href="news.html#news.views.CreatePublisherView">CreatePublisherView (class in news.views)</a>
 </li>
+      <li><a href="news.tests.html#news.test_article_publishers.ArticlePublisherAccessTests.creation_urls">creation_urls() (news.test_article_publishers.ArticlePublisherAccessTests method)</a>
+</li>
       <li><a href="news.html#news.models.CustomUser">CustomUser (class in news.models)</a>
 </li>
       <li><a href="news.html#news.models.CustomUser.DoesNotExist">CustomUser.DoesNotExist</a>
@@ -251,18 +451,34 @@
 </li>
       <li><a href="news.html#news.models.CustomUser.NotUpdated">CustomUser.NotUpdated</a>
 </li>
+      <li><a href="news.html#news.admin.CustomUserAdmin">CustomUserAdmin (class in news.admin)</a>
+</li>
+      <li><a href="news.html#news.forms.CustomUserAdminCreationForm">CustomUserAdminCreationForm (class in news.forms)</a>
+</li>
+      <li><a href="news.html#news.forms.CustomUserAdminCreationForm.Meta">CustomUserAdminCreationForm.Meta (class in news.forms)</a>
+</li>
+      <li><a href="news.html#news.forms.CustomUserAdminForm">CustomUserAdminForm (class in news.forms)</a>
+</li>
+      <li><a href="news.html#news.forms.CustomUserAdminForm.Meta">CustomUserAdminForm.Meta (class in news.forms)</a>
+</li>
   </ul></td>
 </tr></table>
 
 <h2 id="D">D</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="news.tests.html#news.test_database_readiness.DatabaseReadinessTests">DatabaseReadinessTests (class in news.test_database_readiness)</a>
+</li>
       <li><a href="news.html#news.models.CustomUser.date_joined">date_joined (news.models.CustomUser attribute)</a>
 </li>
       <li><a href="news.html#news.forms.ArticleFeedbackForm.declared_fields">declared_fields (news.forms.ArticleFeedbackForm attribute)</a>
 
       <ul>
         <li><a href="news.html#news.forms.ArticleForm.declared_fields">(news.forms.ArticleForm attribute)</a>
+</li>
+        <li><a href="news.html#news.forms.CustomUserAdminCreationForm.declared_fields">(news.forms.CustomUserAdminCreationForm attribute)</a>
+</li>
+        <li><a href="news.html#news.forms.CustomUserAdminForm.declared_fields">(news.forms.CustomUserAdminForm attribute)</a>
 </li>
         <li><a href="news.html#news.forms.NewsletterForm.declared_fields">(news.forms.NewsletterForm attribute)</a>
 </li>
@@ -273,12 +489,6 @@
       </ul></li>
       <li><a href="news.html#news.apps.NewsConfig.default_auto_field">default_auto_field (news.apps.NewsConfig attribute)</a>
 </li>
-      <li><a href="news.html#news.views.DeleteArticleView.delete">delete() (news.views.DeleteArticleView method)</a>
-
-      <ul>
-        <li><a href="news.html#news.views.DeleteNewsletterView.delete">(news.views.DeleteNewsletterView method)</a>
-</li>
-      </ul></li>
       <li><a href="news.html#news.views.DeleteArticleView">DeleteArticleView (class in news.views)</a>
 </li>
       <li><a href="news.html#news.views.DeleteNewsletterView">DeleteNewsletterView (class in news.views)</a>
@@ -291,6 +501,10 @@
         <li><a href="news.migrations.html#news.migrations.0003_customuser_subscribed_journalists_and_more.Migration.dependencies">(news.migrations.0003_customuser_subscribed_journalists_and_more.Migration attribute)</a>
 </li>
         <li><a href="news.migrations.html#news.migrations.0004_article_editor_feedback.Migration.dependencies">(news.migrations.0004_article_editor_feedback.Migration attribute)</a>
+</li>
+        <li><a href="news.migrations.html#news.migrations.0005_approval_delivery_tracking.Migration.dependencies">(news.migrations.0005_approval_delivery_tracking.Migration attribute)</a>
+</li>
+        <li><a href="news.migrations.html#news.migrations.0006_unique_user_email.Migration.dependencies">(news.migrations.0006_unique_user_email.Migration attribute)</a>
 </li>
       </ul></li>
   </ul></td>
@@ -308,9 +522,9 @@
 </li>
         <li><a href="news.html#news.views.CreatePublisherView.dispatch">(news.views.CreatePublisherView method)</a>
 </li>
-        <li><a href="news.html#news.views.DeleteArticleView.dispatch">(news.views.DeleteArticleView method)</a>
+        <li><a href="news.html#news.views.MySubscriptionsView.dispatch">(news.views.MySubscriptionsView method)</a>
 </li>
-        <li><a href="news.html#news.views.DeleteNewsletterView.dispatch">(news.views.DeleteNewsletterView method)</a>
+        <li><a href="news.html#news.views.RegisterView.dispatch">(news.views.RegisterView method)</a>
 </li>
         <li><a href="news.html#news.views.RequestRevisionView.dispatch">(news.views.RequestRevisionView method)</a>
 </li>
@@ -323,13 +537,23 @@
 <h2 id="E">E</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="news.tests.html#news.test_admin_approval.AdminArticleApprovalTests.edit_data">edit_data() (news.test_admin_approval.AdminArticleApprovalTests method)</a>
+</li>
       <li><a href="news.html#news.models.Article.editor_feedback">editor_feedback (news.models.Article attribute)</a>
+</li>
+      <li><a href="news.tests.html#news.test_editor_group.EditorGroupAccessTests">EditorGroupAccessTests (class in news.test_editor_group)</a>
+</li>
+      <li><a href="news.html#news.models.Publisher.editors">editors (news.models.Publisher attribute)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="news.html#news.models.Publisher.editors">editors (news.models.Publisher attribute)</a>
-</li>
       <li><a href="news.html#news.models.CustomUser.email">email (news.models.CustomUser attribute)</a>
+</li>
+      <li><a href="news.tests.html#news.test_email_uniqueness.EmailMigrationTests">EmailMigrationTests (class in news.test_email_uniqueness)</a>
+</li>
+      <li><a href="news.tests.html#news.test_email_uniqueness.EmailUniquenessTests">EmailUniquenessTests (class in news.test_email_uniqueness)</a>
+</li>
+      <li><a href="news.html#news.approval.ApprovalResult.error">error (news.approval.ApprovalResult attribute)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -341,6 +565,10 @@
 
       <ul>
         <li><a href="news.html#news.forms.ArticleForm.Meta.fields">(news.forms.ArticleForm.Meta attribute)</a>
+</li>
+        <li><a href="news.html#news.forms.CustomUserAdminCreationForm.Meta.fields">(news.forms.CustomUserAdminCreationForm.Meta attribute)</a>
+</li>
+        <li><a href="news.html#news.forms.CustomUserAdminForm.Meta.fields">(news.forms.CustomUserAdminForm.Meta attribute)</a>
 </li>
         <li><a href="news.html#news.forms.NewsletterForm.Meta.fields">(news.forms.NewsletterForm.Meta attribute)</a>
 </li>
@@ -359,9 +587,15 @@
         <li><a href="news.html#news.views.UpdateArticleView.fields">(news.views.UpdateArticleView attribute)</a>
 </li>
       </ul></li>
+      <li><a href="news.html#news.admin.CustomUserAdmin.fieldsets">fieldsets (news.admin.CustomUserAdmin attribute)</a>
+</li>
+      <li><a href="news.html#news.admin.CustomUserAdmin.filter_horizontal">filter_horizontal (news.admin.CustomUserAdmin attribute)</a>
+</li>
+      <li><a href="news.html#news.models.CustomUser.first_name">first_name (news.models.CustomUser attribute)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="news.html#news.models.CustomUser.first_name">first_name (news.models.CustomUser attribute)</a>
+      <li><a href="news.html#news.admin.CustomUserAdmin.form">form (news.admin.CustomUserAdmin attribute)</a>
 </li>
       <li><a href="news.html#news.views.CreateArticleView.form_class">form_class (news.views.CreateArticleView attribute)</a>
 
@@ -374,17 +608,25 @@
 </li>
         <li><a href="news.html#news.views.RequestRevisionView.form_class">(news.views.RequestRevisionView attribute)</a>
 </li>
+        <li><a href="news.html#news.views.UpdateNewsletterView.form_class">(news.views.UpdateNewsletterView attribute)</a>
+</li>
       </ul></li>
       <li><a href="news.html#news.views.CreateArticleView.form_valid">form_valid() (news.views.CreateArticleView method)</a>
 
       <ul>
         <li><a href="news.html#news.views.CreateNewsletterView.form_valid">(news.views.CreateNewsletterView method)</a>
 </li>
+        <li><a href="news.html#news.views.DeleteArticleView.form_valid">(news.views.DeleteArticleView method)</a>
+</li>
+        <li><a href="news.html#news.views.DeleteNewsletterView.form_valid">(news.views.DeleteNewsletterView method)</a>
+</li>
         <li><a href="news.html#news.views.RegisterView.form_valid">(news.views.RegisterView method)</a>
 </li>
         <li><a href="news.html#news.views.RequestRevisionView.form_valid">(news.views.RequestRevisionView method)</a>
 </li>
         <li><a href="news.html#news.views.UpdateArticleView.form_valid">(news.views.UpdateArticleView method)</a>
+</li>
+        <li><a href="news.html#news.views.UpdateNewsletterView.form_valid">(news.views.UpdateNewsletterView method)</a>
 </li>
       </ul></li>
   </ul></td>
@@ -393,10 +635,24 @@
 <h2 id="G">G</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="news.html#news.views.HomeView.get_context_data">get_context_data() (news.views.HomeView method)</a>
+      <li><a href="news.html#news.views.ArticleDetailView.get_context_data">get_context_data() (news.views.ArticleDetailView method)</a>
 
       <ul>
+        <li><a href="news.html#news.views.DeleteArticleView.get_context_data">(news.views.DeleteArticleView method)</a>
+</li>
+        <li><a href="news.html#news.views.HomeView.get_context_data">(news.views.HomeView method)</a>
+</li>
+        <li><a href="news.html#news.views.JournalistListView.get_context_data">(news.views.JournalistListView method)</a>
+</li>
         <li><a href="news.html#news.views.MyArticlesView.get_context_data">(news.views.MyArticlesView method)</a>
+</li>
+        <li><a href="news.html#news.views.MySubscriptionsView.get_context_data">(news.views.MySubscriptionsView method)</a>
+</li>
+        <li><a href="news.html#news.views.NewsletterDetailView.get_context_data">(news.views.NewsletterDetailView method)</a>
+</li>
+        <li><a href="news.html#news.views.PublisherListView.get_context_data">(news.views.PublisherListView method)</a>
+</li>
+        <li><a href="news.html#news.views.UpdateArticleView.get_context_data">(news.views.UpdateArticleView method)</a>
 </li>
       </ul></li>
       <li><a href="news.html#news.views.CreateArticleView.get_form_kwargs">get_form_kwargs() (news.views.CreateArticleView method)</a>
@@ -411,6 +667,24 @@
       </ul></li>
       <li><a href="news.html#news.models.CustomUser.get_next_by_date_joined">get_next_by_date_joined() (news.models.CustomUser method)</a>
 </li>
+      <li><a href="news.html#news.views.DeleteArticleView.get_object">get_object() (news.views.DeleteArticleView method)</a>
+
+      <ul>
+        <li><a href="news.html#news.views.DeleteNewsletterView.get_object">(news.views.DeleteNewsletterView method)</a>
+</li>
+        <li><a href="news.html#news.views.UpdateArticleView.get_object">(news.views.UpdateArticleView method)</a>
+</li>
+        <li><a href="news.html#news.views.UpdateNewsletterView.get_object">(news.views.UpdateNewsletterView method)</a>
+</li>
+      </ul></li>
+      <li><a href="news.html#news.api_views.ApprovedArticleListView.get_permissions">get_permissions() (news.api_views.ApprovedArticleListView method)</a>
+
+      <ul>
+        <li><a href="news.html#news.api_views.ArticleDetailView.get_permissions">(news.api_views.ArticleDetailView method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="news.html#news.models.ApprovedArticleLog.get_previous_by_approved_at">get_previous_by_approved_at() (news.models.ApprovedArticleLog method)</a>
 </li>
       <li><a href="news.html#news.models.Article.get_previous_by_created_at">get_previous_by_created_at() (news.models.Article method)</a>
@@ -419,13 +693,13 @@
         <li><a href="news.html#news.models.Newsletter.get_previous_by_created_at">(news.models.Newsletter method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="news.html#news.models.CustomUser.get_previous_by_date_joined">get_previous_by_date_joined() (news.models.CustomUser method)</a>
 </li>
       <li><a href="news.html#news.api_views.ApprovedArticleListView.get_queryset">get_queryset() (news.api_views.ApprovedArticleListView method)</a>
 
       <ul>
+        <li><a href="news.html#news.api_views.ArticleDetailView.get_queryset">(news.api_views.ArticleDetailView method)</a>
+</li>
         <li><a href="news.html#news.api_views.SubscribedArticleListView.get_queryset">(news.api_views.SubscribedArticleListView method)</a>
 </li>
         <li><a href="news.html#news.views.ArticleListView.get_queryset">(news.views.ArticleListView method)</a>
@@ -438,11 +712,19 @@
 </li>
         <li><a href="news.html#news.views.ReviewArticlesView.get_queryset">(news.views.ReviewArticlesView method)</a>
 </li>
-        <li><a href="news.html#news.views.UpdateArticleView.get_queryset">(news.views.UpdateArticleView method)</a>
-</li>
       </ul></li>
       <li><a href="news.html#news.models.CustomUser.get_role_display">get_role_display() (news.models.CustomUser method)</a>
 </li>
+      <li><a href="news.html#news.views.DeleteArticleView.get_success_url">get_success_url() (news.views.DeleteArticleView method)</a>
+
+      <ul>
+        <li><a href="news.html#news.views.HomeLoginView.get_success_url">(news.views.HomeLoginView method)</a>
+</li>
+        <li><a href="news.html#news.views.UpdateArticleView.get_success_url">(news.views.UpdateArticleView method)</a>
+</li>
+        <li><a href="news.html#news.views.UpdateNewsletterView.get_success_url">(news.views.UpdateNewsletterView method)</a>
+</li>
+      </ul></li>
       <li><a href="news.html#news.models.CustomUser.groups">groups (news.models.CustomUser attribute)</a>
 </li>
   </ul></td>
@@ -451,7 +733,19 @@
 <h2 id="H">H</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="news.management.commands.html#news.management.commands.setup_roles.Command.handle">handle() (news.management.commands.setup_roles.Command method)</a>
+      <li><a href="news.management.commands.html#news.management.commands.cleanup_subscriptions.Command.handle">handle() (news.management.commands.cleanup_subscriptions.Command method)</a>
+
+      <ul>
+        <li><a href="news.management.commands.html#news.management.commands.setup_roles.Command.handle">(news.management.commands.setup_roles.Command method)</a>
+</li>
+        <li><a href="news.management.commands.html#news.management.commands.wait_for_db.Command.handle">(news.management.commands.wait_for_db.Command method)</a>
+</li>
+      </ul></li>
+      <li><a href="news.html#news.admin.ArticleAdmin.has_approve_permission">has_approve_permission() (news.admin.ArticleAdmin method)</a>
+</li>
+      <li><a href="news.html#news.models.CustomUser.has_editor_access">has_editor_access (news.models.CustomUser property)</a>
+</li>
+      <li><a href="news.html#news.permissions.IsEditorOrJournalist.has_object_permission">has_object_permission() (news.permissions.IsEditorOrJournalist method)</a>
 </li>
       <li><a href="news.html#news.permissions.IsEditor.has_permission">has_permission() (news.permissions.IsEditor method)</a>
 
@@ -465,10 +759,24 @@
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="news.management.commands.html#news.management.commands.setup_roles.Command.help">help (news.management.commands.setup_roles.Command attribute)</a>
+      <li><a href="news.management.commands.html#news.management.commands.cleanup_subscriptions.Command.help">help (news.management.commands.cleanup_subscriptions.Command attribute)</a>
+
+      <ul>
+        <li><a href="news.management.commands.html#news.management.commands.setup_roles.Command.help">(news.management.commands.setup_roles.Command attribute)</a>
+</li>
+        <li><a href="news.management.commands.html#news.management.commands.wait_for_db.Command.help">(news.management.commands.wait_for_db.Command attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="news.html#news.views.HomeLoginView">HomeLoginView (class in news.views)</a>
 </li>
       <li><a href="news.html#news.views.HomeView">HomeView (class in news.views)</a>
 </li>
+      <li><a href="news.html#news.views.DeleteArticleView.http_method_names">http_method_names (news.views.DeleteArticleView attribute)</a>
+
+      <ul>
+        <li><a href="news.html#news.views.DeleteNewsletterView.http_method_names">(news.views.DeleteNewsletterView attribute)</a>
+</li>
+      </ul></li>
   </ul></td>
 </tr></table>
 
@@ -513,11 +821,13 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="news.html#news.models.CustomUser.journalist_subscribers">journalist_subscribers (news.models.CustomUser attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="news.html#news.views.JournalistListView">JournalistListView (class in news.views)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="news.html#news.models.Publisher.journalists">journalists (news.models.Publisher attribute)</a>
+</li>
+      <li><a href="news.html#news.views.JournalistSubscriptionView">JournalistSubscriptionView (class in news.views)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -531,6 +841,22 @@
 </li>
       <li><a href="news.html#news.models.CustomUser.last_name">last_name (news.models.CustomUser attribute)</a>
 </li>
+      <li><a href="news.html#news.admin.ArticleAdmin.list_display">list_display (news.admin.ArticleAdmin attribute)</a>
+
+      <ul>
+        <li><a href="news.html#news.admin.CustomUserAdmin.list_display">(news.admin.CustomUserAdmin attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="news.html#news.admin.ArticleAdmin.list_filter">list_filter (news.admin.ArticleAdmin attribute)</a>
+
+      <ul>
+        <li><a href="news.html#news.admin.CustomUserAdmin.list_filter">(news.admin.CustomUserAdmin attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="configuration.html#news_project.environment.load_project_environment">load_project_environment() (in module news_project.environment)</a>
+</li>
+      <li><a href="news.tests.html#news.test_approval.local_logging_callback">local_logging_callback() (in module news.test_approval)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="news.html#news.models.CustomUser.logentry_set">logentry_set (news.models.CustomUser attribute)</a>
@@ -538,7 +864,21 @@
       <li><a href="news.html#news.views.ApproveArticleTemplateView.login_url">login_url (news.views.ApproveArticleTemplateView attribute)</a>
 
       <ul>
+        <li><a href="news.html#news.views.CreateNewsletterView.login_url">(news.views.CreateNewsletterView attribute)</a>
+</li>
+        <li><a href="news.html#news.views.DeleteArticleView.login_url">(news.views.DeleteArticleView attribute)</a>
+</li>
+        <li><a href="news.html#news.views.DeleteNewsletterView.login_url">(news.views.DeleteNewsletterView attribute)</a>
+</li>
+        <li><a href="news.html#news.views.MySubscriptionsView.login_url">(news.views.MySubscriptionsView attribute)</a>
+</li>
+        <li><a href="news.html#news.views.ReaderSubscriptionView.login_url">(news.views.ReaderSubscriptionView attribute)</a>
+</li>
         <li><a href="news.html#news.views.ReviewArticlesView.login_url">(news.views.ReviewArticlesView attribute)</a>
+</li>
+        <li><a href="news.html#news.views.UpdateArticleView.login_url">(news.views.UpdateArticleView attribute)</a>
+</li>
+        <li><a href="news.html#news.views.UpdateNewsletterView.login_url">(news.views.UpdateNewsletterView attribute)</a>
 </li>
       </ul></li>
   </ul></td>
@@ -547,10 +887,18 @@
 <h2 id="M">M</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="news.html#news.forms.ArticleFeedbackForm.media">media (news.forms.ArticleFeedbackForm property)</a>
+      <li><a href="news.html#news.admin.ArticleAdmin.media">media (news.admin.ArticleAdmin property)</a>
 
       <ul>
+        <li><a href="news.html#news.admin.CustomUserAdmin.media">(news.admin.CustomUserAdmin property)</a>
+</li>
+        <li><a href="news.html#news.forms.ArticleFeedbackForm.media">(news.forms.ArticleFeedbackForm property)</a>
+</li>
         <li><a href="news.html#news.forms.ArticleForm.media">(news.forms.ArticleForm property)</a>
+</li>
+        <li><a href="news.html#news.forms.CustomUserAdminCreationForm.media">(news.forms.CustomUserAdminCreationForm property)</a>
+</li>
+        <li><a href="news.html#news.forms.CustomUserAdminForm.media">(news.forms.CustomUserAdminForm property)</a>
 </li>
         <li><a href="news.html#news.forms.NewsletterForm.media">(news.forms.NewsletterForm property)</a>
 </li>
@@ -568,11 +916,19 @@
 </li>
         <li><a href="news.migrations.html#news.migrations.0004_article_editor_feedback.Migration">(class in news.migrations.0004_article_editor_feedback)</a>
 </li>
+        <li><a href="news.migrations.html#news.migrations.0005_approval_delivery_tracking.Migration">(class in news.migrations.0005_approval_delivery_tracking)</a>
+</li>
+        <li><a href="news.migrations.html#news.migrations.0006_unique_user_email.Migration">(class in news.migrations.0006_unique_user_email)</a>
+</li>
       </ul></li>
       <li><a href="news.html#news.forms.ArticleFeedbackForm.Meta.model">model (news.forms.ArticleFeedbackForm.Meta attribute)</a>
 
       <ul>
         <li><a href="news.html#news.forms.ArticleForm.Meta.model">(news.forms.ArticleForm.Meta attribute)</a>
+</li>
+        <li><a href="news.html#news.forms.CustomUserAdminCreationForm.Meta.model">(news.forms.CustomUserAdminCreationForm.Meta attribute)</a>
+</li>
+        <li><a href="news.html#news.forms.CustomUserAdminForm.Meta.model">(news.forms.CustomUserAdminForm.Meta attribute)</a>
 </li>
         <li><a href="news.html#news.forms.NewsletterForm.Meta.model">(news.forms.NewsletterForm.Meta attribute)</a>
 </li>
@@ -587,6 +943,8 @@
         <li><a href="news.html#news.serializers.PublisherSerializer.Meta.model">(news.serializers.PublisherSerializer.Meta attribute)</a>
 </li>
         <li><a href="news.html#news.serializers.UserSerializer.Meta.model">(news.serializers.UserSerializer.Meta attribute)</a>
+</li>
+        <li><a href="news.html#news.views.ArticleDetailView.model">(news.views.ArticleDetailView attribute)</a>
 </li>
         <li><a href="news.html#news.views.ArticleListView.model">(news.views.ArticleListView attribute)</a>
 </li>
@@ -604,6 +962,8 @@
 </li>
         <li><a href="news.html#news.views.MyArticlesView.model">(news.views.MyArticlesView attribute)</a>
 </li>
+        <li><a href="news.html#news.views.NewsletterDetailView.model">(news.views.NewsletterDetailView attribute)</a>
+</li>
         <li><a href="news.html#news.views.NewsletterListView.model">(news.views.NewsletterListView attribute)</a>
 </li>
         <li><a href="news.html#news.views.PublisherListView.model">(news.views.PublisherListView attribute)</a>
@@ -614,6 +974,8 @@
 </li>
         <li><a href="news.html#news.views.UpdateArticleView.model">(news.views.UpdateArticleView attribute)</a>
 </li>
+        <li><a href="news.html#news.views.UpdateNewsletterView.model">(news.views.UpdateNewsletterView attribute)</a>
+</li>
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -621,25 +983,23 @@
     module
 
       <ul>
-        <li><a href="news.html#module-news">news</a>
-</li>
         <li><a href="news.html#module-news.admin">news.admin</a>
 </li>
         <li><a href="news.html#module-news.api_urls">news.api_urls</a>
 </li>
         <li><a href="news.html#module-news.api_views">news.api_views</a>
 </li>
+        <li><a href="news.html#module-news.approval">news.approval</a>
+</li>
         <li><a href="news.html#module-news.apps">news.apps</a>
 </li>
         <li><a href="news.html#module-news.forms">news.forms</a>
 </li>
-        <li><a href="news.management.html#module-news.management">news.management</a>
-</li>
-        <li><a href="news.management.commands.html#module-news.management.commands">news.management.commands</a>
+        <li><a href="news.management.commands.html#module-news.management.commands.cleanup_subscriptions">news.management.commands.cleanup_subscriptions</a>
 </li>
         <li><a href="news.management.commands.html#module-news.management.commands.setup_roles">news.management.commands.setup_roles</a>
 </li>
-        <li><a href="news.migrations.html#module-news.migrations">news.migrations</a>
+        <li><a href="news.management.commands.html#module-news.management.commands.wait_for_db">news.management.commands.wait_for_db</a>
 </li>
         <li><a href="news.migrations.html#module-news.migrations.0001_initial">news.migrations.0001_initial</a>
 </li>
@@ -648,6 +1008,10 @@
         <li><a href="news.migrations.html#module-news.migrations.0003_customuser_subscribed_journalists_and_more">news.migrations.0003_customuser_subscribed_journalists_and_more</a>
 </li>
         <li><a href="news.migrations.html#module-news.migrations.0004_article_editor_feedback">news.migrations.0004_article_editor_feedback</a>
+</li>
+        <li><a href="news.migrations.html#module-news.migrations.0005_approval_delivery_tracking">news.migrations.0005_approval_delivery_tracking</a>
+</li>
+        <li><a href="news.migrations.html#module-news.migrations.0006_unique_user_email">news.migrations.0006_unique_user_email</a>
 </li>
         <li><a href="news.html#module-news.models">news.models</a>
 </li>
@@ -659,14 +1023,48 @@
 </li>
         <li><a href="news.html#module-news.signals">news.signals</a>
 </li>
-        <li><a href="news.html#module-news.tests">news.tests</a>
+        <li><a href="news.html#module-news.subscriptions">news.subscriptions</a>
+</li>
+        <li><a href="news.tests.html#module-news.test_admin_approval">news.test_admin_approval</a>
+</li>
+        <li><a href="news.tests.html#module-news.test_admin_passwords">news.test_admin_passwords</a>
+</li>
+        <li><a href="news.tests.html#module-news.test_api_routes">news.test_api_routes</a>
+</li>
+        <li><a href="news.tests.html#module-news.test_approval">news.test_approval</a>
+</li>
+        <li><a href="news.tests.html#module-news.test_article_deletion">news.test_article_deletion</a>
+</li>
+        <li><a href="news.tests.html#module-news.test_article_editing">news.test_article_editing</a>
+</li>
+        <li><a href="news.tests.html#module-news.test_article_publishers">news.test_article_publishers</a>
+</li>
+        <li><a href="news.tests.html#module-news.test_configuration">news.test_configuration</a>
+</li>
+        <li><a href="news.tests.html#module-news.test_database_readiness">news.test_database_readiness</a>
+</li>
+        <li><a href="news.tests.html#module-news.test_editor_group">news.test_editor_group</a>
+</li>
+        <li><a href="news.tests.html#module-news.test_email_uniqueness">news.test_email_uniqueness</a>
+</li>
+        <li><a href="news.tests.html#module-news.test_protected_access">news.test_protected_access</a>
+</li>
+        <li><a href="news.tests.html#module-news.test_roles">news.test_roles</a>
+</li>
+        <li><a href="news.tests.html#module-news.test_subscription_roles">news.test_subscription_roles</a>
+</li>
+        <li><a href="news.tests.html#module-news.tests">news.tests</a>
 </li>
         <li><a href="news.html#module-news.urls">news.urls</a>
 </li>
         <li><a href="news.html#module-news.views">news.views</a>
 </li>
+        <li><a href="configuration.html#module-news_project.environment">news_project.environment</a>
+</li>
       </ul></li>
       <li><a href="news.html#news.views.MyArticlesView">MyArticlesView (class in news.views)</a>
+</li>
+      <li><a href="news.html#news.views.MySubscriptionsView">MySubscriptionsView (class in news.views)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -680,13 +1078,8 @@
         <li><a href="news.html#news.models.Publisher.name">(news.models.Publisher attribute)</a>
 </li>
       </ul></li>
-      <li>
-    news
-
-      <ul>
-        <li><a href="news.html#module-news">module</a>
+      <li><a href="news.tests.html#news.test_email_uniqueness.EmailMigrationTests.new_target">new_target (news.test_email_uniqueness.EmailMigrationTests attribute)</a>
 </li>
-      </ul></li>
       <li>
     news.admin
 
@@ -709,6 +1102,13 @@
 </li>
       </ul></li>
       <li>
+    news.approval
+
+      <ul>
+        <li><a href="news.html#module-news.approval">module</a>
+</li>
+      </ul></li>
+      <li>
     news.apps
 
       <ul>
@@ -723,17 +1123,10 @@
 </li>
       </ul></li>
       <li>
-    news.management
+    news.management.commands.cleanup_subscriptions
 
       <ul>
-        <li><a href="news.management.html#module-news.management">module</a>
-</li>
-      </ul></li>
-      <li>
-    news.management.commands
-
-      <ul>
-        <li><a href="news.management.commands.html#module-news.management.commands">module</a>
+        <li><a href="news.management.commands.html#module-news.management.commands.cleanup_subscriptions">module</a>
 </li>
       </ul></li>
       <li>
@@ -744,10 +1137,10 @@
 </li>
       </ul></li>
       <li>
-    news.migrations
+    news.management.commands.wait_for_db
 
       <ul>
-        <li><a href="news.migrations.html#module-news.migrations">module</a>
+        <li><a href="news.management.commands.html#module-news.management.commands.wait_for_db">module</a>
 </li>
       </ul></li>
       <li>
@@ -778,8 +1171,20 @@
         <li><a href="news.migrations.html#module-news.migrations.0004_article_editor_feedback">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    news.migrations.0005_approval_delivery_tracking
+
+      <ul>
+        <li><a href="news.migrations.html#module-news.migrations.0005_approval_delivery_tracking">module</a>
+</li>
+      </ul></li>
+      <li>
+    news.migrations.0006_unique_user_email
+
+      <ul>
+        <li><a href="news.migrations.html#module-news.migrations.0006_unique_user_email">module</a>
+</li>
+      </ul></li>
       <li>
     news.models
 
@@ -816,10 +1221,117 @@
 </li>
       </ul></li>
       <li>
+    news.subscriptions
+
+      <ul>
+        <li><a href="news.html#module-news.subscriptions">module</a>
+</li>
+      </ul></li>
+      <li>
+    news.test_admin_approval
+
+      <ul>
+        <li><a href="news.tests.html#module-news.test_admin_approval">module</a>
+</li>
+      </ul></li>
+      <li>
+    news.test_admin_passwords
+
+      <ul>
+        <li><a href="news.tests.html#module-news.test_admin_passwords">module</a>
+</li>
+      </ul></li>
+      <li>
+    news.test_api_routes
+
+      <ul>
+        <li><a href="news.tests.html#module-news.test_api_routes">module</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    news.test_approval
+
+      <ul>
+        <li><a href="news.tests.html#module-news.test_approval">module</a>
+</li>
+      </ul></li>
+      <li>
+    news.test_article_deletion
+
+      <ul>
+        <li><a href="news.tests.html#module-news.test_article_deletion">module</a>
+</li>
+      </ul></li>
+      <li>
+    news.test_article_editing
+
+      <ul>
+        <li><a href="news.tests.html#module-news.test_article_editing">module</a>
+</li>
+      </ul></li>
+      <li>
+    news.test_article_publishers
+
+      <ul>
+        <li><a href="news.tests.html#module-news.test_article_publishers">module</a>
+</li>
+      </ul></li>
+      <li>
+    news.test_configuration
+
+      <ul>
+        <li><a href="news.tests.html#module-news.test_configuration">module</a>
+</li>
+      </ul></li>
+      <li>
+    news.test_database_readiness
+
+      <ul>
+        <li><a href="news.tests.html#module-news.test_database_readiness">module</a>
+</li>
+      </ul></li>
+      <li>
+    news.test_editor_group
+
+      <ul>
+        <li><a href="news.tests.html#module-news.test_editor_group">module</a>
+</li>
+      </ul></li>
+      <li>
+    news.test_email_uniqueness
+
+      <ul>
+        <li><a href="news.tests.html#module-news.test_email_uniqueness">module</a>
+</li>
+      </ul></li>
+      <li>
+    news.test_protected_access
+
+      <ul>
+        <li><a href="news.tests.html#module-news.test_protected_access">module</a>
+</li>
+      </ul></li>
+      <li>
+    news.test_roles
+
+      <ul>
+        <li><a href="news.tests.html#module-news.test_roles">module</a>
+</li>
+      </ul></li>
+      <li>
+    news.test_subscription_roles
+
+      <ul>
+        <li><a href="news.tests.html#module-news.test_subscription_roles">module</a>
+</li>
+      </ul></li>
+      <li>
     news.tests
 
       <ul>
-        <li><a href="news.html#module-news.tests">module</a>
+        <li><a href="news.tests.html#module-news.tests">module</a>
 </li>
       </ul></li>
       <li>
@@ -836,6 +1348,13 @@
         <li><a href="news.html#module-news.views">module</a>
 </li>
       </ul></li>
+      <li>
+    news_project.environment
+
+      <ul>
+        <li><a href="configuration.html#module-news_project.environment">module</a>
+</li>
+      </ul></li>
       <li><a href="news.html#news.apps.NewsConfig">NewsConfig (class in news.apps)</a>
 </li>
       <li><a href="news.html#news.models.Newsletter">Newsletter (class in news.models)</a>
@@ -848,17 +1367,33 @@
 </li>
       <li><a href="news.html#news.models.Article.newsletter_set">newsletter_set (news.models.Article attribute)</a>
 </li>
+      <li><a href="news.tests.html#news.tests.NewsletterCreationTests">NewsletterCreationTests (class in news.tests)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterDeletionTests">NewsletterDeletionTests (class in news.tests)</a>
+</li>
+      <li><a href="news.html#news.views.NewsletterDetailView">NewsletterDetailView (class in news.views)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterEditingTests">NewsletterEditingTests (class in news.tests)</a>
+</li>
       <li><a href="news.html#news.forms.NewsletterForm">NewsletterForm (class in news.forms)</a>
 </li>
       <li><a href="news.html#news.forms.NewsletterForm.Meta">NewsletterForm.Meta (class in news.forms)</a>
 </li>
       <li><a href="news.html#news.views.NewsletterListView">NewsletterListView (class in news.views)</a>
 </li>
+      <li><a href="news.tests.html#news.tests.NewsletterReadingTests">NewsletterReadingTests (class in news.tests)</a>
+</li>
       <li><a href="news.html#news.models.CustomUser.newsletters">newsletters (news.models.CustomUser attribute)</a>
 </li>
       <li><a href="news.html#news.serializers.NewsletterSerializer">NewsletterSerializer (class in news.serializers)</a>
 </li>
       <li><a href="news.html#news.serializers.NewsletterSerializer.Meta">NewsletterSerializer.Meta (class in news.serializers)</a>
+</li>
+      <li><a href="news.migrations.html#news.migrations.0006_unique_user_email.normalize_existing_emails">normalize_existing_emails() (in module news.migrations.0006_unique_user_email)</a>
+</li>
+      <li><a href="news.html#news.approval.NotificationDeliveryError">NotificationDeliveryError</a>
+</li>
+      <li><a href="news.html#news.approval.notify_subscribers">notify_subscribers() (in module news.approval)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -876,6 +1411,8 @@
         <li><a href="news.html#news.models.Publisher.objects">(news.models.Publisher attribute)</a>
 </li>
       </ul></li>
+      <li><a href="news.tests.html#news.test_email_uniqueness.EmailMigrationTests.old_target">old_target (news.test_email_uniqueness.EmailMigrationTests attribute)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="news.migrations.html#news.migrations.0001_initial.Migration.operations">operations (news.migrations.0001_initial.Migration attribute)</a>
@@ -887,6 +1424,10 @@
 </li>
         <li><a href="news.migrations.html#news.migrations.0004_article_editor_feedback.Migration.operations">(news.migrations.0004_article_editor_feedback.Migration attribute)</a>
 </li>
+        <li><a href="news.migrations.html#news.migrations.0005_approval_delivery_tracking.Migration.operations">(news.migrations.0005_approval_delivery_tracking.Migration attribute)</a>
+</li>
+        <li><a href="news.migrations.html#news.migrations.0006_unique_user_email.Migration.operations">(news.migrations.0006_unique_user_email.Migration attribute)</a>
+</li>
       </ul></li>
   </ul></td>
 </tr></table>
@@ -895,8 +1436,14 @@
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="news.html#news.models.CustomUser.password">password (news.models.CustomUser attribute)</a>
+
+      <ul>
+        <li><a href="news.tests.html#news.test_admin_passwords.AdminUserPasswordTests.password">(news.test_admin_passwords.AdminUserPasswordTests attribute)</a>
 </li>
-      <li><a href="news.html#news.api_views.ArticleCreateView.perform_create">perform_create() (news.api_views.ArticleCreateView method)</a>
+      </ul></li>
+      <li><a href="news.html#news.api_views.ArticleWriteMixin.perform_create">perform_create() (news.api_views.ArticleWriteMixin method)</a>
+</li>
+      <li><a href="news.html#news.api_views.ArticleWriteMixin.perform_update">perform_update() (news.api_views.ArticleWriteMixin method)</a>
 </li>
       <li><a href="news.html#news.api_views.ApproveArticleView.permission_classes">permission_classes (news.api_views.ApproveArticleView attribute)</a>
 
@@ -906,8 +1453,6 @@
         <li><a href="news.html#news.api_views.ApprovedArticleLogView.permission_classes">(news.api_views.ApprovedArticleLogView attribute)</a>
 </li>
         <li><a href="news.html#news.api_views.ArticleCreateView.permission_classes">(news.api_views.ArticleCreateView attribute)</a>
-</li>
-        <li><a href="news.html#news.api_views.ArticleDetailView.permission_classes">(news.api_views.ArticleDetailView attribute)</a>
 </li>
         <li><a href="news.html#news.api_views.ArticleUpdateDeleteView.permission_classes">(news.api_views.ArticleUpdateDeleteView attribute)</a>
 </li>
@@ -921,11 +1466,25 @@
 </li>
         <li><a href="news.html#news.views.ApproveArticleTemplateView.post">(news.views.ApproveArticleTemplateView method)</a>
 </li>
+        <li><a href="news.html#news.views.CheckRegistrationEmailView.post">(news.views.CheckRegistrationEmailView method)</a>
+</li>
+        <li><a href="news.html#news.views.ReaderSubscriptionView.post">(news.views.ReaderSubscriptionView method)</a>
+</li>
         <li><a href="news.html#news.views.ResubmitArticleView.post">(news.views.ResubmitArticleView method)</a>
 </li>
       </ul></li>
+      <li><a href="news.html#news.approval.post_approval_log">post_approval_log() (in module news.approval)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="news.html#news.models.Article.prepare_for_edit_by">prepare_for_edit_by() (news.models.Article method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_configuration.PrivateConfigurationTests">PrivateConfigurationTests (class in news.test_configuration)</a>
+</li>
+      <li><a href="news.tests.html#news.test_protected_access.ProtectedPageAccessTests.protected_urls">protected_urls() (news.test_protected_access.ProtectedPageAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_protected_access.ProtectedPageAccessTests">ProtectedPageAccessTests (class in news.test_protected_access)</a>
+</li>
       <li><a href="news.html#news.models.Publisher">Publisher (class in news.models)</a>
 </li>
       <li><a href="news.html#news.models.Article.publisher">publisher (news.models.Article attribute)</a>
@@ -952,6 +1511,8 @@
 </li>
       <li><a href="news.html#news.serializers.PublisherSerializer.Meta">PublisherSerializer.Meta (class in news.serializers)</a>
 </li>
+      <li><a href="news.html#news.views.PublisherSubscriptionView">PublisherSubscriptionView (class in news.views)</a>
+</li>
   </ul></td>
 </tr></table>
 
@@ -963,6 +1524,16 @@
       <ul>
         <li><a href="news.html#news.api_views.ArticleUpdateDeleteView.queryset">(news.api_views.ArticleUpdateDeleteView attribute)</a>
 </li>
+        <li><a href="news.html#news.views.ArticleDetailView.queryset">(news.views.ArticleDetailView attribute)</a>
+</li>
+        <li><a href="news.html#news.views.JournalistSubscriptionView.queryset">(news.views.JournalistSubscriptionView attribute)</a>
+</li>
+        <li><a href="news.html#news.views.NewsletterDetailView.queryset">(news.views.NewsletterDetailView attribute)</a>
+</li>
+        <li><a href="news.html#news.views.PublisherSubscriptionView.queryset">(news.views.PublisherSubscriptionView attribute)</a>
+</li>
+        <li><a href="news.html#news.views.UpdateArticleView.queryset">(news.views.UpdateArticleView attribute)</a>
+</li>
       </ul></li>
   </ul></td>
 </tr></table>
@@ -972,6 +1543,10 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="news.html#news.serializers.ArticleSerializer.Meta.read_only_fields">read_only_fields (news.serializers.ArticleSerializer.Meta attribute)</a>
 </li>
+      <li><a href="news.html#news.views.ReaderSubscriptionView">ReaderSubscriptionView (class in news.views)</a>
+</li>
+      <li><a href="news.html#news.admin.ArticleAdmin.readonly_fields">readonly_fields (news.admin.ArticleAdmin attribute)</a>
+</li>
       <li><a href="news.html#news.apps.NewsConfig.ready">ready() (news.apps.NewsConfig method)</a>
 </li>
       <li><a href="news.html#news.forms.RegisterForm">RegisterForm (class in news.forms)</a>
@@ -980,9 +1555,21 @@
 </li>
       <li><a href="news.html#news.views.RegisterView">RegisterView (class in news.views)</a>
 </li>
+      <li><a href="news.tests.html#news.tests.RegistrationTests">RegistrationTests (class in news.tests)</a>
+</li>
+      <li><a href="news.html#news.signals.remember_previous_role">remember_previous_role() (in module news.signals)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_passwords.AdminUserPasswordTests.replacement">replacement (news.test_admin_passwords.AdminUserPasswordTests attribute)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="news.html#news.views.RequestRevisionView">RequestRevisionView (class in news.views)</a>
+</li>
+      <li><a href="configuration.html#news_project.environment.required_environment">required_environment() (in module news_project.environment)</a>
+</li>
+      <li><a href="news.html#news.models.Article.reset_approval_delivery">reset_approval_delivery() (news.models.Article method)</a>
+</li>
+      <li><a href="news.migrations.html#news.migrations.0006_unique_user_email.restore_blank_emails">restore_blank_emails() (in module news.migrations.0006_unique_user_email)</a>
 </li>
       <li><a href="news.html#news.views.ResubmitArticleView">ResubmitArticleView (class in news.views)</a>
 </li>
@@ -992,15 +1579,33 @@
 </li>
       <li><a href="news.html#news.models.CustomUser.ROLE_CHOICES">ROLE_CHOICES (news.models.CustomUser attribute)</a>
 </li>
+      <li><a href="news.tests.html#news.test_roles.RolePermissionsTests">RolePermissionsTests (class in news.test_roles)</a>
+</li>
+      <li><a href="news.tests.html#news.test_database_readiness.DatabaseReadinessTests.run_command">run_command() (news.test_database_readiness.DatabaseReadinessTests method)</a>
+</li>
   </ul></td>
 </tr></table>
 
 <h2 id="S">S</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="news.html#news.api_views.ApprovedArticleListView.serializer_class">serializer_class (news.api_views.ApprovedArticleListView attribute)</a>
+      <li><a href="news.html#news.models.CustomUser.save">save() (news.models.CustomUser method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_editor_group.EditorGroupAccessTests.save_admin_groups">save_admin_groups() (news.test_editor_group.EditorGroupAccessTests method)</a>
+</li>
+      <li><a href="news.html#news.admin.ArticleAdmin.save_model">save_model() (news.admin.ArticleAdmin method)</a>
+</li>
+      <li><a href="news.html#news.admin.CustomUserAdmin.save_related">save_related() (news.admin.CustomUserAdmin method)</a>
+</li>
+      <li><a href="news.html#news.admin.ArticleAdmin.search_fields">search_fields (news.admin.ArticleAdmin attribute)</a>
+</li>
+      <li><a href="news.html#news.api_views.ApproveArticleView.serializer_class">serializer_class (news.api_views.ApproveArticleView attribute)</a>
 
       <ul>
+        <li><a href="news.html#news.api_views.ApprovedArticleListView.serializer_class">(news.api_views.ApprovedArticleListView attribute)</a>
+</li>
+        <li><a href="news.html#news.api_views.ApprovedArticleLogView.serializer_class">(news.api_views.ApprovedArticleLogView attribute)</a>
+</li>
         <li><a href="news.html#news.api_views.ArticleCreateView.serializer_class">(news.api_views.ArticleCreateView attribute)</a>
 </li>
         <li><a href="news.html#news.api_views.ArticleDetailView.serializer_class">(news.api_views.ArticleDetailView attribute)</a>
@@ -1010,18 +1615,102 @@
         <li><a href="news.html#news.api_views.SubscribedArticleListView.serializer_class">(news.api_views.SubscribedArticleListView attribute)</a>
 </li>
       </ul></li>
-      <li><a href="news.html#news.tests.ArticleAPITests.setUp">setUp() (news.tests.ArticleAPITests method)</a>
+      <li><a href="news.tests.html#news.test_configuration.PrivateConfigurationTests.settings_process">settings_process() (news.test_configuration.PrivateConfigurationTests method)</a>
 </li>
+      <li><a href="news.tests.html#news.test_admin_approval.AdminArticleApprovalTests.setUp">setUp() (news.test_admin_approval.AdminArticleApprovalTests method)</a>
+
+      <ul>
+        <li><a href="news.tests.html#news.test_admin_passwords.AdminUserPasswordTests.setUp">(news.test_admin_passwords.AdminUserPasswordTests method)</a>
+</li>
+        <li><a href="news.tests.html#news.test_api_routes.ArticleAPIRouteTests.setUp">(news.test_api_routes.ArticleAPIRouteTests method)</a>
+</li>
+        <li><a href="news.tests.html#news.test_approval.ApprovalHTTPIntegrationTests.setUp">(news.test_approval.ApprovalHTTPIntegrationTests method)</a>
+</li>
+        <li><a href="news.tests.html#news.test_approval.ApprovalWorkflowTests.setUp">(news.test_approval.ApprovalWorkflowTests method)</a>
+</li>
+        <li><a href="news.tests.html#news.test_article_editing.ArticleEditingTests.setUp">(news.test_article_editing.ArticleEditingTests method)</a>
+</li>
+        <li><a href="news.tests.html#news.test_article_publishers.ArticlePublisherAccessTests.setUp">(news.test_article_publishers.ArticlePublisherAccessTests method)</a>
+</li>
+        <li><a href="news.tests.html#news.test_configuration.PrivateConfigurationTests.setUp">(news.test_configuration.PrivateConfigurationTests method)</a>
+</li>
+        <li><a href="news.tests.html#news.test_database_readiness.DatabaseReadinessTests.setUp">(news.test_database_readiness.DatabaseReadinessTests method)</a>
+</li>
+        <li><a href="news.tests.html#news.test_editor_group.EditorGroupAccessTests.setUp">(news.test_editor_group.EditorGroupAccessTests method)</a>
+</li>
+        <li><a href="news.tests.html#news.test_email_uniqueness.EmailMigrationTests.setUp">(news.test_email_uniqueness.EmailMigrationTests method)</a>
+</li>
+        <li><a href="news.tests.html#news.test_email_uniqueness.EmailUniquenessTests.setUp">(news.test_email_uniqueness.EmailUniquenessTests method)</a>
+</li>
+        <li><a href="news.tests.html#news.tests.ArticleAPITests.setUp">(news.tests.ArticleAPITests method)</a>
+</li>
+        <li><a href="news.tests.html#news.tests.RegistrationTests.setUp">(news.tests.RegistrationTests method)</a>
+</li>
+      </ul></li>
+      <li><a href="news.tests.html#news.test_admin_approval.AdminArticleApprovalTests.setUpTestData">setUpTestData() (news.test_admin_approval.AdminArticleApprovalTests class method)</a>
+
+      <ul>
+        <li><a href="news.tests.html#news.test_admin_passwords.AdminUserPasswordTests.setUpTestData">(news.test_admin_passwords.AdminUserPasswordTests class method)</a>
+</li>
+        <li><a href="news.tests.html#news.test_api_routes.ArticleAPIRouteTests.setUpTestData">(news.test_api_routes.ArticleAPIRouteTests class method)</a>
+</li>
+        <li><a href="news.tests.html#news.test_approval.ApprovalWorkflowTests.setUpTestData">(news.test_approval.ApprovalWorkflowTests class method)</a>
+</li>
+        <li><a href="news.tests.html#news.test_article_deletion.ArticleDeletionTests.setUpTestData">(news.test_article_deletion.ArticleDeletionTests class method)</a>
+</li>
+        <li><a href="news.tests.html#news.test_article_editing.ArticleEditingTests.setUpTestData">(news.test_article_editing.ArticleEditingTests class method)</a>
+</li>
+        <li><a href="news.tests.html#news.test_article_publishers.ArticlePublisherAccessTests.setUpTestData">(news.test_article_publishers.ArticlePublisherAccessTests class method)</a>
+</li>
+        <li><a href="news.tests.html#news.test_editor_group.EditorGroupAccessTests.setUpTestData">(news.test_editor_group.EditorGroupAccessTests class method)</a>
+</li>
+        <li><a href="news.tests.html#news.test_protected_access.ProtectedPageAccessTests.setUpTestData">(news.test_protected_access.ProtectedPageAccessTests class method)</a>
+</li>
+        <li><a href="news.tests.html#news.test_roles.RolePermissionsTests.setUpTestData">(news.test_roles.RolePermissionsTests class method)</a>
+</li>
+        <li><a href="news.tests.html#news.test_subscription_roles.SubscriptionRoleTests.setUpTestData">(news.test_subscription_roles.SubscriptionRoleTests class method)</a>
+</li>
+        <li><a href="news.tests.html#news.tests.ArticleReadingTests.setUpTestData">(news.tests.ArticleReadingTests class method)</a>
+</li>
+        <li><a href="news.tests.html#news.tests.NewsletterCreationTests.setUpTestData">(news.tests.NewsletterCreationTests class method)</a>
+</li>
+        <li><a href="news.tests.html#news.tests.NewsletterDeletionTests.setUpTestData">(news.tests.NewsletterDeletionTests class method)</a>
+</li>
+        <li><a href="news.tests.html#news.tests.NewsletterEditingTests.setUpTestData">(news.tests.NewsletterEditingTests class method)</a>
+</li>
+        <li><a href="news.tests.html#news.tests.NewsletterReadingTests.setUpTestData">(news.tests.NewsletterReadingTests class method)</a>
+</li>
+        <li><a href="news.tests.html#news.tests.SubscriptionTests.setUpTestData">(news.tests.SubscriptionTests class method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="news.html#news.models.CustomUser.subscribed_journalists">subscribed_journalists (news.models.CustomUser attribute)</a>
 </li>
       <li><a href="news.html#news.models.CustomUser.subscribed_publishers">subscribed_publishers (news.models.CustomUser attribute)</a>
 </li>
       <li><a href="news.html#news.api_views.SubscribedArticleListView">SubscribedArticleListView (class in news.api_views)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="news.html#news.approval.subscriber_emails">subscriber_emails() (in module news.approval)</a>
+</li>
       <li><a href="news.html#news.models.Publisher.subscribers">subscribers (news.models.Publisher attribute)</a>
 </li>
+      <li><a href="news.html#news.views.JournalistSubscriptionView.subscription_field">subscription_field (news.views.JournalistSubscriptionView attribute)</a>
+
+      <ul>
+        <li><a href="news.html#news.views.PublisherSubscriptionView.subscription_field">(news.views.PublisherSubscriptionView attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="news.tests.html#news.test_subscription_roles.SubscriptionRoleTests">SubscriptionRoleTests (class in news.test_subscription_roles)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.SubscriptionTests">SubscriptionTests (class in news.tests)</a>
+</li>
+      <li><a href="news.html#news.views.JournalistSubscriptionView.success_route">success_route (news.views.JournalistSubscriptionView attribute)</a>
+
+      <ul>
+        <li><a href="news.html#news.views.PublisherSubscriptionView.success_route">(news.views.PublisherSubscriptionView attribute)</a>
+</li>
+      </ul></li>
       <li><a href="news.html#news.views.CreateArticleView.success_url">success_url (news.views.CreateArticleView attribute)</a>
 
       <ul>
@@ -1029,26 +1718,28 @@
 </li>
         <li><a href="news.html#news.views.CreatePublisherView.success_url">(news.views.CreatePublisherView attribute)</a>
 </li>
-        <li><a href="news.html#news.views.DeleteArticleView.success_url">(news.views.DeleteArticleView attribute)</a>
-</li>
         <li><a href="news.html#news.views.DeleteNewsletterView.success_url">(news.views.DeleteNewsletterView attribute)</a>
 </li>
         <li><a href="news.html#news.views.RegisterView.success_url">(news.views.RegisterView attribute)</a>
 </li>
         <li><a href="news.html#news.views.RequestRevisionView.success_url">(news.views.RequestRevisionView attribute)</a>
 </li>
-        <li><a href="news.html#news.views.UpdateArticleView.success_url">(news.views.UpdateArticleView attribute)</a>
-</li>
       </ul></li>
+      <li><a href="news.html#news.permissions_setup.synchronize_role_group">synchronize_role_group() (in module news.permissions_setup)</a>
+</li>
   </ul></td>
 </tr></table>
 
 <h2 id="T">T</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="news.html#news.views.ArticleListView.template_name">template_name (news.views.ArticleListView attribute)</a>
+      <li><a href="news.tests.html#news.test_email_uniqueness.EmailMigrationTests.tearDown">tearDown() (news.test_email_uniqueness.EmailMigrationTests method)</a>
+</li>
+      <li><a href="news.html#news.views.ArticleDetailView.template_name">template_name (news.views.ArticleDetailView attribute)</a>
 
       <ul>
+        <li><a href="news.html#news.views.ArticleListView.template_name">(news.views.ArticleListView attribute)</a>
+</li>
         <li><a href="news.html#news.views.CreateArticleView.template_name">(news.views.CreateArticleView attribute)</a>
 </li>
         <li><a href="news.html#news.views.CreateNewsletterView.template_name">(news.views.CreateNewsletterView attribute)</a>
@@ -1065,6 +1756,10 @@
 </li>
         <li><a href="news.html#news.views.MyArticlesView.template_name">(news.views.MyArticlesView attribute)</a>
 </li>
+        <li><a href="news.html#news.views.MySubscriptionsView.template_name">(news.views.MySubscriptionsView attribute)</a>
+</li>
+        <li><a href="news.html#news.views.NewsletterDetailView.template_name">(news.views.NewsletterDetailView attribute)</a>
+</li>
         <li><a href="news.html#news.views.NewsletterListView.template_name">(news.views.NewsletterListView attribute)</a>
 </li>
         <li><a href="news.html#news.views.PublisherListView.template_name">(news.views.PublisherListView attribute)</a>
@@ -1077,22 +1772,426 @@
 </li>
         <li><a href="news.html#news.views.UpdateArticleView.template_name">(news.views.UpdateArticleView attribute)</a>
 </li>
+        <li><a href="news.html#news.views.UpdateNewsletterView.template_name">(news.views.UpdateNewsletterView attribute)</a>
+</li>
       </ul></li>
+      <li><a href="news.tests.html#news.test_database_readiness.DatabaseReadinessTests.test_accepting_connections_is_not_enough_until_a_query_succeeds">test_accepting_connections_is_not_enough_until_a_query_succeeds() (news.test_database_readiness.DatabaseReadinessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_passwords.AdminUserPasswordTests.test_add_page_has_password_confirmation_and_news_role_fields">test_add_page_has_password_confirmation_and_news_role_fields() (news.test_admin_passwords.AdminUserPasswordTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_approval.AdminArticleApprovalTests.test_admin_approval_post_requires_csrf">test_admin_approval_post_requires_csrf() (news.test_admin_approval.AdminArticleApprovalTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_approval.AdminApprovalHTTPTests.test_admin_approval_reaches_real_api_without_an_outer_edit_transaction">test_admin_approval_reaches_real_api_without_an_outer_edit_transaction() (news.test_admin_approval.AdminApprovalHTTPTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_passwords.AdminUserPasswordTests.test_admin_can_create_each_role_with_a_hashed_working_password">test_admin_can_create_each_role_with_a_hashed_working_password() (news.test_admin_passwords.AdminUserPasswordTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_editor_group.EditorGroupAccessTests.test_admin_can_grant_and_revoke_editor_group_without_changing_base_role">test_admin_can_grant_and_revoke_editor_group_without_changing_base_role() (news.test_editor_group.EditorGroupAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_passwords.AdminUserPasswordTests.test_admin_creation_still_rejects_duplicate_email_addresses">test_admin_creation_still_rejects_duplicate_email_addresses() (news.test_admin_passwords.AdminUserPasswordTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_subscription_roles.SubscriptionRoleTests.test_admin_form_filters_and_rejects_nonjournalist_targets">test_admin_form_filters_and_rejects_nonjournalist_targets() (news.test_subscription_roles.SubscriptionRoleTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_approval.AdminArticleApprovalTests.test_admin_published_edit_preserves_publication_and_delivery_metadata">test_admin_published_edit_preserves_publication_and_delivery_metadata() (news.test_admin_approval.AdminArticleApprovalTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_email_uniqueness.EmailUniquenessTests.test_admin_rejects_another_accounts_email_but_accepts_own_email">test_admin_rejects_another_accounts_email_but_accepts_own_email() (news.test_email_uniqueness.EmailUniquenessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_subscription_roles.SubscriptionRoleTests.test_admin_role_change_clears_old_selections_without_a_server_error">test_admin_role_change_clears_old_selections_without_a_server_error() (news.test_subscription_roles.SubscriptionRoleTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_passwords.AdminUserPasswordTests.test_admin_role_change_preserves_hash_and_clears_reader_subscriptions">test_admin_role_change_preserves_hash_and_clears_reader_subscriptions() (news.test_admin_passwords.AdminUserPasswordTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_roles.RolePermissionsTests.test_admin_role_edit_remains_correct_after_saving_group_form_fields">test_admin_role_edit_remains_correct_after_saving_group_form_fields() (news.test_roles.RolePermissionsTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_protected_access.ProtectedPageAccessTests.test_all_roles_open_home_regardless_of_next_parameters">test_all_roles_open_home_regardless_of_next_parameters() (news.test_protected_access.ProtectedPageAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_protected_access.ProtectedPageAccessTests.test_allowed_roles_and_admin_still_reach_forms">test_allowed_roles_and_admin_still_reach_forms() (news.test_protected_access.ProtectedPageAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_approval.ApprovalWorkflowTests.test_api_and_administrator_approval_use_same_flow">test_api_and_administrator_approval_use_same_flow() (news.test_approval.ApprovalWorkflowTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_editing.ArticleEditingTests.test_api_deletion_matches_article_ownership_rules">test_api_deletion_matches_article_ownership_rules() (news.test_article_editing.ArticleEditingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_deletion.ArticleDeletionTests.test_api_deletion_uses_same_roles_and_preserves_newsletters">test_api_deletion_uses_same_roles_and_preserves_newsletters() (news.test_article_deletion.ArticleDeletionTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_editing.ArticleEditingTests.test_api_editor_and_admin_keep_status_and_original_author">test_api_editor_and_admin_keep_status_and_original_author() (news.test_article_editing.ArticleEditingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_editing.ArticleEditingTests.test_api_enforces_ownership_for_all_management_methods">test_api_enforces_ownership_for_all_management_methods() (news.test_article_editing.ArticleEditingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_editor_group.EditorGroupAccessTests.test_api_group_editors_can_update_other_authors_on_both_routes">test_api_group_editors_can_update_other_authors_on_both_routes() (news.test_editor_group.EditorGroupAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_editing.ArticleEditingTests.test_api_journalist_put_and_patch_return_changes_for_review">test_api_journalist_put_and_patch_return_changes_for_review() (news.test_article_editing.ArticleEditingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_editing.ArticleEditingTests.test_api_noop_invalid_updates_and_creation_cannot_bypass_approval">test_api_noop_invalid_updates_and_creation_cannot_bypass_approval() (news.test_article_editing.ArticleEditingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_approval.ApprovalWorkflowTests.test_approval_and_logging_reject_unauthorised_roles">test_approval_and_logging_reject_unauthorised_roles() (news.test_approval.ApprovalWorkflowTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_approval.AdminArticleApprovalTests.test_approval_fields_cannot_be_set_by_admin_add_or_change_forms">test_approval_fields_cannot_be_set_by_admin_add_or_change_forms() (news.test_admin_approval.AdminArticleApprovalTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_approval.AdminArticleApprovalTests.test_approval_notifies_and_logs_only_the_selected_article">test_approval_notifies_and_logs_only_the_selected_article() (news.test_admin_approval.AdminArticleApprovalTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.ArticleAPITests.test_approved_articles_endpoint">test_approved_articles_endpoint() (news.tests.ArticleAPITests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.ArticleReadingTests.test_article_content_is_escaped">test_article_content_is_escaped() (news.tests.ArticleReadingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.ArticleReadingTests.test_article_list_links_to_published_articles">test_article_list_links_to_published_articles() (news.tests.ArticleReadingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_publishers.ArticlePublisherAccessTests.test_assigned_publisher_updates_return_changes_to_review">test_assigned_publisher_updates_return_changes_to_review() (news.test_article_publishers.ArticlePublisherAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_deletion.ArticleDeletionTests.test_author_can_confirm_and_delete_own_articles_at_all_stages">test_author_can_confirm_and_delete_own_articles_at_all_stages() (news.test_article_deletion.ArticleDeletionTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_editing.ArticleEditingTests.test_author_can_edit_articles_at_every_stage">test_author_can_edit_articles_at_every_stage() (news.test_article_editing.ArticleEditingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterEditingTests.test_author_can_edit_prefilled_newsletter_and_article_selection">test_author_can_edit_prefilled_newsletter_and_article_selection() (news.tests.NewsletterEditingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterDeletionTests.test_author_gets_confirmation_then_can_delete_own_newsletter">test_author_gets_confirmation_then_can_delete_own_newsletter() (news.tests.NewsletterDeletionTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_database_readiness.DatabaseReadinessTests.test_available_database_is_checked_without_waiting">test_available_database_is_checked_without_waiting() (news.test_database_readiness.DatabaseReadinessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_email_uniqueness.EmailUniquenessTests.test_bulk_writes_cannot_bypass_database_uniqueness">test_bulk_writes_cannot_bypass_database_uniqueness() (news.test_email_uniqueness.EmailUniquenessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_api_routes.ArticleAPIRouteTests.test_canonical_deletion_preserves_newsletters_and_unrelated_articles">test_canonical_deletion_preserves_newsletters_and_unrelated_articles() (news.test_api_routes.ArticleAPIRouteTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_passwords.AdminUserPasswordTests.test_change_page_has_a_readonly_password_and_password_change_link">test_change_page_has_a_readonly_password_and_password_change_link() (news.test_admin_passwords.AdminUserPasswordTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_editing.ArticleEditingTests.test_changed_published_article_is_hidden_until_reapproved">test_changed_published_article_is_hidden_until_reapproved() (news.test_article_editing.ArticleEditingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_editor_group.EditorGroupAccessTests.test_changing_away_from_editor_role_removes_its_automatic_editor_group">test_changing_away_from_editor_role_removes_its_automatic_editor_group() (news.test_editor_group.EditorGroupAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_subscription_roles.SubscriptionRoleTests.test_cleanup_command_repairs_legacy_links_and_preserves_valid_ones">test_cleanup_command_repairs_legacy_links_and_preserves_valid_ones() (news.test_subscription_roles.SubscriptionRoleTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_api_routes.ArticleAPIRouteTests.test_collection_lists_approved_articles_and_accepts_journalist_post">test_collection_lists_approved_articles_and_accepts_journalist_post() (news.test_api_routes.ArticleAPIRouteTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_roles.RolePermissionsTests.test_command_repairs_existing_memberships_and_keeps_custom_groups">test_command_repairs_existing_memberships_and_keeps_custom_groups() (news.test_roles.RolePermissionsTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_approval.ApprovalHTTPIntegrationTests.test_concurrent_approvals_do_not_duplicate_email_or_logs">test_concurrent_approvals_do_not_duplicate_email_or_logs() (news.test_approval.ApprovalHTTPIntegrationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_database_readiness.DatabaseReadinessTests.test_connection_errors_are_retried_until_the_database_is_available">test_connection_errors_are_retried_until_the_database_is_available() (news.test_database_readiness.DatabaseReadinessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.SubscriptionTests.test_controls_are_only_visible_to_readers">test_controls_are_only_visible_to_readers() (news.tests.SubscriptionTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_publishers.ArticlePublisherAccessTests.test_creation_accepts_each_assigned_publisher_on_both_urls">test_creation_accepts_each_assigned_publisher_on_both_urls() (news.test_article_publishers.ArticlePublisherAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_publishers.ArticlePublisherAccessTests.test_creation_accepts_omitted_or_null_publishers_for_independent_articles">test_creation_accepts_omitted_or_null_publishers_for_independent_articles() (news.test_article_publishers.ArticlePublisherAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterCreationTests.test_creation_form_and_navigation_are_available_to_allowed_roles">test_creation_form_and_navigation_are_available_to_allowed_roles() (news.tests.NewsletterCreationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_publishers.ArticlePublisherAccessTests.test_creation_rejects_unassigned_or_unknown_publishers_without_saving">test_creation_rejects_unassigned_or_unknown_publishers_without_saving() (news.test_article_publishers.ArticlePublisherAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_email_uniqueness.EmailUniquenessTests.test_database_rejects_duplicate_emails_regardless_of_case">test_database_rejects_duplicate_emails_regardless_of_case() (news.test_email_uniqueness.EmailUniquenessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_passwords.AdminUserPasswordTests.test_dedicated_password_change_sets_a_working_hash_and_keeps_news_data">test_dedicated_password_change_sets_a_working_hash_and_keeps_news_data() (news.test_admin_passwords.AdminUserPasswordTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_protected_access.ProtectedPageAccessTests.test_default_dashboard_and_resubmit_login_redirects_use_real_login_page">test_default_dashboard_and_resubmit_login_redirects_use_real_login_page() (news.test_protected_access.ProtectedPageAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterDeletionTests.test_delete_buttons_match_permissions_on_list_and_detail">test_delete_buttons_match_permissions_on_list_and_detail() (news.tests.NewsletterDeletionTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_deletion.ArticleDeletionTests.test_delete_links_follow_ownership_on_public_and_dashboard_pages">test_delete_links_follow_ownership_on_public_and_dashboard_pages() (news.test_article_deletion.ArticleDeletionTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_deletion.ArticleDeletionTests.test_deletion_requires_csrf_post_and_existing_article">test_deletion_requires_csrf_post_and_existing_article() (news.test_article_deletion.ArticleDeletionTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_api_routes.ArticleAPIRouteTests.test_detail_reads_and_heads_only_expose_approved_content">test_detail_reads_and_heads_only_expose_approved_content() (news.test_api_routes.ArticleAPIRouteTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_api_routes.ArticleAPIRouteTests.test_detail_writes_reject_guests_readers_and_other_authors">test_detail_writes_reject_guests_readers_and_other_authors() (news.test_api_routes.ArticleAPIRouteTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_protected_access.ProtectedPageAccessTests.test_disallowed_authenticated_roles_still_get_403">test_disallowed_authenticated_roles_still_get_403() (news.test_protected_access.ProtectedPageAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_email_uniqueness.EmailUniquenessTests.test_duplicate_email_updates_are_blocked_without_changing_saved_account">test_duplicate_email_updates_are_blocked_without_changing_saved_account() (news.test_email_uniqueness.EmailUniquenessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_roles.RolePermissionsTests.test_each_role_has_the_intended_permissions">test_each_role_has_the_intended_permissions() (news.test_roles.RolePermissionsTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterEditingTests.test_edit_buttons_match_permissions_on_list_and_detail">test_edit_buttons_match_permissions_on_list_and_detail() (news.tests.NewsletterEditingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_editing.ArticleEditingTests.test_edit_links_match_ownership_and_dashboard_access">test_edit_links_match_ownership_and_dashboard_access() (news.test_article_editing.ArticleEditingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_approval.AdminArticleApprovalTests.test_editing_failed_attempt_starts_new_delivery_for_changed_content">test_editing_failed_attempt_starts_new_delivery_for_changed_content() (news.test_admin_approval.AdminArticleApprovalTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_deletion.ArticleDeletionTests.test_editor_and_admin_can_delete_any_article_at_all_stages">test_editor_and_admin_can_delete_any_article_at_all_stages() (news.test_article_deletion.ArticleDeletionTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterDeletionTests.test_editor_and_admin_can_delete_other_authors_newsletters">test_editor_and_admin_can_delete_other_authors_newsletters() (news.tests.NewsletterDeletionTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterEditingTests.test_editor_and_admin_can_edit_another_authors_newsletter">test_editor_and_admin_can_edit_another_authors_newsletter() (news.tests.NewsletterEditingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_publishers.ArticlePublisherAccessTests.test_editor_and_admin_can_reassign_publishers_without_changing_authorship">test_editor_and_admin_can_reassign_publishers_without_changing_authorship() (news.test_article_publishers.ArticlePublisherAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_editing.ArticleEditingTests.test_editor_and_admin_preserve_authorship_and_approval">test_editor_and_admin_preserve_authorship_and_approval() (news.test_article_editing.ArticleEditingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_api_routes.ArticleAPIRouteTests.test_editor_and_admin_updates_preserve_author_and_approval">test_editor_and_admin_updates_preserve_author_and_approval() (news.test_api_routes.ArticleAPIRouteTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.ArticleAPITests.test_editor_can_approve_article">test_editor_can_approve_article() (news.tests.ArticleAPITests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.ArticleAPITests.test_editor_can_delete_article">test_editor_can_delete_article() (news.tests.ArticleAPITests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_approval.AdminArticleApprovalTests.test_email_failure_shows_warning_and_retry_finishes_approval">test_email_failure_shows_warning_and_retry_finishes_approval() (news.test_admin_approval.AdminArticleApprovalTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterReadingTests.test_empty_and_pending_only_newsletters_show_empty_message">test_empty_and_pending_only_newsletters_show_empty_message() (news.tests.NewsletterReadingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_configuration.PrivateConfigurationTests.test_existing_environment_takes_precedence_over_the_file">test_existing_environment_takes_precedence_over_the_file() (news.test_configuration.PrivateConfigurationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_editor_group.EditorGroupAccessTests.test_explicit_editor_grants_survive_saves_role_changes_and_setup_command">test_explicit_editor_grants_survive_saves_role_changes_and_setup_command() (news.test_editor_group.EditorGroupAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_approval.AdminArticleApprovalTests.test_failed_batch_item_does_not_prevent_other_selected_approvals">test_failed_batch_item_does_not_prevent_other_selected_approvals() (news.test_admin_approval.AdminArticleApprovalTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_protected_access.ProtectedPageAccessTests.test_failed_login_stays_on_login_with_warning">test_failed_login_stays_on_login_with_warning() (news.test_protected_access.ProtectedPageAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_configuration.PrivateConfigurationTests.test_fresh_settings_can_load_private_file_configuration">test_fresh_settings_can_load_private_file_configuration() (news.test_configuration.PrivateConfigurationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_configuration.PrivateConfigurationTests.test_fresh_settings_require_a_supplied_database_password">test_fresh_settings_require_a_supplied_database_password() (news.test_configuration.PrivateConfigurationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_configuration.PrivateConfigurationTests.test_fresh_settings_require_a_supplied_django_signing_key">test_fresh_settings_require_a_supplied_django_signing_key() (news.test_configuration.PrivateConfigurationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_editor_group.EditorGroupAccessTests.test_group_editors_can_create_edit_and_delete_newsletters">test_group_editors_can_create_edit_and_delete_newsletters() (news.test_editor_group.EditorGroupAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_editor_group.EditorGroupAccessTests.test_group_editors_can_delete_articles_on_website_and_api">test_group_editors_can_delete_articles_on_website_and_api() (news.test_editor_group.EditorGroupAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_editor_group.EditorGroupAccessTests.test_group_journalist_edits_use_editorial_status_and_redirects">test_group_journalist_edits_use_editorial_status_and_redirects() (news.test_editor_group.EditorGroupAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_editor_group.EditorGroupAccessTests.test_group_member_can_request_revisions">test_group_member_can_request_revisions() (news.test_editor_group.EditorGroupAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_editor_group.EditorGroupAccessTests.test_group_members_can_open_all_editorial_forms">test_group_members_can_open_all_editorial_forms() (news.test_editor_group.EditorGroupAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_editor_group.EditorGroupAccessTests.test_group_members_gain_editor_access_without_staff_or_superuser_status">test_group_members_gain_editor_access_without_staff_or_superuser_status() (news.test_editor_group.EditorGroupAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_editor_group.EditorGroupAccessTests.test_group_membership_does_not_grant_article_creation_to_readers">test_group_membership_does_not_grant_article_creation_to_readers() (news.test_editor_group.EditorGroupAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterReadingTests.test_guests_and_readers_can_read_newsletter_without_pending_content">test_guests_and_readers_can_read_newsletter_without_pending_content() (news.tests.NewsletterReadingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.ArticleReadingTests.test_guests_and_readers_can_read_published_article">test_guests_and_readers_can_read_published_article() (news.tests.ArticleReadingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_protected_access.ProtectedPageAccessTests.test_guests_get_login_redirect_for_get_and_post_without_changes">test_guests_get_login_redirect_for_get_and_post_without_changes() (news.test_protected_access.ProtectedPageAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_deletion.ArticleDeletionTests.test_guests_readers_and_other_authors_cannot_delete">test_guests_readers_and_other_authors_cannot_delete() (news.test_article_deletion.ArticleDeletionTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterDeletionTests.test_guests_readers_and_other_journalists_cannot_delete">test_guests_readers_and_other_journalists_cannot_delete() (news.tests.NewsletterDeletionTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterEditingTests.test_guests_readers_and_other_journalists_cannot_edit">test_guests_readers_and_other_journalists_cannot_edit() (news.tests.NewsletterEditingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_approval.AdminArticleApprovalTests.test_historical_approved_article_does_not_send_retrospective_email">test_historical_approved_article_does_not_send_retrospective_email() (news.test_admin_approval.AdminArticleApprovalTests method)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="news.html#news.tests.ArticleAPITests.test_approved_articles_endpoint">test_approved_articles_endpoint() (news.tests.ArticleAPITests method)</a>
+      <li><a href="news.tests.html#news.test_editor_group.EditorGroupAccessTests.test_inactive_group_member_cannot_approve">test_inactive_group_member_cannot_approve() (news.test_editor_group.EditorGroupAccessTests method)</a>
 </li>
-      <li><a href="news.html#news.tests.ArticleAPITests.test_editor_can_approve_article">test_editor_can_approve_article() (news.tests.ArticleAPITests method)</a>
+      <li><a href="news.tests.html#news.tests.ArticleReadingTests.test_independent_article_has_no_publisher_requirement">test_independent_article_has_no_publisher_requirement() (news.tests.ArticleReadingTests method)</a>
 </li>
-      <li><a href="news.html#news.tests.ArticleAPITests.test_editor_can_delete_article">test_editor_can_delete_article() (news.tests.ArticleAPITests method)</a>
+      <li><a href="news.tests.html#news.test_approval.ApprovalWorkflowTests.test_independent_article_only_notifies_journalist_subscribers">test_independent_article_only_notifies_journalist_subscribers() (news.test_approval.ApprovalWorkflowTests method)</a>
 </li>
-      <li><a href="news.html#news.tests.ArticleAPITests.test_journalist_can_create_article">test_journalist_can_create_article() (news.tests.ArticleAPITests method)</a>
+      <li><a href="news.tests.html#news.test_approval.ApprovalWorkflowTests.test_inflight_edit_does_not_approve_a_new_version">test_inflight_edit_does_not_approve_a_new_version() (news.test_approval.ApprovalWorkflowTests method)</a>
 </li>
-      <li><a href="news.html#news.tests.ArticleAPITests.test_newsletter_can_contain_articles">test_newsletter_can_contain_articles() (news.tests.ArticleAPITests method)</a>
+      <li><a href="news.tests.html#news.tests.SubscriptionTests.test_invalid_actions_methods_and_targets_do_not_change_subscriptions">test_invalid_actions_methods_and_targets_do_not_change_subscriptions() (news.tests.SubscriptionTests method)</a>
 </li>
-      <li><a href="news.html#news.tests.ArticleAPITests.test_reader_cannot_create_article">test_reader_cannot_create_article() (news.tests.ArticleAPITests method)</a>
+      <li><a href="news.tests.html#news.test_admin_passwords.AdminUserPasswordTests.test_invalid_creation_passwords_do_not_create_an_account">test_invalid_creation_passwords_do_not_create_an_account() (news.test_admin_passwords.AdminUserPasswordTests method)</a>
 </li>
-      <li><a href="news.html#news.tests.ArticleAPITests.test_reader_only_sees_subscribed_articles">test_reader_only_sees_subscribed_articles() (news.tests.ArticleAPITests method)</a>
+      <li><a href="news.tests.html#news.test_approval.ApprovalWorkflowTests.test_invalid_logging_acknowledgement_leaves_approval_retryable">test_invalid_logging_acknowledgement_leaves_approval_retryable() (news.test_approval.ApprovalWorkflowTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_passwords.AdminUserPasswordTests.test_invalid_password_change_preserves_the_original_password">test_invalid_password_change_preserves_the_original_password() (news.test_admin_passwords.AdminUserPasswordTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.ArticleAPITests.test_journalist_can_create_article">test_journalist_can_create_article() (news.tests.ArticleAPITests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.SubscriptionTests.test_journalist_published_count_excludes_pending_articles">test_journalist_published_count_excludes_pending_articles() (news.tests.SubscriptionTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_api_routes.ArticleAPIRouteTests.test_journalist_put_and_patch_use_ownership_and_reapproval_rules">test_journalist_put_and_patch_use_ownership_and_reapproval_rules() (news.test_api_routes.ArticleAPIRouteTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_subscription_roles.SubscriptionRoleTests.test_journalist_targets_must_be_journalists_and_invalid_batch_is_atomic">test_journalist_targets_must_be_journalists_and_invalid_batch_is_atomic() (news.test_subscription_roles.SubscriptionRoleTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterCreationTests.test_journalists_editors_and_admins_can_create_newsletters">test_journalists_editors_and_admins_can_create_newsletters() (news.tests.NewsletterCreationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_subscription_roles.SubscriptionRoleTests.test_leaving_journalist_role_removes_incoming_links_but_keeps_content">test_leaving_journalist_role_removes_incoming_links_but_keeps_content() (news.test_subscription_roles.SubscriptionRoleTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_subscription_roles.SubscriptionRoleTests.test_leaving_reader_role_clears_only_own_subscriptions">test_leaving_reader_role_clears_only_own_subscriptions() (news.test_subscription_roles.SubscriptionRoleTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_api_routes.ArticleAPIRouteTests.test_legacy_create_and_management_aliases_still_work">test_legacy_create_and_management_aliases_still_work() (news.test_api_routes.ArticleAPIRouteTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_approval.ApprovalWorkflowTests.test_legacy_published_content_does_not_send_retrospective_emails">test_legacy_published_content_does_not_send_retrospective_emails() (news.test_approval.ApprovalWorkflowTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_approval.AdminArticleApprovalTests.test_list_offers_explicit_action_without_approving_on_get">test_list_offers_explicit_action_without_approving_on_get() (news.test_admin_approval.AdminArticleApprovalTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.RegistrationTests.test_live_email_check_rejects_invalid_input">test_live_email_check_rejects_invalid_input() (news.tests.RegistrationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.RegistrationTests.test_live_email_check_requires_csrf_token">test_live_email_check_requires_csrf_token() (news.tests.RegistrationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.RegistrationTests.test_live_email_check_requires_post">test_live_email_check_requires_post() (news.tests.RegistrationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.RegistrationTests.test_live_email_check_returns_only_registration_status">test_live_email_check_returns_only_registration_status() (news.tests.RegistrationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_approval.ApprovalWorkflowTests.test_logging_failure_retries_without_resending_email">test_logging_failure_retries_without_resending_email() (news.test_approval.ApprovalWorkflowTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_approval.AdminArticleApprovalTests.test_logging_retry_preserves_event_without_resending_email">test_logging_retry_preserves_event_without_resending_email() (news.test_admin_approval.AdminArticleApprovalTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_approval.ApprovalWorkflowTests.test_logging_validates_event_and_records_it_once">test_logging_validates_event_and_records_it_once() (news.test_approval.ApprovalWorkflowTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_protected_access.ProtectedPageAccessTests.test_login_opens_home_before_journalist_navigates_to_create">test_login_opens_home_before_journalist_navigates_to_create() (news.test_protected_access.ProtectedPageAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_email_uniqueness.EmailMigrationTests.test_migration_preserves_accounts_and_normalizes_optional_addresses">test_migration_preserves_accounts_and_normalizes_optional_addresses() (news.test_email_uniqueness.EmailMigrationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_email_uniqueness.EmailMigrationTests.test_migration_stops_before_changes_when_existing_emails_conflict">test_migration_stops_before_changes_when_existing_emails_conflict() (news.test_email_uniqueness.EmailMigrationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_api_routes.ArticleAPIRouteTests.test_missing_detail_targets_return_404_without_creating_content">test_missing_detail_targets_return_404_without_creating_content() (news.test_api_routes.ArticleAPIRouteTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_configuration.PrivateConfigurationTests.test_missing_file_still_allows_environment_only_configuration">test_missing_file_still_allows_environment_only_configuration() (news.test_configuration.PrivateConfigurationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterEditingTests.test_missing_newsletter_edit_returns_404">test_missing_newsletter_edit_returns_404() (news.tests.NewsletterEditingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterReadingTests.test_missing_newsletter_returns_404">test_missing_newsletter_returns_404() (news.tests.NewsletterReadingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterDeletionTests.test_missing_newsletter_returns_404_without_other_deletions">test_missing_newsletter_returns_404_without_other_deletions() (news.tests.NewsletterDeletionTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_configuration.PrivateConfigurationTests.test_missing_or_blank_required_values_fail_with_configuration_help">test_missing_or_blank_required_values_fail_with_configuration_help() (news.test_configuration.PrivateConfigurationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_email_uniqueness.EmailUniquenessTests.test_multiple_administrative_accounts_can_have_no_email">test_multiple_administrative_accounts_can_have_no_email() (news.test_email_uniqueness.EmailUniquenessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.SubscriptionTests.test_my_subscriptions_only_shows_current_readers_sources">test_my_subscriptions_only_shows_current_readers_sources() (news.tests.SubscriptionTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.SubscriptionTests.test_my_subscriptions_requires_reader_and_shows_empty_groups">test_my_subscriptions_requires_reader_and_shows_empty_groups() (news.tests.SubscriptionTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_editor_group.EditorGroupAccessTests.test_navigation_shows_editor_links_and_only_one_newsletter_create_link">test_navigation_shows_editor_links_and_only_one_newsletter_create_link() (news.test_editor_group.EditorGroupAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.ArticleAPITests.test_newsletter_can_contain_articles">test_newsletter_can_contain_articles() (news.tests.ArticleAPITests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterDeletionTests.test_newsletter_deletion_requires_csrf">test_newsletter_deletion_requires_csrf() (news.tests.NewsletterDeletionTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterReadingTests.test_newsletter_description_is_escaped">test_newsletter_description_is_escaped() (news.tests.NewsletterReadingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterEditingTests.test_newsletter_edits_require_csrf_token">test_newsletter_edits_require_csrf_token() (news.tests.NewsletterEditingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterReadingTests.test_newsletter_list_links_and_counts_only_approved_articles">test_newsletter_list_links_and_counts_only_approved_articles() (news.tests.NewsletterReadingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_approval.ApprovalWorkflowTests.test_no_subscribers_still_logs_without_sending_email">test_no_subscribers_still_logs_without_sending_email() (news.test_approval.ApprovalWorkflowTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_database_readiness.DatabaseReadinessTests.test_non_connection_errors_fail_immediately_and_restore_options">test_non_connection_errors_fail_immediately_and_restore_options() (news.test_database_readiness.DatabaseReadinessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.SubscriptionTests.test_non_readers_cannot_change_subscriptions">test_non_readers_cannot_change_subscriptions() (news.tests.SubscriptionTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_subscription_roles.SubscriptionRoleTests.test_nonreaders_cannot_add_either_type_of_subscription">test_nonreaders_cannot_add_either_type_of_subscription() (news.test_subscription_roles.SubscriptionRoleTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_approval.AdminArticleApprovalTests.test_nonstaff_editor_cannot_use_admin_approval">test_nonstaff_editor_cannot_use_admin_approval() (news.test_admin_approval.AdminArticleApprovalTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_passwords.AdminUserPasswordTests.test_nonstaff_user_cannot_use_the_admin_password_change_route">test_nonstaff_user_cannot_use_the_admin_password_change_route() (news.test_admin_passwords.AdminUserPasswordTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_editing.ArticleEditingTests.test_noop_and_invalid_website_saves_preserve_publication">test_noop_and_invalid_website_saves_preserve_publication() (news.test_article_editing.ArticleEditingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_approval.ApprovalWorkflowTests.test_notification_failure_keeps_review_state_and_can_retry">test_notification_failure_keeps_review_state_and_can_retry() (news.test_approval.ApprovalWorkflowTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_api_routes.ArticleAPIRouteTests.test_only_journalists_can_post_to_collection">test_only_journalists_can_post_to_collection() (news.test_api_routes.ArticleAPIRouteTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_passwords.AdminUserPasswordTests.test_ordinary_edit_preserves_hash_subscriptions_and_editor_grant">test_ordinary_edit_preserves_hash_subscriptions_and_editor_grant() (news.test_admin_passwords.AdminUserPasswordTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_editor_group.EditorGroupAccessTests.test_ordinary_roles_and_other_group_names_remain_blocked">test_ordinary_roles_and_other_group_names_remain_blocked() (news.test_editor_group.EditorGroupAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterDeletionTests.test_other_http_methods_cannot_delete_a_newsletter">test_other_http_methods_cannot_delete_a_newsletter() (news.tests.NewsletterDeletionTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_configuration.PrivateConfigurationTests.test_parent_directory_files_are_not_used">test_parent_directory_files_are_not_used() (news.test_configuration.PrivateConfigurationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.ArticleReadingTests.test_pending_and_missing_articles_return_404">test_pending_and_missing_articles_return_404() (news.tests.ArticleReadingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterEditingTests.test_pending_article_cannot_be_added_during_edit">test_pending_article_cannot_be_added_during_edit() (news.tests.NewsletterEditingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterCreationTests.test_pending_article_cannot_be_submitted_by_id">test_pending_article_cannot_be_submitted_by_id() (news.tests.NewsletterCreationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_roles.RolePermissionsTests.test_permission_lookup_does_not_include_other_apps">test_permission_lookup_does_not_include_other_apps() (news.test_roles.RolePermissionsTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_configuration.PrivateConfigurationTests.test_project_file_supplies_missing_environment_values">test_project_file_supplies_missing_environment_values() (news.test_configuration.PrivateConfigurationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_editor_group.EditorGroupAccessTests.test_publisher_creation_accepts_editor_group_members_as_staff_assignments">test_publisher_creation_accepts_editor_group_members_as_staff_assignments() (news.test_editor_group.EditorGroupAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_publishers.ArticlePublisherAccessTests.test_publisher_validation_requires_authenticated_serializer_context">test_publisher_validation_requires_authenticated_serializer_context() (news.test_article_publishers.ArticlePublisherAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_publishers.ArticlePublisherAccessTests.test_put_and_patch_allow_switching_to_independent_publication">test_put_and_patch_allow_switching_to_independent_publication() (news.test_article_publishers.ArticlePublisherAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.SubscriptionTests.test_reader_can_subscribe_and_unsubscribe_without_affecting_others">test_reader_can_subscribe_and_unsubscribe_without_affecting_others() (news.tests.SubscriptionTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.ArticleAPITests.test_reader_cannot_create_article">test_reader_cannot_create_article() (news.tests.ArticleAPITests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_protected_access.ProtectedPageAccessTests.test_reader_login_from_revision_page_opens_home_then_blocks_direct_visit">test_reader_login_from_revision_page_opens_home_then_blocks_direct_visit() (news.test_protected_access.ProtectedPageAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.ArticleAPITests.test_reader_only_sees_subscribed_articles">test_reader_only_sees_subscribed_articles() (news.tests.ArticleAPITests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.NewsletterCreationTests.test_readers_and_guests_cannot_create_newsletters">test_readers_and_guests_cannot_create_newsletters() (news.tests.NewsletterCreationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_subscription_roles.SubscriptionRoleTests.test_readers_can_add_and_remove_subscriptions_in_both_directions">test_readers_can_add_and_remove_subscriptions_in_both_directions() (news.test_subscription_roles.SubscriptionRoleTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_api_routes.ArticleAPIRouteTests.test_real_token_authentication_supports_canonical_crud">test_real_token_authentication_supports_canonical_crud() (news.test_api_routes.ArticleAPIRouteTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_approval.ApprovalWorkflowTests.test_reapproval_after_revisions_gets_new_event_and_notification">test_reapproval_after_revisions_gets_new_event_and_notification() (news.test_approval.ApprovalWorkflowTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.RegistrationTests.test_registration_accepts_unique_email">test_registration_accepts_unique_email() (news.tests.RegistrationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_editor_group.EditorGroupAccessTests.test_registration_cannot_assign_editor_group_through_extra_post_fields">test_registration_cannot_assign_editor_group_through_extra_post_fields() (news.test_editor_group.EditorGroupAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_email_uniqueness.EmailUniquenessTests.test_registration_race_shows_warning_and_preserves_submitted_fields">test_registration_race_shows_warning_and_preserves_submitted_fields() (news.test_email_uniqueness.EmailUniquenessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.RegistrationTests.test_registration_rejects_existing_email_ignoring_case">test_registration_rejects_existing_email_ignoring_case() (news.tests.RegistrationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.RegistrationTests.test_registration_rejects_missing_email">test_registration_rejects_missing_email() (news.tests.RegistrationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_publishers.ArticlePublisherAccessTests.test_rejected_publisher_updates_preserve_content_and_approval_tracking">test_rejected_publisher_updates_preserve_content_and_approval_tracking() (news.test_article_publishers.ArticlePublisherAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_publishers.ArticlePublisherAccessTests.test_removed_membership_blocks_selection_but_allows_content_edits">test_removed_membership_blocks_selection_but_allows_content_edits() (news.test_article_publishers.ArticlePublisherAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_editor_group.EditorGroupAccessTests.test_removing_editor_group_revokes_extra_access_immediately">test_removing_editor_group_revokes_extra_access_immediately() (news.test_editor_group.EditorGroupAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_approval.ApprovalWorkflowTests.test_repeated_approval_across_interfaces_does_not_repeat_delivery">test_repeated_approval_across_interfaces_does_not_repeat_delivery() (news.test_approval.ApprovalWorkflowTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_approval.AdminArticleApprovalTests.test_repeated_approval_does_not_duplicate_email_or_log">test_repeated_approval_does_not_duplicate_email_or_log() (news.test_admin_approval.AdminArticleApprovalTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_subscription_roles.SubscriptionRoleTests.test_reverse_journalist_add_checks_both_subscriber_and_target_roles">test_reverse_journalist_add_checks_both_subscriber_and_target_roles() (news.test_subscription_roles.SubscriptionRoleTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_subscription_roles.SubscriptionRoleTests.test_reverse_publisher_add_rejects_nonreaders_without_partial_changes">test_reverse_publisher_add_rejects_nonreaders_without_partial_changes() (news.test_subscription_roles.SubscriptionRoleTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_editing.ArticleEditingTests.test_revision_notes_remain_until_explicit_resubmission">test_revision_notes_remain_until_explicit_resubmission() (news.test_article_editing.ArticleEditingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_roles.RolePermissionsTests.test_role_changes_remove_old_permissions_and_preserve_unrelated_groups">test_role_changes_remove_old_permissions_and_preserve_unrelated_groups() (news.test_roles.RolePermissionsTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_email_uniqueness.EmailUniquenessTests.test_saving_email_trims_whitespace_before_database_validation">test_saving_email_trims_whitespace_before_database_validation() (news.test_email_uniqueness.EmailUniquenessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_subscription_roles.SubscriptionRoleTests.test_saving_other_fields_does_not_use_unsaved_role">test_saving_other_fields_does_not_use_unsaved_role() (news.test_subscription_roles.SubscriptionRoleTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_configuration.PrivateConfigurationTests.test_secret_values_are_not_interpolated">test_secret_values_are_not_interpolated() (news.test_configuration.PrivateConfigurationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_roles.RolePermissionsTests.test_setup_replaces_stale_permissions_and_is_repeatable">test_setup_replaces_stale_permissions_and_is_repeatable() (news.test_roles.RolePermissionsTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_email_uniqueness.ConcurrentEmailRegistrationTests.test_simultaneous_requests_create_one_account_and_one_warning">test_simultaneous_requests_create_one_account_and_one_warning() (news.test_email_uniqueness.ConcurrentEmailRegistrationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_approval.AdminArticleApprovalTests.test_staff_editors_and_editor_group_members_can_approve">test_staff_editors_and_editor_group_members_can_approve() (news.test_admin_approval.AdminArticleApprovalTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_admin_approval.AdminArticleApprovalTests.test_staff_without_editor_access_cannot_forge_approval_actions">test_staff_without_editor_access_cannot_forge_approval_actions() (news.test_admin_approval.AdminArticleApprovalTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_subscription_roles.SubscriptionRoleTests.test_subscribed_article_api_is_reader_only">test_subscribed_article_api_is_reader_only() (news.test_subscription_roles.SubscriptionRoleTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.SubscriptionTests.test_subscription_changes_require_csrf">test_subscription_changes_require_csrf() (news.tests.SubscriptionTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.SubscriptionTests.test_subscription_return_destination_is_whitelisted">test_subscription_return_destination_is_whitelisted() (news.tests.SubscriptionTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_roles.RolePermissionsTests.test_superuser_without_a_role_does_not_create_an_empty_group">test_superuser_without_a_role_does_not_create_an_empty_group() (news.test_roles.RolePermissionsTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_approval.ApprovalWorkflowTests.test_timeout_after_log_receipt_still_finishes_once">test_timeout_after_log_receipt_still_finishes_once() (news.test_approval.ApprovalWorkflowTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_database_readiness.DatabaseReadinessTests.test_timeout_and_interval_must_be_finite_positive_numbers">test_timeout_and_interval_must_be_finite_positive_numbers() (news.test_database_readiness.DatabaseReadinessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_email_uniqueness.EmailUniquenessTests.test_two_prevalidated_forms_cannot_save_the_same_email">test_two_prevalidated_forms_cannot_save_the_same_email() (news.test_email_uniqueness.EmailUniquenessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_database_readiness.DatabaseReadinessTests.test_unavailable_database_stops_at_the_deadline">test_unavailable_database_stops_at_the_deadline() (news.test_database_readiness.DatabaseReadinessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_email_uniqueness.EmailUniquenessTests.test_unrelated_integrity_errors_are_not_misreported_as_duplicate_emails">test_unrelated_integrity_errors_are_not_misreported_as_duplicate_emails() (news.test_email_uniqueness.EmailUniquenessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_roles.RolePermissionsTests.test_unsaved_role_is_not_used_when_saving_another_field">test_unsaved_role_is_not_used_when_saving_another_field() (news.test_roles.RolePermissionsTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.SubscriptionTests.test_unsubscribe_from_personal_page_returns_there_and_preserves_others">test_unsubscribe_from_personal_page_returns_there_and_preserves_others() (news.tests.SubscriptionTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_configuration.PrivateConfigurationTests.test_valid_values_are_returned_without_changing_password_characters">test_valid_values_are_returned_without_changing_password_characters() (news.test_configuration.PrivateConfigurationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_subscription_roles.SubscriptionRoleTests.test_validation_uses_saved_roles_even_when_python_instances_are_stale">test_validation_uses_saved_roles_even_when_python_instances_are_stale() (news.test_subscription_roles.SubscriptionRoleTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_editing.ArticleEditingTests.test_web_saves_require_csrf_and_unknown_ids_return_404">test_web_saves_require_csrf_and_unknown_ids_return_404() (news.test_article_editing.ArticleEditingTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.tests.SubscriptionTests.test_web_subscriptions_update_the_subscribed_api_feed">test_web_subscriptions_update_the_subscribed_api_feed() (news.tests.SubscriptionTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_editor_group.EditorGroupAccessTests.test_website_and_api_approvals_accept_group_only_editors_and_log">test_website_and_api_approvals_accept_group_only_editors_and_log() (news.test_editor_group.EditorGroupAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_approval.ApprovalWorkflowTests.test_website_approval_notifies_correct_readers_and_logs">test_website_approval_notifies_correct_readers_and_logs() (news.test_approval.ApprovalWorkflowTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_approval.ApprovalHTTPIntegrationTests.test_website_approval_reaches_real_authenticated_logging_endpoint">test_website_approval_reaches_real_authenticated_logging_endpoint() (news.test_approval.ApprovalHTTPIntegrationTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_publishers.ArticlePublisherAccessTests.test_website_creation_form_has_the_same_publisher_choices">test_website_creation_form_has_the_same_publisher_choices() (news.test_article_publishers.ArticlePublisherAccessTests method)</a>
+</li>
+      <li><a href="news.tests.html#news.test_article_editing.ArticleEditingTests.test_website_rejects_guests_readers_and_other_authors">test_website_rejects_guests_readers_and_other_authors() (news.test_article_editing.ArticleEditingTests method)</a>
 </li>
       <li><a href="news.html#news.models.Article.title">title (news.models.Article attribute)</a>
 
@@ -1106,12 +2205,16 @@
 <h2 id="U">U</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="news.tests.html#news.test_article_publishers.ArticlePublisherAccessTests.update_urls">update_urls() (news.test_article_publishers.ArticlePublisherAccessTests method)</a>
+</li>
       <li><a href="news.html#news.views.UpdateArticleView">UpdateArticleView (class in news.views)</a>
 </li>
-      <li><a href="news.html#news.models.CustomUser.user_permissions">user_permissions (news.models.CustomUser attribute)</a>
+      <li><a href="news.html#news.views.UpdateNewsletterView">UpdateNewsletterView (class in news.views)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="news.html#news.models.CustomUser.user_permissions">user_permissions (news.models.CustomUser attribute)</a>
+</li>
       <li><a href="news.html#news.models.CustomUser.username">username (news.models.CustomUser attribute)</a>
 </li>
       <li><a href="news.html#news.serializers.UserSerializer">UserSerializer (class in news.serializers)</a>
@@ -1121,8 +2224,28 @@
   </ul></td>
 </tr></table>
 
+<h2 id="V">V</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="news.html#news.signals.validate_journalist_subscriptions">validate_journalist_subscriptions() (in module news.signals)</a>
+</li>
+      <li><a href="news.html#news.serializers.ArticleSerializer.validate_publisher">validate_publisher() (news.serializers.ArticleSerializer method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="news.html#news.signals.validate_publisher_subscriptions">validate_publisher_subscriptions() (in module news.signals)</a>
+</li>
+      <li><a href="news.html#news.subscriptions.validate_subscription_add">validate_subscription_add() (in module news.subscriptions)</a>
+</li>
+  </ul></td>
+</tr></table>
+
 <h2 id="W">W</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="news.tests.html#news.test_approval.ApprovalWorkflowTests.web_approve">web_approve() (news.test_approval.ApprovalWorkflowTests method)</a>
+</li>
+  </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="news.html#news.forms.ArticleFeedbackForm.Meta.widgets">widgets (news.forms.ArticleFeedbackForm.Meta attribute)</a>
 </li>
@@ -1138,7 +2261,9 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, Milan David Svoboda.</p>
+    <p>&#169; Copyright 2026, Milan David Svoboda.
+      <span class="lastupdated">Last updated on 14 November 2026.
+      </span></p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

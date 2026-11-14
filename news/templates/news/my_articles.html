@@ -86,19 +86,23 @@ My Articles
     {% if article.approved %}
 
         <span class="status-approved">
-            Status: Approved
+            Approved
         </span>
 
     {% elif article.editor_feedback %}
 
-        <span class="status-revision">
-            Status: Revisions Requested
-        </span>
+        <a
+            href="{% url 'update_article' article.id %}#editor-feedback"
+            class="status-revision"
+            title="View requested revisions"
+        >
+            Revisions Requested
+        </a>
 
     {% else %}
 
         <span class="status-pending">
-            Status: Pending Review
+            Pending Review
         </span>
 
     {% endif %}
@@ -132,7 +136,7 @@ My Articles
 
     </p>
 
-    {% if article.editor_feedback %}
+    {% if article.can_edit %}
 
     <div class="article-actions">
 
@@ -143,6 +147,7 @@ My Articles
             Edit Article
         </a>
 
+        {% if article.editor_feedback %}
         <form
             method="post"
             action="{% url 'resubmit_article' article.id %}"
@@ -159,6 +164,7 @@ My Articles
             </button>
 
         </form>
+        {% endif %}
 
     </div>
 

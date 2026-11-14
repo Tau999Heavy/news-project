@@ -1,32 +1,43 @@
 """URL routes for the News Project web interface."""
 
 from django.urls import path
-from django.contrib.auth.views import (
-    LoginView,
-    LogoutView,
-)
+from django.contrib.auth.views import LogoutView
 
 from .views import (
     HomeView,
+    HomeLoginView,
     RegisterView,
+    CheckRegistrationEmailView,
     MyArticlesView,
+    MySubscriptionsView,
     ArticleListView,
+    ArticleDetailView,
     UpdateArticleView,
     DeleteArticleView,
     PublisherListView,
+    PublisherSubscriptionView,
     CreateArticleView,
     JournalistListView,
+    JournalistSubscriptionView,
     ReviewArticlesView,
     NewsletterListView,
+    NewsletterDetailView,
     ResubmitArticleView,
     CreatePublisherView,
     RequestRevisionView,
     CreateNewsletterView,
+    UpdateNewsletterView,
     DeleteNewsletterView,
     ApproveArticleTemplateView,
 )
 
 urlpatterns = [
+
+    path(
+        "subscriptions/",
+        MySubscriptionsView.as_view(),
+        name="my_subscriptions",
+    ),
 
     path(
         "my-articles/",
@@ -77,6 +88,12 @@ urlpatterns = [
     ),
 
     path(
+        "articles/<int:pk>/",
+        ArticleDetailView.as_view(),
+        name="article_detail",
+    ),
+
+    path(
         "articles/create/",
         CreateArticleView.as_view(),
         name="create_article",
@@ -95,9 +112,21 @@ urlpatterns = [
     ),
 
     path(
+        "newsletters/<int:pk>/",
+        NewsletterDetailView.as_view(),
+        name="newsletter_detail",
+    ),
+
+    path(
         "newsletters/create/",
         CreateNewsletterView.as_view(),
         name="create_newsletter",
+    ),
+
+    path(
+        "newsletters/update/<int:pk>/",
+        UpdateNewsletterView.as_view(),
+        name="update_newsletter",
     ),
 
     path(
@@ -113,6 +142,12 @@ urlpatterns = [
     ),
 
     path(
+        "publishers/<int:pk>/subscription/",
+        PublisherSubscriptionView.as_view(),
+        name="publisher_subscription",
+    ),
+
+    path(
         "publishers/create/",
         CreatePublisherView.as_view(),
         name="create_publisher",
@@ -125,14 +160,26 @@ urlpatterns = [
     ),
 
     path(
+        "journalists/<int:pk>/subscription/",
+        JournalistSubscriptionView.as_view(),
+        name="journalist_subscription",
+    ),
+
+    path(
         "register/",
         RegisterView.as_view(),
         name="register",
     ),
 
     path(
+        "register/check-email/",
+        CheckRegistrationEmailView.as_view(),
+        name="check_registration_email",
+    ),
+
+    path(
         "login/",
-        LoginView.as_view(
+        HomeLoginView.as_view(
             template_name="news/login.html"
         ),
         name="login",

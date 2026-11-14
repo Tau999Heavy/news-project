@@ -25,19 +25,11 @@ Articles
 <div class="article-header">
 
     <h2 class="article-title">
-        {{ article.title }}
+        <a href="{% url 'article_detail' article.id %}">
+            {{ article.title }}
+        </a>
     </h2>
 
-    {% if article.can_delete %}
-
-    <a
-        href="{% url 'delete_article' article.id %}"
-        class="delete-link"
-    >
-        Delete
-    </a>
-
-    {% endif %}
 
 </div>
 
@@ -56,6 +48,21 @@ Articles
     <p class="article-content">
         {{ article.content }}
     </p>
+
+    {% if article.can_edit or article.can_delete %}
+    <div class="content-actions">
+        {% if article.can_edit %}
+        <a href="{% url 'update_article' article.id %}" class="edit-link">
+            Edit Article
+        </a>
+        {% endif %}
+        {% if article.can_delete %}
+        <a href="{% url 'delete_article' article.id %}" class="delete-button">
+            Delete Article
+        </a>
+        {% endif %}
+    </div>
+    {% endif %}
 
 </div>
 

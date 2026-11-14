@@ -1,0 +1,360 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roles and application workflows &mdash; News Project documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=59525ea0" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="REST API guide" href="api.html" />
+    <link rel="prev" title="Private configuration" href="configuration.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            News Project
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Local setup and documentation builds</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#create-a-mariadb-database">Create a MariaDB database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#configure-credentials-and-start-django">Configure credentials and start Django</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#manage-account-passwords-in-administration">Manage account passwords in administration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#role-setup-and-legacy-data">Role setup and legacy data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#run-with-docker-compose">Run with Docker Compose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#build-and-read-this-documentation">Build and read this documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#verification-limits">Verification limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Private configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#module-news_project.environment">Loader reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#news_project.environment.load_project_environment"><code class="docutils literal notranslate"><span class="pre">load_project_environment()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#news_project.environment.required_environment"><code class="docutils literal notranslate"><span class="pre">required_environment()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Roles and application workflows</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#permissions">Permissions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#registration-and-login">Registration and login</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#reading-and-subscriptions">Reading and subscriptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#articles-newsletters-and-publishers">Articles, newsletters and publishers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#approval-notification-and-logging">Approval, notification and logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#django-administration-approval">Django administration approval</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">REST API guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#authentication">Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#required-endpoints">Required endpoints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#legacy-aliases-and-draft-access">Legacy aliases and draft access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#article-validation">Article validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#internal-approval-logging">Internal approval logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#serializers-and-api-scope">Serializers and API scope</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing and verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#run-checks">Run checks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#coverage">Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#last-verified-baseline">Last verified baseline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#check-the-documentation-itself">Check the documentation itself</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modules.html">Python API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="news.html">Application reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="news.management.html">Management commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.migrations.html">Migration reference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-admin">news.admin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-api-urls">news.api_urls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-api-views">news.api_views</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-approval">news.approval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-apps">news.apps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-forms">news.forms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-models">news.models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-permissions">news.permissions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-permissions-setup">news.permissions_setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-serializers">news.serializers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-signals">news.signals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-subscriptions">news.subscriptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-urls">news.urls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-views">news.views</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="news.tests.html">Automated test reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_api_routes">news.test_api_routes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_approval">news.test_approval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_article_deletion">news.test_article_deletion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_article_editing">news.test_article_editing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_article_publishers">news.test_article_publishers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_editor_group">news.test_editor_group</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_email_uniqueness">news.test_email_uniqueness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_protected_access">news.test_protected_access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_roles">news.test_roles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_subscription_roles">news.test_subscription_roles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.tests">news.tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_database_readiness">news.test_database_readiness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_admin_passwords">news.test_admin_passwords</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_admin_approval">news.test_admin_approval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_configuration">news.test_configuration</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">News Project</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Roles and application workflows</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/workflows.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="roles-and-application-workflows">
+<h1>Roles and application workflows<a class="headerlink" href="#roles-and-application-workflows" title="Link to this heading"></a></h1>
+<section id="permissions">
+<h2>Permissions<a class="headerlink" href="#permissions" title="Link to this heading"></a></h2>
+<p>The following table describes ordinary base roles. An explicit Editor-group
+grant adds editorial capabilities to a Reader or Journalist.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Base-role permissions</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 42.0%" />
+<col style="width: 18.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Action</p></th>
+<th class="head"><p>Reader</p></th>
+<th class="head"><p>Journalist</p></th>
+<th class="head"><p>Editor</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Read approved articles and newsletters</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Manage subscriptions</p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-even"><td><p>Create articles</p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-odd"><td><p>Edit or delete articles</p></td>
+<td><p>No</p></td>
+<td><p>Own articles</p></td>
+<td><p>All articles</p></td>
+</tr>
+<tr class="row-even"><td><p>Review, approve or request revisions</p></td>
+<td><p>No</p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Create newsletters</p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>Edit or delete newsletters</p></td>
+<td><p>No</p></td>
+<td><p>Own newsletters</p></td>
+<td><p>All newsletters</p></td>
+</tr>
+<tr class="row-odd"><td><p>Create publishers and assign staff</p></td>
+<td><p>No</p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+</tr>
+</tbody>
+</table>
+<p>Active users with the Editor role, Editor-group membership or superuser
+status pass <a class="reference internal" href="news.html#news.models.CustomUser.has_editor_access" title="news.models.CustomUser.has_editor_access"><code class="xref py py-attr docutils literal notranslate"><span class="pre">news.models.CustomUser.has_editor_access</span></code></a>. This shared
+check controls navigation, review, approval, revisions, content management
+and publisher creation on the website and API.</p>
+<p>Administrators can grant or revoke additional Editor access through a user’s
+Groups field. The grant survives ordinary saves and <code class="docutils literal notranslate"><span class="pre">setup_roles</span></code>; removing
+it revokes the extra access. Changing away from the Editor role removes its
+automatically assigned Editor group. The group does not grant staff or
+superuser status, and base-role subscription rules still apply.</p>
+<p>Superusers have website editorial and article-creation access. API article
+creation still requires the Journalist role, including for administrators.</p>
+</section>
+<section id="registration-and-login">
+<h2>Registration and login<a class="headerlink" href="#registration-and-login" title="Link to this heading"></a></h2>
+<p>Register offers all three roles and requires an unused email. The live email
+check shows a persistent warning while an address is duplicated. Server-side
+validation and the case-insensitive database unique index also protect
+registration, including competing requests. Duplicate failures keep the
+submitted form fields and display the same warning banner.</p>
+<p>Missing administrative or legacy emails are stored as <code class="docutils literal notranslate"><span class="pre">NULL</span></code>. Public
+registration always requires an email.</p>
+<p>Every successful website login opens Home, even when the login URL contains
+a <code class="docutils literal notranslate"><span class="pre">next</span></code> parameter. Direct restricted visits after login remain protected.
+Authenticated users do not see Register and cannot reopen its form. Invalid
+login details appear in the warning banner; logout uses POST.</p>
+</section>
+<section id="reading-and-subscriptions">
+<h2>Reading and subscriptions<a class="headerlink" href="#reading-and-subscriptions" title="Link to this heading"></a></h2>
+<p>Article titles open full approved content. A public detail URL for a pending
+article returns 404. Newsletter titles open descriptions and included approved
+article links; pending articles are excluded even when an old membership exists.</p>
+<p>Readers manage subscriptions on Publishers and Journalists. My Subscriptions,
+at <code class="docutils literal notranslate"><span class="pre">/subscriptions/</span></code>, displays separate publisher and journalist cards with
+counts, browse links and unsubscribe controls. Only the current reader’s data
+is shown or changed. Subscription writes require POST and CSRF.</p>
+<p>Related-manager validation rejects non-reader subscribers in both directions
+and requires Journalist-role targets. Saving a role change removes invalid
+outgoing subscriptions and links to accounts that are no longer journalists.
+Valid subscriptions and authored content are preserved.</p>
+</section>
+<section id="articles-newsletters-and-publishers">
+<h2>Articles, newsletters and publishers<a class="headerlink" href="#articles-newsletters-and-publishers" title="Link to this heading"></a></h2>
+<p>Journalists create independent articles or select an assigned publisher.
+My Articles shows Approved, Pending Review and Revisions Requested. Direct
+editing and deletion are available at every article stage for the owner.
+A changed published article edited by an ordinary journalist returns to
+review and disappears from public article and newsletter reading pages.
+An unchanged save preserves its publication state.</p>
+<p>Editorial edits preserve the original author and current approval status.
+Request Revisions stores feedback that the journalist can open from the
+linked status label. Explicit resubmission clears the feedback and returns
+the article to the pending queue.</p>
+<p>Journalists and editorial users create newsletters. Journalists manage only
+their own; editorial users can edit or delete any newsletter. Article choices
+accept approved articles only and are optional in the current form. There is
+no separate newsletter approval flag. Deleting a newsletter preserves articles;
+deleting an article removes its newsletter links and preserves the newsletters.
+Website deletion uses a confirmation page and POST.</p>
+<p>Editorial users create publishers and assign multiple editors and journalists
+in the creation form. Publisher relationships can also be maintained through
+Django administration. Editor-group members are eligible editor choices.</p>
+</section>
+<section id="approval-notification-and-logging">
+<h2>Approval, notification and logging<a class="headerlink" href="#approval-notification-and-logging" title="Link to this heading"></a></h2>
+<p>Website, API and Django administration approval call
+<a class="reference internal" href="news.html#news.approval.approve_article" title="news.approval.approve_article"><code class="xref py py-func docutils literal notranslate"><span class="pre">news.approval.approve_article()</span></code></a>:</p>
+<ol class="arabic simple">
+<li><p>Authorize the editorial user and lock the article.</p></li>
+<li><p>Create or reuse the approval event and mark the article approved.</p></li>
+<li><p>Generate an email for active readers following the author or publisher.</p></li>
+<li><p>Record completed email work and release the article lock.</p></li>
+<li><p>POST an authenticated event receipt to <code class="docutils literal notranslate"><span class="pre">/api/approved/</span></code> using <code class="docutils literal notranslate"><span class="pre">requests</span></code>.</p></li>
+<li><p>Validate that the event is still current, finalize approval and clear feedback.</p></li>
+</ol>
+<p>Recipient addresses are deduplicated and placed in BCC. The current console
+backend prints messages in the server terminal; real inbox delivery is not
+configured. Newsletters are read on the website; a newsletter mailing or
+scheduling service is not implemented.</p>
+<p>A notification or logging failure returns the article to review with a retry
+message. Repeated approval requests reuse completed work and do not duplicate
+log receipts. A later revision or journalist edit starts a new approval event.
+Historical approved articles without event metadata do not send retrospective
+notifications when approved again.</p>
+</section>
+<section id="django-administration-approval">
+<h2>Django administration approval<a class="headerlink" href="#django-administration-approval" title="Link to this heading"></a></h2>
+<p>Open Articles in administration, select the desired rows, choose <strong>Approve
+selected articles</strong> from the Action menu and select <strong>Go</strong>. The action requires
+admin article-change permission and application editorial access. An Editor role
+or Editor-group membership does not grant staff access by itself.</p>
+<p>Each selected article reports success or a warning. Failed items remain pending
+and can be selected again to retry. Retrying completed work does not resend email
+or create a duplicate receipt. Other selected articles can complete when one item
+fails. Historical approved articles do not generate retrospective notifications.</p>
+<p>The Approved field and delivery metadata are read-only on the add/edit forms.
+Ordinary editorial edits preserve publication status. Editing the content or
+source of a pending attempt clears its delivery tracking so the revised version
+receives a new notification when approved. Use the website Request Revisions
+workflow to return published content for revision.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="configuration.html" class="btn btn-neutral float-left" title="Private configuration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="api.html" class="btn btn-neutral float-right" title="REST API guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Milan David Svoboda.
+      <span class="lastupdated">Last updated on 14 November 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

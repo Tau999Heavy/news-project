@@ -62,6 +62,12 @@ Review Articles
 
     <div class="review-actions">
 
+        {% if article.can_edit %}
+        <a href="{% url 'update_article' article.id %}" class="edit-link">
+            Edit Article
+        </a>
+        {% endif %}
+
         <form
             method="post"
             action="{% url 'approve_article' article.id %}"

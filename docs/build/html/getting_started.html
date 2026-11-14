@@ -1,0 +1,358 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local setup and documentation builds &mdash; News Project documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=59525ea0" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Private configuration" href="configuration.html" />
+    <link rel="prev" title="News Project documentation" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            News Project
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Local setup and documentation builds</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#create-a-mariadb-database">Create a MariaDB database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configure-credentials-and-start-django">Configure credentials and start Django</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#manage-account-passwords-in-administration">Manage account passwords in administration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#role-setup-and-legacy-data">Role setup and legacy data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#run-with-docker-compose">Run with Docker Compose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#build-and-read-this-documentation">Build and read this documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#verification-limits">Verification limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Private configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#module-news_project.environment">Loader reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#news_project.environment.load_project_environment"><code class="docutils literal notranslate"><span class="pre">load_project_environment()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration.html#news_project.environment.required_environment"><code class="docutils literal notranslate"><span class="pre">required_environment()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="workflows.html">Roles and application workflows</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="workflows.html#permissions">Permissions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows.html#registration-and-login">Registration and login</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows.html#reading-and-subscriptions">Reading and subscriptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows.html#articles-newsletters-and-publishers">Articles, newsletters and publishers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows.html#approval-notification-and-logging">Approval, notification and logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows.html#django-administration-approval">Django administration approval</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">REST API guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#authentication">Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#required-endpoints">Required endpoints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#legacy-aliases-and-draft-access">Legacy aliases and draft access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#article-validation">Article validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#internal-approval-logging">Internal approval logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#serializers-and-api-scope">Serializers and API scope</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing and verification</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#run-checks">Run checks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#coverage">Coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#last-verified-baseline">Last verified baseline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="testing.html#check-the-documentation-itself">Check the documentation itself</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modules.html">Python API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="news.html">Application reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="news.management.html">Management commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.migrations.html">Migration reference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-admin">news.admin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-api-urls">news.api_urls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-api-views">news.api_views</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-approval">news.approval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-apps">news.apps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-forms">news.forms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-models">news.models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-permissions">news.permissions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-permissions-setup">news.permissions_setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-serializers">news.serializers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-signals">news.signals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-subscriptions">news.subscriptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-urls">news.urls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.html#news-views">news.views</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="news.tests.html">Automated test reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_api_routes">news.test_api_routes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_approval">news.test_approval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_article_deletion">news.test_article_deletion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_article_editing">news.test_article_editing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_article_publishers">news.test_article_publishers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_editor_group">news.test_editor_group</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_email_uniqueness">news.test_email_uniqueness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_protected_access">news.test_protected_access</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_roles">news.test_roles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_subscription_roles">news.test_subscription_roles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.tests">news.tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_database_readiness">news.test_database_readiness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_admin_passwords">news.test_admin_passwords</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_admin_approval">news.test_admin_approval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="news.tests.html#module-news.test_configuration">news.test_configuration</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">News Project</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Local setup and documentation builds</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/getting_started.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="local-setup-and-documentation-builds">
+<h1>Local setup and documentation builds<a class="headerlink" href="#local-setup-and-documentation-builds" title="Link to this heading"></a></h1>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<p>Install a Python version compatible with the pinned Django release and a
+running MariaDB server. The current project environment uses Python 3.14.
+Run the following commands from the directory containing <code class="docutils literal notranslate"><span class="pre">manage.py</span></code>.
+If the project is already configured, use its existing virtual environment
+and database credentials.</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
+<span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">Activate</span><span class="p">.</span><span class="n">ps1</span>
+<span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
+</pre></div>
+</div>
+</section>
+<section id="create-a-mariadb-database">
+<h2>Create a MariaDB database<a class="headerlink" href="#create-a-mariadb-database" title="Link to this heading"></a></h2>
+<p>Open the MariaDB client with an administrator account:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">mysql</span> <span class="n">-u</span> <span class="n">root</span> <span class="n">-p</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">mariadb</span> <span class="pre">-u</span> <span class="pre">root</span> <span class="pre">-p</span></code> if the installation provides that executable instead.
+If the project is already configured, reuse its database and user rather
+than repeating the creation commands.
+The following SQL assumes a new local database and application user. Replace
+the example password with your chosen password.</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">news_project</span>
+<span class="w">  </span><span class="nb">CHARACTER</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">utf8mb4</span><span class="w"> </span><span class="k">COLLATE</span><span class="w"> </span><span class="n">utf8mb4_unicode_ci</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s1">&#39;news_app&#39;</span><span class="o">@</span><span class="s1">&#39;127.0.0.1&#39;</span>
+<span class="w">  </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">&#39;replace-with-your-local-password&#39;</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">news_project</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">&#39;news_app&#39;</span><span class="o">@</span><span class="s1">&#39;127.0.0.1&#39;</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">test_news_project</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">&#39;news_app&#39;</span><span class="o">@</span><span class="s1">&#39;127.0.0.1&#39;</span><span class="p">;</span>
+<span class="n">EXIT</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>The test-database grant allows Django to create and remove its separate test
+database. Application data is stored in MariaDB, not the legacy SQLite file.
+Migrations create the schema; they do not copy data from SQLite.</p>
+</section>
+<section id="configure-credentials-and-start-django">
+<h2>Configure credentials and start Django<a class="headerlink" href="#configure-credentials-and-start-django" title="Link to this heading"></a></h2>
+<p>Create private configuration on a fresh copy:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nb">Copy-Item</span> <span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">example</span> <span class="p">.</span><span class="n">env</span>
+<span class="n">python</span> <span class="n">-c</span> <span class="s2">&quot;import secrets; print(secrets.token_urlsafe(64))&quot;</span>
+</pre></div>
+</div>
+<p>Keep an existing <code class="docutils literal notranslate"><span class="pre">.env</span></code> rather than overwriting it. Put the generated key in
+<code class="docutils literal notranslate"><span class="pre">DJANGO_SECRET_KEY</span></code> and set <code class="docutils literal notranslate"><span class="pre">DB_NAME</span></code>, <code class="docutils literal notranslate"><span class="pre">DB_USER</span></code>, <code class="docutils literal notranslate"><span class="pre">DB_PASSWORD</span></code>,
+<code class="docutils literal notranslate"><span class="pre">DB_HOST</span></code> and <code class="docutils literal notranslate"><span class="pre">DB_PORT</span></code> to match MariaDB. The password must match the
+database user created above. Docker-only values may remain blank for native use.</p>
+<p>Django loads the project-root private file automatically; existing environment
+variables take precedence. The signing key and native database password are
+required and have no source-code fallback. See <a class="reference internal" href="configuration.html"><span class="doc">Private configuration</span></a>.</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">migrate</span>
+<span class="n">python</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">setup_roles</span>
+<span class="n">python</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">createsuperuser</span>
+<span class="n">python</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">runserver</span>
+</pre></div>
+</div>
+<p>Open <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:8000/</span></code> for the website or
+<code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:8000/admin/</span></code> for Django administration. Create ordinary
+Reader, Journalist and Editor accounts through Register. A superuser can use
+administration; ordinary roles are not automatically staff accounts.</p>
+<p>The internal approval callback defaults to
+<code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:8000/api/approved/</span></code>. Set <code class="docutils literal notranslate"><span class="pre">APPROVAL_API_URL</span></code> if using
+another port. Keep the development server threaded so it can handle its own
+HTTP callback. <code class="docutils literal notranslate"><span class="pre">APPROVAL_API_TIMEOUT</span></code> defaults to five seconds.</p>
+</section>
+<section id="manage-account-passwords-in-administration">
+<h2>Manage account passwords in administration<a class="headerlink" href="#manage-account-passwords-in-administration" title="Link to this heading"></a></h2>
+<p>An administrator can open <code class="docutils literal notranslate"><span class="pre">/admin/</span></code>, select Users and choose Add user.
+Enter the username, password and matching confirmation, then choose the news
+account role and optional email. Django validates and hashes the password.
+After saving, the user-edit page also offers groups and reader subscriptions.</p>
+<p>For an existing account, the Password section displays a read-only summary.
+Select <strong>Reset password</strong> (or <strong>Set password</strong> for an account with password
+login disabled), enter and confirm the new password, then save. Ordinary
+profile or role edits preserve the existing password hash. Role-group and
+subscription validation still apply to account changes.</p>
+</section>
+<section id="role-setup-and-legacy-data">
+<h2>Role setup and legacy data<a class="headerlink" href="#role-setup-and-legacy-data" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">setup_roles</span></code> configures group permissions and synchronizes base-role
+memberships, preserving explicit additional Editor-group grants.
+<code class="docutils literal notranslate"><span class="pre">cleanup_subscriptions</span></code> removes subscriptions owned by non-readers and
+journalist subscriptions targeting non-journalists. Run it after legacy
+imports or bulk role updates that bypass model signals.</p>
+<p>Fixtures use raw saves and skip the role signal. After loading fixtures,
+run <code class="docutils literal notranslate"><span class="pre">setup_roles</span></code> and, when needed, <code class="docutils literal notranslate"><span class="pre">cleanup_subscriptions</span></code> explicitly.</p>
+<p>Migration <code class="docutils literal notranslate"><span class="pre">0005</span></code> adds approval event tracking. Migration <code class="docutils literal notranslate"><span class="pre">0006</span></code> adds a
+case-insensitive email unique index and normalizes missing emails to <code class="docutils literal notranslate"><span class="pre">NULL</span></code>.
+It stops if existing email addresses conflict; resolve those conflicts before
+retrying. It never merges or deletes accounts.</p>
+</section>
+<section id="run-with-docker-compose">
+<h2>Run with Docker Compose<a class="headerlink" href="#run-with-docker-compose" title="Link to this heading"></a></h2>
+<p>Start Docker Desktop with its Linux engine running. Prepare <code class="docutils literal notranslate"><span class="pre">.env</span></code> from
+the blank example if it does not already exist. Set <code class="docutils literal notranslate"><span class="pre">DJANGO_SECRET_KEY</span></code> and
+<code class="docutils literal notranslate"><span class="pre">DOCKER_DB_PASSWORD</span></code>; both are required. The README includes a key/password
+generation command that uses a temporary Python container and needs no host
+Python installation. Existing database volumes require their existing password.
+From the project root:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">docker</span> <span class="n">compose</span> <span class="n">config</span> <span class="p">-</span><span class="n">-quiet</span>
+<span class="n">docker</span> <span class="n">compose</span> <span class="n">up</span> <span class="p">-</span><span class="n">-build</span> <span class="n">-d</span> <span class="p">-</span><span class="n">-wait</span>
+<span class="n">docker</span> <span class="n">compose</span> <span class="nb">ps</span>
+</pre></div>
+</div>
+<p>Compose waits for MariaDB health. The web entrypoint then checks a database
+query, applies migrations and runs <code class="docutils literal notranslate"><span class="pre">setup_roles</span></code> before starting Django.
+<code class="docutils literal notranslate"><span class="pre">DB_WAIT_TIMEOUT</span></code> defaults to 60 seconds. Initialization errors stop startup;
+inspect <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">logs</span> <span class="pre">--tail=100</span> <span class="pre">web</span> <span class="pre">db</span></code> for details.</p>
+<p>Open <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:8000/</span></code>. If that host port is occupied, set
+<code class="docutils literal notranslate"><span class="pre">$env:NEWS_WEB_PORT</span> <span class="pre">=</span> <span class="pre">&quot;8001&quot;</span></code> before starting, then browse to port 8001.
+The approval callback remains on port 8000 inside the container. MariaDB uses
+the private Docker network and does not occupy your host’s database port.</p>
+<p>A new Docker volume has a separate, empty database. Register ordinary accounts
+through the website. Create an administrator with:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">docker</span> <span class="n">compose</span> <span class="n">exec</span> <span class="n">web</span> <span class="n">python</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">createsuperuser</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">DOCKER_DB_NAME</span></code> optionally overrides the database name. Compose loads
+<code class="docutils literal notranslate"><span class="pre">.env</span></code> and supplies secrets to the container environment; the private file is
+excluded from the image. The Docker password has no built-in fallback. Setting
+a new password does not alter one inside an existing database volume.
+Native database accounts and content are not copied into Docker.</p>
+<p>After code changes, rebuild with <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">up</span> <span class="pre">--build</span> <span class="pre">-d</span> <span class="pre">--wait</span></code>.
+Stop with <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">down</span></code> without <code class="docutils literal notranslate"><span class="pre">--volumes</span></code> to retain database data.
+See the README for the complete Docker setup instructions.</p>
+</section>
+<section id="build-and-read-this-documentation">
+<h2>Build and read this documentation<a class="headerlink" href="#build-and-read-this-documentation" title="Link to this heading"></a></h2>
+<p>Sphinx and the Read the Docs theme are included in <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>.
+Run from the project root:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">-m</span> <span class="n">sphinx</span> <span class="n">-n</span> <span class="n">-W</span> <span class="p">-</span><span class="n">-keep-going</span> <span class="n">-b</span> <span class="n">html</span> <span class="n">-d</span> <span class="n">docs</span><span class="p">/</span><span class="n">build</span><span class="p">/</span><span class="n">doctrees</span> <span class="n">docs</span><span class="p">/</span><span class="n">source</span> <span class="n">docs</span><span class="p">/</span><span class="n">build</span><span class="p">/</span><span class="n">html</span>
+</pre></div>
+</div>
+<p>For full search support, preview the generated files over HTTP. In a separate
+terminal, run:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">-m</span> <span class="n">http</span><span class="p">.</span><span class="n">server</span> <span class="n">8765</span> <span class="p">-</span><span class="n">-bind</span> <span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span> <span class="p">-</span><span class="n">-directory</span> <span class="n">docs</span><span class="p">/</span><span class="n">build</span><span class="p">/</span><span class="n">html</span>
+</pre></div>
+</div>
+<p>Open <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:8765/</span></code>. This static documentation server is separate
+from Django’s development server on port 8000. Stop it with Ctrl+C when done.
+Opening <code class="docutils literal notranslate"><span class="pre">docs/build/html/index.html</span></code> directly supports reading and navigation,
+but browser file-origin restrictions can block fetched search-result snippets.</p>
+<p>The build treats warnings as errors and checks unresolved project references.
+Framework base-class names remain visible as literal text, so builds do not
+require external Django or DRF documentation inventories.</p>
+<p>Only the guides and reference sources need editing; regenerate the HTML
+after changes. Add <code class="docutils literal notranslate"><span class="pre">-E</span> <span class="pre">-a</span></code> to reread all documentation sources. When
+changing source-link configuration, also clear the generated <code class="docutils literal notranslate"><span class="pre">_modules</span></code> HTML
+pages before rebuilding; Sphinx otherwise reuses newer source-view pages.</p>
+</section>
+<section id="verification-limits">
+<h2>Verification limits<a class="headerlink" href="#verification-limits" title="Link to this heading"></a></h2>
+<p>The native local environment and migrations are verified. Docker image building,
+fresh-database startup, approval callbacks, restart persistence and unavailable-
+database startup failure are also verified in an isolated Compose project; see
+<a class="reference internal" href="testing.html"><span class="doc">Testing and verification</span></a>. A fresh-machine native dependency installation has not been
+verified. Approval notifications use the console email backend; SMTP delivery
+is deferred.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="News Project documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="configuration.html" class="btn btn-neutral float-right" title="Private configuration" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Milan David Svoboda.
+      <span class="lastupdated">Last updated on 14 November 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

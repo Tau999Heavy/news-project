@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}{{ newsletter.title }}{% endblock %}
+
+{% block content %}
+
+<article class="article-card">
+
+    <h2 class="article-title">{{ newsletter.title }}</h2>
+
+    <p class="article-meta">
+        Author: {{ newsletter.author }}
+        <br>
+        Created:
+        <time datetime="{{ newsletter.created_at|date:'c' }}">
+            {{ newsletter.created_at }}
+        </time>
+    </p>
+
+    <div class="article-content">
+        {{ newsletter.description|linebreaks }}
+    </div>
+
+    <div class="newsletter-actions">
+        {% if can_edit_newsletter %}
+        <a href="{% url 'update_newsletter' newsletter.id %}" class="edit-link">
+            Edit Newsletter
+        </a>
+        {% endif %}
+        {% if can_delete_newsletter %}
+        <a href="{% url 'delete_newsletter' newsletter.id %}" class="delete-button">
+            Delete Newsletter
+        </a>
+        {% endif %}
+        <a href="{% url 'newsletters' %}">Back to newsletters</a>
+    </div>
+
+</article>
+
+<section aria-labelledby="newsletter-articles-heading">
+
+    <div class="summary">
+        <h2 id="newsletter-articles-heading">Included articles</h2>
+    </div>
+
+    {% for article in articles %}
+
+    <article class="article-card">
+        <h3 class="article-title">
+            <a href="{% url 'article_detail' article.id %}">
+                {{ article.title }}
+            </a>
+        </h3>
+        <p class="article-meta">
+            Author: {{ article.author }}
+            <br>
+            {% if article.publisher %}
+                Publisher: {{ article.publisher.name }}
+            {% else %}
+                Independent article
+            {% endif %}
+        </p>
+    </article>
+
+    {% empty %}
+
+    <div class="empty-state">
+        <p>No approved articles are available in this newsletter yet.</p>
+    </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

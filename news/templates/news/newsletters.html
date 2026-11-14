@@ -24,7 +24,9 @@ Newsletters
 <div class="article-card">
 
     <h2 class="article-title">
-        {{ newsletter.title }}
+        <a href="{% url 'newsletter_detail' newsletter.id %}">
+            {{ newsletter.title }}
+        </a>
     </h2>
 
     <p class="article-meta">
@@ -49,9 +51,24 @@ Newsletters
             Articles:
         </strong>
 
-        {{ newsletter.articles.count }}
+        {{ newsletter.approved_article_count }}
 
     </p>
+
+    {% if newsletter.can_edit or newsletter.can_delete %}
+    <div class="newsletter-actions">
+        {% if newsletter.can_edit %}
+        <a href="{% url 'update_newsletter' newsletter.id %}" class="edit-link">
+            Edit Newsletter
+        </a>
+        {% endif %}
+        {% if newsletter.can_delete %}
+        <a href="{% url 'delete_newsletter' newsletter.id %}" class="delete-button">
+            Delete Newsletter
+        </a>
+        {% endif %}
+    </div>
+    {% endif %}
 
 </div>
 

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}My Subscriptions{% endblock %}
+
+{% block content %}
+
+<div class="summary">
+    <h2>My Subscriptions</h2>
+    <p>Manage the publishers and journalists you follow.</p>
+</div>
+
+<section class="hero-card subscription-hero" aria-labelledby="subscribed-publishers">
+    <header class="subscription-heading">
+        <div>
+            <h2 id="subscribed-publishers">Subscribed publishers</h2>
+        </div>
+        <span class="subscription-count">{{ publishers|length }} active</span>
+    </header>
+
+    <ul class="subscription-list">
+        {% for publisher in publishers %}
+        <li>
+            <div class="subscription-source">
+                <h3>{{ publisher.name }}</h3>
+                <p>{{ publisher.description }}</p>
+            </div>
+            <form action="{% url 'publisher_subscription' publisher.id %}" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="return_to" value="my_subscriptions">
+                <button
+                    type="submit"
+                    name="action"
+                    value="unsubscribe"
+                    class="delete-button"
+                    aria-label="Unsubscribe from {{ publisher.name }}"
+                >
+                    Unsubscribe
+                </button>
+            </form>
+        </li>
+        {% empty %}
+        <li class="subscription-empty">You are not subscribed to any publishers yet.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'publishers' %}">Browse publishers</a>
+</section>
+
+<section class="hero-card subscription-hero" aria-labelledby="subscribed-journalists">
+    <header class="subscription-heading">
+        <div>
+            <h2 id="subscribed-journalists">Subscribed journalists</h2>
+        </div>
+        <span class="subscription-count">{{ journalists|length }} active</span>
+    </header>
+
+    <ul class="subscription-list">
+        {% for journalist in journalists %}
+        <li>
+            <div class="subscription-source">
+                <h3>{{ journalist.username }}</h3>
+                <p>Journalist</p>
+            </div>
+            <form action="{% url 'journalist_subscription' journalist.id %}" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="return_to" value="my_subscriptions">
+                <button
+                    type="submit"
+                    name="action"
+                    value="unsubscribe"
+                    class="delete-button"
+                    aria-label="Unsubscribe from {{ journalist.username }}"
+                >
+                    Unsubscribe
+                </button>
+            </form>
+        </li>
+        {% empty %}
+        <li class="subscription-empty">You are not subscribed to any journalists yet.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'journalists' %}">Browse journalists</a>
+</section>
+
+{% endblock %}

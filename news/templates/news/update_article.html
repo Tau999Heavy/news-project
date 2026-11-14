@@ -1,54 +1,32 @@
 {% extends "base.html" %}
 
-{% block title %}
-Edit Article
-{% endblock %}
+{% block title %}Edit {{ article.title }}{% endblock %}
 
 {% block content %}
 
 <div class="register-container">
+    <h2 class="form-title">Edit Article</h2>
 
-    <h2 class="form-title">
-        Edit Article
-    </h2>
+    {% if journalist_edit_needs_review %}
+    <p class="article-meta">
+        Changes to this published article will be sent for editorial approval.
+    </p>
+    {% endif %}
 
-    <form
-        method="post"
-        class="register-form"
-    >
+    {% if article.editor_feedback %}
+    <div class="editor-feedback" id="editor-feedback">
+        <strong>Editor's feedback:</strong>
+        {{ article.editor_feedback|linebreaks }}
+    </div>
+    {% endif %}
 
+    <form method="post" class="register-form">
         {% csrf_token %}
+        {{ form.as_p }}
 
-        {% for field in form %}
-
-        <p>
-
-            {{ field.label_tag }}
-
-            {{ field }}
-
-            {% if field.help_text %}
-            <small class="helptext">
-                {{ field.help_text }}
-            </small>
-            {% endif %}
-
-            {% for error in field.errors %}
-            <p class="error">
-                {{ error }}
-            </p>
-            {% endfor %}
-
-        </p>
-
-        {% endfor %}
-
-        <button type="submit">
-            Save Changes
-        </button>
-
+        <button type="submit" class="approve-button">Save Changes</button>
+        <a href="{{ cancel_url }}" class="cancel-button">Cancel</a>
     </form>
-
 </div>
 
 {% endblock %}

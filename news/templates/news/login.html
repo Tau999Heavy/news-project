@@ -12,14 +12,41 @@ Login
         Login
     </h2>
 
+    {% if form.errors %}
+    <div class="message-warning" id="login-errors" role="alert">
+        {% for error in form.non_field_errors %}
+        <p>{{ error }}</p>
+        {% endfor %}
+        {% for field in form %}
+            {% if field.errors %}
+            <p id="{{ field.auto_id }}_error">
+                <strong>{{ field.label }}:</strong>
+                {% for error in field.errors %}{{ error }}{% endfor %}
+            </p>
+            {% endif %}
+        {% endfor %}
+    </div>
+    {% endif %}
+
     <form
         method="post"
         class="register-form"
+        {% if form.errors %}aria-describedby="login-errors"{% endif %}
     >
 
         {% csrf_token %}
 
-        {{ form.as_p }}
+        {% for field in form %}
+        <p>
+            {{ field.label_tag }}
+            {{ field }}
+            {% if field.help_text %}
+            <span class="helptext" id="{{ field.auto_id }}_helptext">
+                {{ field.help_text|safe }}
+            </span>
+            {% endif %}
+        </p>
+        {% endfor %}
 
         <button type="submit">
             Login

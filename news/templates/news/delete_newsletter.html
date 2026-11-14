@@ -27,6 +27,7 @@ Delete Newsletter
         <br>
 
         <p>
+            The included articles will remain available.
             This action cannot be undone.
         </p>
 
@@ -44,7 +45,7 @@ Delete Newsletter
         </button>
 
         <a
-            href="{% url 'newsletters' %}"
+            href="{% url 'newsletter_detail' object.id %}"
             class="cancel-button"
         >
             Cancel

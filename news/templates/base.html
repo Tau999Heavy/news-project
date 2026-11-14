@@ -22,7 +22,7 @@
 
     <link
         rel="stylesheet"
-        href="{% static 'news/css/style.css' %}"
+        href="{% static 'news/css/style.css' %}?v=8"
     >
 
 </head>
@@ -34,7 +34,7 @@ setTimeout(
 
         const messages =
             document.querySelectorAll(
-                "[class^='message-']"
+                "[class^='message-']:not([data-persistent])"
             );
 
         messages.forEach(
@@ -170,6 +170,16 @@ setTimeout(
         Journalists
     </a>
 
+    {% if user.is_authenticated and user.role == "reader" %}
+
+    <span>|</span>
+
+    <a href="{% url 'my_subscriptions' %}">
+        My Subscriptions
+    </a>
+
+    {% endif %}
+
     {% if user.is_authenticated and user.role == "journalist" %}
 
     <span>|</span>
@@ -186,9 +196,19 @@ setTimeout(
         My Articles
     </a>
 
+
     {% endif %}
 
-    {% if user.is_authenticated and user.role == "editor" %}
+    {% if user.is_authenticated %}
+    {% if user.role == "journalist" or user.has_editor_access %}
+    <span>|</span>
+    <a href="{% url 'create_newsletter' %}">
+        Create Newsletter
+    </a>
+    {% endif %}
+    {% endif %}
+
+    {% if user.is_authenticated and user.has_editor_access %}
 
     <span>|</span>
 
@@ -198,11 +218,6 @@ setTimeout(
         Create Publisher
     </a>
 
-    <span>|</span>
-
-    <a href="{% url 'create_newsletter' %}">
-        Create Newsletter
-    </a>
 
     <span>|</span>
 

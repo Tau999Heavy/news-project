@@ -27,6 +27,8 @@ Delete Article
         <br>
 
         <p>
+            This article will be removed from any newsletters that include it.
+            The newsletters themselves will remain available.
             This action cannot be undone.
         </p>
 
@@ -44,7 +46,7 @@ Delete Article
         </button>
 
         <a
-            href="{% url 'articles' %}"
+            href="{{ cancel_url }}"
             class="cancel-button"
         >
             Cancel
