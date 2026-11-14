@@ -8,6 +8,7 @@
   <title>news.management.commands.setup_roles &mdash; News Project documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=59525ea0" />
 
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
@@ -45,9 +46,19 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../getting_started.html#prerequisites">Prerequisites</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../getting_started.html#create-a-mariadb-database">Create a MariaDB database</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../getting_started.html#configure-credentials-and-start-django">Configure credentials and start Django</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../getting_started.html#manage-account-passwords-in-administration">Manage account passwords in administration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../getting_started.html#role-setup-and-legacy-data">Role setup and legacy data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../getting_started.html#run-with-docker-compose">Run with Docker Compose</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../getting_started.html#build-and-read-this-documentation">Build and read this documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../getting_started.html#verification-limits">Verification limits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../configuration.html">Private configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../configuration.html#module-news_project.environment">Loader reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../configuration.html#news_project.environment.load_project_environment"><code class="docutils literal notranslate"><span class="pre">load_project_environment()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../configuration.html#news_project.environment.required_environment"><code class="docutils literal notranslate"><span class="pre">required_environment()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../workflows.html">Roles and application workflows</a><ul>
@@ -56,6 +67,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../workflows.html#reading-and-subscriptions">Reading and subscriptions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../workflows.html#articles-newsletters-and-publishers">Articles, newsletters and publishers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../workflows.html#approval-notification-and-logging">Approval, notification and logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../workflows.html#django-administration-approval">Django administration approval</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../api.html">REST API guide</a><ul>
@@ -109,6 +121,10 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../../news.tests.html#module-news.test_roles">news.test_roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../news.tests.html#module-news.test_subscription_roles">news.test_subscription_roles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../news.tests.html#module-news.tests">news.tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../news.tests.html#module-news.test_database_readiness">news.test_database_readiness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../news.tests.html#module-news.test_admin_passwords">news.test_admin_passwords</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../news.tests.html#module-news.test_admin_approval">news.test_admin_approval</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../news.tests.html#module-news.test_configuration">news.test_configuration</a></li>
 </ul>
 </li>
 </ul>
@@ -178,7 +194,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2026, Milan David Svoboda.
-      <span class="lastupdated">Last updated on 10 November 2026.
+      <span class="lastupdated">Last updated on 14 November 2026.
       </span></p>
   </div>
 

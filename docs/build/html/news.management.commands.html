@@ -191,12 +191,14 @@ this method.</p>
 <section id="news-management-commands-cleanup-subscriptions">
 <h2>news.management.commands.cleanup_subscriptions<a class="headerlink" href="#news-management-commands-cleanup-subscriptions" title="Link to this heading"></a></h2>
 <p>Remove links owned by non-readers and journalist subscriptions targeting non-journalists after imports or bulk changes. Valid links are preserved.</p>
-<p id="module-news.management.commands.cleanup_subscriptions">Remove legacy subscription links that conflict with current account roles.</p>
+<p id="module-news.management.commands.cleanup_subscriptions">Repair role-invalid subscriptions after imports or bulk account updates.</p>
+<p>Run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">cleanup_subscriptions</span></code> from the project root.
+The command deletes invalid relationship rows, not users or content.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="news.management.commands.cleanup_subscriptions.Command">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.management.commands.cleanup_subscriptions.</span></span><span class="sig-name descname"><span class="pre">Command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stdout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stderr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">no_color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force_color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/management/commands/cleanup_subscriptions.html#Command"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.management.commands.cleanup_subscriptions.Command" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="docutils literal notranslate"><span class="pre">django.core.management.base.BaseCommand</span></code></p>
-<p>Repair subscriptions after imports or bulk updates that bypass signals.</p>
+<p>Repair all subscriptions in the default database and report totals.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="news.management.commands.cleanup_subscriptions.Command.help">
 <span class="sig-name descname"><span class="pre">help</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Remove</span> <span class="pre">non-reader</span> <span class="pre">subscriptions</span> <span class="pre">and</span> <span class="pre">subscriptions</span> <span class="pre">to</span> <span class="pre">non-journalists.'</span></span><a class="headerlink" href="#news.management.commands.cleanup_subscriptions.Command.help" title="Link to this definition"></a></dt>
@@ -205,8 +207,7 @@ this method.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="news.management.commands.cleanup_subscriptions.Command.handle">
 <span class="sig-name descname"><span class="pre">handle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/management/commands/cleanup_subscriptions.html#Command.handle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.management.commands.cleanup_subscriptions.Command.handle" title="Link to this definition"></a></dt>
-<dd><p>The actual logic of the command. Subclasses must implement
-this method.</p>
+<dd><p>Print separate counts for removed publisher and journalist links.</p>
 </dd></dl>
 
 </dd></dl>
