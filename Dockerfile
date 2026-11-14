@@ -19,6 +19,13 @@ COPY . .
 # Keep the image executable even if a Windows editor saved CRLF line endings.
 RUN sed -i 's/\r$//' /app/entrypoint.sh && chmod +x /app/entrypoint.sh
 
+# The web process needs no root privileges; source remains root-owned.
+RUN groupadd --gid 10001 newsapp \
+    && useradd --no-log-init --uid 10001 --gid newsapp --no-create-home \
+       --shell /usr/sbin/nologin newsapp
+
+USER newsapp:newsapp
+
 EXPOSE 8000
 
 ENTRYPOINT ["/app/entrypoint.sh"]
