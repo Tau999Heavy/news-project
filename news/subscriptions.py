@@ -1,4 +1,8 @@
-"""Validate subscription changes and remove links invalidated by role changes."""
+"""Enforce reader subscriptions and repair links after account-role changes.
+
+Related-manager signals call the validator before adding links. Imports and
+bulk updates that bypass signals can use the cleanup helper afterwards.
+"""
 
 from django.core.exceptions import ValidationError
 from django.db import DEFAULT_DB_ALIAS, transaction
@@ -8,7 +12,22 @@ from .models import CustomUser
 
 
 def validate_subscription_add(instance, pk_set, reverse, using, journalists=False):
-    """Check saved roles for both forward and reverse related-manager additions."""
+    """Reject links whose stored account roles cannot form a subscription.
+
+    Args:
+        instance: Account or publisher on the related manager being changed.
+        pk_set: Primary keys proposed for addition by the manager.
+        reverse: Whether the change comes from the reverse manager.
+        using: Database alias supplied by the many-to-many signal.
+        journalists: Whether targets are journalists rather than publishers.
+
+    Call within the related manager's transaction: stored role rows are
+    locked to serialize additions with concurrent role changes.
+
+    Raises:
+        ValidationError: A subscriber is not a reader, or a journalist
+            subscription targets an account with another role.
+    """
     subscriber_ids = set(pk_set) if reverse else {instance.pk}
     journalist_ids = (
         ({instance.pk} if reverse else set(pk_set)) if journalists else set()
@@ -27,7 +46,16 @@ def validate_subscription_add(instance, pk_set, reverse, using, journalists=Fals
 
 
 def cleanup_subscriptions(using=DEFAULT_DB_ALIAS, user_id=None):
-    """Remove invalid links, optionally limited to one account's role change."""
+    """Delete invalid subscription links atomically, preserving valid links.
+
+    Args:
+        using: Database alias containing the subscriptions to repair.
+        user_id: Optional account ID; checks links owned by that account
+            and journalist links targeting it. None checks all accounts.
+
+    Returns:
+        tuple: Counts of deleted publisher and journalist links, in order.
+    """
     publisher_links = CustomUser.subscribed_publishers.through
     publishers = publisher_links.objects.using(using).exclude(
         customuser__role='reader'
