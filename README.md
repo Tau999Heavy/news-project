@@ -190,6 +190,10 @@ container and waits for its health check. The web entrypoint then checks databas
 queries, applies migrations, configures role permissions and starts Django.
 Initialization errors stop startup. `DB_WAIT_TIMEOUT` defaults to 60 seconds.
 
+The web container runs Django and its startup commands as the unprivileged
+`newsapp` Linux account (UID/GID 10001). This is separate from the MariaDB
+login described below. Application source is read-only to that account.
+
 If port 8000 is occupied, choose another host port before starting:
 
 ```powershell
