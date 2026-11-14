@@ -452,5 +452,5 @@ For Desktop-level failures, see
 | `requirements.txt` | Pinned Python dependencies |
 | `.env.example` | Blank configuration template; the real `.env` stays private |
 
-Optional future work includes production email/hosting, scheduled newsletters,
-rich text editing, search, pagination and continuous integration.
+Optional future work includes delivery to real email inboxes, scheduled
+newsletters, rich text editing and search.
